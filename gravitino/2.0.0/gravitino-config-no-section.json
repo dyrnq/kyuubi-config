@@ -1,0 +1,563 @@
+[
+  {
+    "Configuration item": "gravitino.server.webserver.host",
+    "Description": "The address the server binds to.",
+    "Default value": "0.0.0.0"
+  },
+  {
+    "Configuration item": "gravitino.server.webserver.httpPort",
+    "Description": "The port the server listens on.",
+    "Default value": "8090"
+  },
+  {
+    "Configuration item": "gravitino.server.webserver.minThreads",
+    "Description": "Minimum threads in the Jetty thread pool. Values below 8 are raised to 8.",
+    "Default value": "Twice the processor count, 8 to 100"
+  },
+  {
+    "Configuration item": "gravitino.server.webserver.maxThreads",
+    "Description": "Maximum threads in the Jetty thread pool. Values below 8 are raised to 8, and the value must be at least minThreads.",
+    "Default value": "Four times the processor count, min 400"
+  },
+  {
+    "Configuration item": "gravitino.server.webserver.threadPoolWorkQueueSize",
+    "Description": "Size of the Jetty thread pool work queue.",
+    "Default value": "100"
+  },
+  {
+    "Configuration item": "gravitino.server.webserver.idleTimeout",
+    "Description": "Timeout in milliseconds for idle connections.",
+    "Default value": "30000"
+  },
+  {
+    "Configuration item": "gravitino.server.webserver.stopTimeout",
+    "Description": "Time in milliseconds Jetty waits for a graceful shutdown. See org.eclipse.jetty.server.Server#setStopTimeout.",
+    "Default value": "30000"
+  },
+  {
+    "Configuration item": "gravitino.server.shutdown.timeout",
+    "Description": "Time in milliseconds for the Gravitino server itself to shut down gracefully.",
+    "Default value": "3000"
+  },
+  {
+    "Configuration item": "gravitino.server.webserver.requestHeaderSize",
+    "Description": "Maximum size in bytes of an HTTP request header.",
+    "Default value": "131072"
+  },
+  {
+    "Configuration item": "gravitino.server.webserver.responseHeaderSize",
+    "Description": "Maximum size in bytes of an HTTP response header.",
+    "Default value": "131072"
+  },
+  {
+    "Configuration item": "gravitino.server.webserver.customFilters",
+    "Description": "Comma-separated list of servlet filter class names to apply to the API.",
+    "Default value": "(empty)"
+  },
+  {
+    "Configuration item": "gravitino.server.webserver.trustedProxies",
+    "Description": "Comma-separated list of IP addresses or CIDR blocks (IPv4 or IPv6) of reverse proxies whose X-Forwarded-For header is trusted when recording the client address. Host names are not allowed.",
+    "Default value": "(empty)"
+  },
+  {
+    "Configuration item": "gravitino.server.webserver.requestHeaderAllowlist",
+    "Description": "Comma-separated literal HTTP header names to capture in logging context and audit events. Sensitive names are rejected; see Request correlation headers.",
+    "Default value": "(empty)"
+  },
+  {
+    "Configuration item": "gravitino.server.rest.extensionPackages",
+    "Description": "Comma-separated list of packages to scan for additional REST resources.",
+    "Default value": "(empty)"
+  },
+  {
+    "Configuration item": "gravitino.server.visibleConfigs",
+    "Description": "Comma-separated list of extra properties to expose on the unauthenticated GET /configs endpoint, on top of the fixed set it always returns. Additive, so each entry widens what is public.",
+    "Default value": "(empty)"
+  },
+  {
+    "Configuration item": "gravitino.server.bulk.maxItems",
+    "Description": "Maximum number of items allowed in a single bulk request.",
+    "Default value": "100"
+  },
+  {
+    "Configuration item": "gravitino.server.webserver.includeErrorStackTrace",
+    "Description": "Whether HTTP error responses include server-side stack traces. Set this to false in new deployments because responses can expose internal implementation details. It remains true by default only to avoid breaking legacy clients that expect the stack field. See OWASP REST Security: Error handling and CWE-209.",
+    "Default value": "true"
+  },
+  {
+    "Configuration item": "gravitino.schema.separator",
+    "Description": "Separator representing a multi-level schema name at the API boundary, as in A:B:C. See Hierarchical schema.",
+    "Default value": ":"
+  },
+  {
+    "Configuration item": "gravitino.server.health.entityStore.probeTimeoutMs",
+    "Description": "Timeout in milliseconds for the entity store probe behind /ready.",
+    "Default value": "2000"
+  },
+  {
+    "Configuration item": "gravitino.metrics.timeSlidingWindowSecs",
+    "Description": "Deprecated, no longer used. Duration timers and histograms now use an exponentially-decaying reservoir instead of a fixed time window, so infrequently-invoked operations keep reporting a real duration for far longer (on the order of half a day) instead of reading zero after 60 seconds of inactivity. Operations idle longer than that will still eventually report a duration of zero.",
+    "Default value": "60"
+  },
+  {
+    "Configuration item": "gravitino.entity.store",
+    "Description": "Entity storage implementation. relational is the only supported value.",
+    "Default value": "relational"
+  },
+  {
+    "Configuration item": "gravitino.entity.store.relational",
+    "Description": "Relational storage implementation. JDBCBackend is the only supported value, and it covers H2, MySQL, and PostgreSQL.",
+    "Default value": "JDBCBackend"
+  },
+  {
+    "Configuration item": "gravitino.entity.store.relational.jdbcUrl",
+    "Description": "Database URL the backend connects to.",
+    "Default value": "jdbc:h2"
+  },
+  {
+    "Configuration item": "gravitino.entity.store.relational.jdbcDriver",
+    "Description": "Driver class name. Place the driver jar in ${GRAVITINO_HOME}/libs/.",
+    "Default value": "org.h2.Driver"
+  },
+  {
+    "Configuration item": "gravitino.entity.store.relational.jdbcUser",
+    "Description": "Database username.",
+    "Default value": "gravitino"
+  },
+  {
+    "Configuration item": "gravitino.entity.store.relational.jdbcPassword",
+    "Description": "Database password.",
+    "Default value": "gravitino"
+  },
+  {
+    "Configuration item": "gravitino.entity.store.relational.storagePath",
+    "Description": "Where embedded H2 keeps its files. A relative value resolves against ${GRAVITINO_HOME}. The default sits inside the deployment directory, so an upgrade that replaces that directory discards the data. Change it.",
+    "Default value": "${GRAVITINO_HOME}/data/jdbc"
+  },
+  {
+    "Configuration item": "gravitino.entity.store.relational.maxConnections",
+    "Description": "Maximum size of the JDBC connection pool.",
+    "Default value": "100"
+  },
+  {
+    "Configuration item": "gravitino.entity.store.relational.maxIdleConnections",
+    "Description": "Maximum idle connections retained per server; capped by maxConnections. Budget for it on every server, plus any JDBC catalog pools that use the same database instance.",
+    "Default value": "10"
+  },
+  {
+    "Configuration item": "gravitino.entity.store.relational.maxWaitMillis",
+    "Description": "Maximum wait in milliseconds for a connection from the pool.",
+    "Default value": "1000"
+  },
+  {
+    "Configuration item": "gravitino.entity.store.maxTransactionSkewTimeMs",
+    "Description": "Maximum transaction skew in milliseconds.",
+    "Default value": "2000"
+  },
+  {
+    "Configuration item": "gravitino.entity.store.deleteAfterTimeMs",
+    "Description": "How long in milliseconds deleted and superseded rows are kept. Accepts 10 minutes to 30 days.",
+    "Default value": "604800000 (7 days)"
+  },
+  {
+    "Configuration item": "gravitino.entity.store.versionRetentionCount",
+    "Description": "Number of entity versions kept, including the current one. Accepts 1 to 10. Semantic Models use their own setting.",
+    "Default value": "1"
+  },
+  {
+    "Configuration item": "gravitino.entity.store.semanticModel.versionRetentionCount",
+    "Description": "Number of newest Semantic Model revisions kept per model. Accepts 1 to 1000. Active and explicitly published revisions are kept independently.",
+    "Default value": "100"
+  },
+  {
+    "Configuration item": "gravitino.cache.enabled",
+    "Description": "Whether to cache entities at all.",
+    "Default value": "true"
+  },
+  {
+    "Configuration item": "gravitino.cache.implementation",
+    "Description": "Cache implementation. Use the short name, not a fully qualified class name.",
+    "Default value": "caffeine"
+  },
+  {
+    "Configuration item": "gravitino.cache.maxEntries",
+    "Description": "Maximum number of cached entries. Ignored when enableWeigher is true.",
+    "Default value": "10000"
+  },
+  {
+    "Configuration item": "gravitino.cache.expireTimeInMs",
+    "Description": "Time to live in milliseconds, measured from entry creation.",
+    "Default value": "3600000 (1 hour)"
+  },
+  {
+    "Configuration item": "gravitino.cache.enableWeigher",
+    "Description": "Whether to evict by weight rather than by entry count.",
+    "Default value": "true"
+  },
+  {
+    "Configuration item": "gravitino.cache.enableStats",
+    "Description": "Whether to log hit count, miss count, and load failures every five minutes at INFO.",
+    "Default value": "false"
+  },
+  {
+    "Configuration item": "gravitino.cache.lockSegments",
+    "Description": "Number of lock segments used to reduce contention.",
+    "Default value": "16"
+  },
+  {
+    "Configuration item": "gravitino.entityChangeLog.pollIntervalSecs",
+    "Description": "Interval in seconds between polls once a server has caught up. Must be positive.",
+    "Default value": "3"
+  },
+  {
+    "Configuration item": "gravitino.entityChangeLog.pollBatchSize",
+    "Description": "Maximum number of change log records read per poll. A full batch is followed by another poll right away. Must be positive.",
+    "Default value": "2000"
+  },
+  {
+    "Configuration item": "gravitino.entityChangeLog.replayWindowSecs",
+    "Description": "Recent-history recorded-age window in seconds, using database time. Replay sweeps start at most once per max(pollIntervalSecs, replayWindowSecs / 4). 0 disables replay; maximum 86400.",
+    "Default value": "60"
+  },
+  {
+    "Configuration item": "gravitino.entityChangeLog.replayMaxEntries",
+    "Description": "Maximum event IDs remembered locally for deduplication. Must be positive. Capacity eviction permits duplicate invalidations.",
+    "Default value": "100000"
+  },
+  {
+    "Configuration item": "gravitino.entityChangeLog.retentionSecs",
+    "Description": "How long in seconds change log rows are kept, measured by database time. 0 disables cleanup; otherwise use at least ten times pollIntervalSecs.",
+    "Default value": "2592000 (30 days)"
+  },
+  {
+    "Configuration item": "gravitino.entityChangeLog.cleanupIntervalSecs",
+    "Description": "Interval in seconds between cleaner runs. Must be positive.",
+    "Default value": "86400 (1 day)"
+  },
+  {
+    "Configuration item": "gravitino.lock.maxNodes",
+    "Description": "Maximum tree lock nodes held in memory.",
+    "Default value": "100000"
+  },
+  {
+    "Configuration item": "gravitino.lock.minNodes",
+    "Description": "Minimum tree lock nodes held in memory.",
+    "Default value": "1000"
+  },
+  {
+    "Configuration item": "gravitino.lock.cleanIntervalInSecs",
+    "Description": "Interval in seconds for reclaiming stale lock nodes.",
+    "Default value": "60"
+  },
+  {
+    "Configuration item": "gravitino.catalog.cache.evictionIntervalMs",
+    "Description": "Interval in milliseconds before an idle catalog is evicted from the catalog cache.",
+    "Default value": "3600000"
+  },
+  {
+    "Configuration item": "gravitino.catalog.classloader.isolated",
+    "Description": "Whether to load each catalog\u0027s libraries and configuration in an isolated classloader rather than the application classloader.",
+    "Default value": "true"
+  },
+  {
+    "Configuration item": "gravitino.catalog.classloader.sharing.enabled",
+    "Description": "Whether catalogs whose isolation-relevant properties match may share one classloader. Sharing reduces Metaspace usage; disabling it gives every catalog its own.",
+    "Default value": "true"
+  },
+  {
+    "Configuration item": "gravitino.catalog.credential.backfillToProperties",
+    "Description": "Whether to return hidden catalog credentials such as jdbc-password in the catalog properties response, for connectors that cannot consume vended credentials. Anyone who can read catalog properties can then read those credentials. Turn it off once your connectors are upgraded.",
+    "Default value": "false"
+  },
+  {
+    "Configuration item": "gravitino.secret.sensitiveKeyKeywords",
+    "Description": "Comma-separated keywords for credential-like property keys. Replaces the default list. Each entry is a literal substring, not a regular expression. An empty value disables name-based matching.",
+    "Default value": "secret,password,token,credential,access,account"
+  },
+  {
+    "Configuration item": "gravitino.authenticators",
+    "Description": "Comma-separated authenticators to enable. Valid values are simple, oauth, kerberos, basic, and none.",
+    "Default value": "simple"
+  },
+  {
+    "Configuration item": "gravitino.authorization.enable",
+    "Description": "Whether to enforce privileges on metadata operations.",
+    "Default value": "false"
+  },
+  {
+    "Configuration item": "gravitino.authorization.serviceAdmins",
+    "Description": "Comma-separated users who administer the service. Metalake creation is restricted to them.",
+    "Default value": "(none)"
+  },
+  {
+    "Configuration item": "gravitino.authorization.impl",
+    "Description": "Authorizer implementation.",
+    "Default value": "org.apache.gravitino.server.authorization.jcasbin.JcasbinAuthorizer"
+  },
+  {
+    "Configuration item": "gravitino.authorization.tagBasedAuthorization.enabled",
+    "Description": "Enable tag-based access control in the built-in authorizer. Requires authorization to be enabled.",
+    "Default value": "false"
+  },
+  {
+    "Configuration item": "gravitino.authorization.threadPoolSize",
+    "Description": "Threads serving authorization checks.",
+    "Default value": "100"
+  },
+  {
+    "Configuration item": "gravitino.fetchFile.blockUnsafeRemoteUri",
+    "Description": "Whether to refuse remote URIs that resolve to unsafe addresses. Disable only for trusted URIs that need them.",
+    "Default value": "true"
+  },
+  {
+    "Configuration item": "gravitino.audit.enabled",
+    "Description": "Whether to write an audit log.",
+    "Default value": "false"
+  },
+  {
+    "Configuration item": "gravitino.audit.formatter.className",
+    "Description": "Formatter class name.",
+    "Default value": "org.apache.gravitino.audit.v2.SimpleFormatterV2"
+  },
+  {
+    "Configuration item": "gravitino.audit.writer.className",
+    "Description": "Writer class name.",
+    "Default value": "org.apache.gravitino.audit.FileAuditWriter"
+  },
+  {
+    "Configuration item": "gravitino.eventListener.names",
+    "Description": "Comma-separated listener names, as in audit,sync.",
+    "Default value": "(empty)"
+  },
+  {
+    "Configuration item": "gravitino.eventListener.{name}.class",
+    "Description": "Class name of the listener registered under {name}.",
+    "Default value": "(none)"
+  },
+  {
+    "Configuration item": "gravitino.eventListener.{name}.{key}",
+    "Description": "Any other property under a listener\u0027s name is passed through to that plugin unchanged.",
+    "Default value": "(none)"
+  },
+  {
+    "Configuration item": "gravitino.auxService.names",
+    "Description": "Comma-separated auxiliary services to start. iceberg-rest is the Gravitino IRC server, lance-rest the Lance REST server.",
+    "Default value": "(empty)"
+  },
+  {
+    "Configuration item": "gravitino.job.executor",
+    "Description": "Executor that runs jobs: the built-in local or k8s, or the name of a custom executor whose class is set by gravitino.jobExecutor.\u003cname\u003e.class.",
+    "Default value": "local"
+  },
+  {
+    "Configuration item": "gravitino.job.stagingDir",
+    "Description": "Directory holding staging files for running jobs. With multiple servers, put it on storage shared by all servers so that any server can return a job\u0027s output.",
+    "Default value": "/tmp/gravitino/jobs/staging"
+  },
+  {
+    "Configuration item": "gravitino.job.stagingDirKeepTimeInMs",
+    "Description": "How long in milliseconds a finished job\u0027s staging files are kept. Use at least 10 minutes outside testing.",
+    "Default value": "604800000 (7 days)"
+  },
+  {
+    "Configuration item": "gravitino.job.statusPullIntervalInMs",
+    "Description": "Interval in milliseconds between job status polls. Use at least 1 minute outside testing.",
+    "Default value": "300000 (5 minutes)"
+  },
+  {
+    "Configuration item": "gravitino.job.outputMaxLines",
+    "Description": "Maximum number of lines returned when fetching a job\u0027s stdout/stderr output.",
+    "Default value": "1000"
+  },
+  {
+    "Configuration item": "gravitino.job.outputMaxBytes",
+    "Description": "Maximum number of bytes returned from the tail of a job\u0027s stdout/stderr when fetching its output.",
+    "Default value": "262144 (256KB)"
+  },
+  {
+    "Configuration item": "gravitino.maintenance.compaction.minIntervalMs",
+    "Description": "Cooldown between finished compaction runs when commitTrigger\u003dtrue",
+    "Default value": "3600000 (1h)"
+  },
+  {
+    "Configuration item": "gravitino.maintenance.manifest-rewrite.minIntervalMs",
+    "Description": "Cooldown between finished manifest-rewrite runs when commitTrigger\u003dtrue",
+    "Default value": "3600000 (1h)"
+  },
+  {
+    "Configuration item": "gravitino.maintenance.snapshot-expiry.minIntervalMs",
+    "Description": "Cooldown between finished snapshot-expiry runs when commitTrigger\u003dtrue",
+    "Default value": "3600000 (1h)"
+  },
+  {
+    "Configuration item": "gravitino.kms.providers",
+    "Description": "Comma-separated KMS instance names, with no spaces after commas. Each name must match [A-Za-z0-9][A-Za-z0-9_-]* and cannot contain .. Duplicates fail startup.",
+    "Default value": "(empty)"
+  },
+  {
+    "Configuration item": "gravitino.kms.provider.\u003cname\u003e.className",
+    "Description": "Required factory class name for that instance. The class must have a no-arg constructor and implement KmsClientFactory.",
+    "Default value": "(none)"
+  },
+  {
+    "Configuration item": "gravitino.kms.provider.\u003cname\u003e.\u003ckey\u003e",
+    "Description": "Any other property under that name is passed to that factory. Nested dots in \u003ckey\u003e are allowed, as in endpoint.region.",
+    "Default value": "(none)"
+  },
+  {
+    "Configuration item": "gravitino.authenticator",
+    "Description": "It is deprecated. Please use gravitino.authenticators instead.",
+    "Default value": "simple",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.authenticators",
+    "Description": "The authenticators which Gravitino uses, setting as simple, basic, oauth or kerberos. Multiple authenticators are separated by commas. If a request is supported by multiple authenticators simultaneously, the first authenticator will be used by default.",
+    "Default value": "simple",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.authenticator.oauth.serviceAudience",
+    "Description": "The audience name when Gravitino uses OAuth as the authenticator.",
+    "Default value": "GravitinoServer",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.authenticator.oauth.allowSkewSecs",
+    "Description": "The JWT allows skew seconds when Gravitino uses OAuth as the authenticator.",
+    "Default value": "0",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.authenticator.oauth.defaultSignKey",
+    "Description": "The signing key of JWT when Gravitino uses OAuth as the authenticator.",
+    "Default value": "(none)",
+    "Required": "Yes if use oauth as the authenticator"
+  },
+  {
+    "Configuration item": "gravitino.authenticator.oauth.signAlgorithmType",
+    "Description": "The signature algorithm when Gravitino uses OAuth as the authenticator.",
+    "Default value": "RS256",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.authenticator.oauth.serverUri",
+    "Description": "The URI of the default OAuth server. Required when using StaticSignKeyValidator, not required for JWKS-based validators.",
+    "Default value": "(none)",
+    "Required": "Yes if using StaticSignKeyValidator"
+  },
+  {
+    "Configuration item": "gravitino.authenticator.oauth.tokenPath",
+    "Description": "The path for token of the default OAuth server. Required when using StaticSignKeyValidator, not required for JWKS-based validators.",
+    "Default value": "(none)",
+    "Required": "Yes if using StaticSignKeyValidator"
+  },
+  {
+    "Configuration item": "gravitino.authenticator.oauth.provider",
+    "Description": "OAuth provider type (default, oidc). Determines the Web UI authentication flow. Use \u0027oidc\u0027 for Web UI OIDC login, \u0027default\u0027 for legacy login or API-only authentication.",
+    "Default value": "default",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.authenticator.oauth.clientId",
+    "Description": "OAuth client ID for Web UI authentication.",
+    "Default value": "(none)",
+    "Required": "Yes if provider is oidc"
+  },
+  {
+    "Configuration item": "gravitino.authenticator.oauth.authority",
+    "Description": "OAuth authority/issuer URL for OIDC providers for web UI authentication. (e.g., Azure AD tenant URL).",
+    "Default value": "(none)",
+    "Required": "Yes if provider is oidc"
+  },
+  {
+    "Configuration item": "gravitino.authenticator.oauth.scope",
+    "Description": "OAuth scopes for Web UI authentication (space-separated).",
+    "Default value": "(none)",
+    "Required": "Yes if provider is oidc"
+  },
+  {
+    "Configuration item": "gravitino.authenticator.oauth.jwksUri",
+    "Description": "JWKS URI for server-side OAuth token validation. Required when using JWKS-based validation.",
+    "Default value": "(none)",
+    "Required": "Yes if tokenValidatorClass is org.apache.gravitino.server.authentication.JwksTokenValidator"
+  },
+  {
+    "Configuration item": "gravitino.authenticator.oauth.principalFields",
+    "Description": "JWT claim field(s) to use as principal identity. Comma-separated list for fallback in order (e.g., \u0027preferred_username,email,sub\u0027).",
+    "Default value": "sub",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.authenticator.oauth.groupsFields",
+    "Description": "JWT claim field(s) to use as group membership. Comma-separated list for fallback in order (e.g., \u0027groups,roles\u0027).",
+    "Default value": "groups",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.authenticator.oauth.tokenValidatorClass",
+    "Description": "Fully qualified class name of the OAuth token validator implementation. Use org.apache.gravitino.server.authentication.JwksTokenValidator for JWKS-based validation or org.apache.gravitino.server.authentication.StaticSignKeyValidator for static key validation.",
+    "Default value": "org.apache.gravitino.server.authentication.StaticSignKeyValidator",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.authenticator.oauth.principalMapper",
+    "Description": "Principal mapper type for OAuth. Use \u0027regex\u0027 for regex-based mapping, or provide a fully qualified class name implementing org.apache.gravitino.auth.PrincipalMapper.",
+    "Default value": "regex",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.authenticator.oauth.principalMapper.regex.pattern",
+    "Description": "Regex pattern for OAuth principal mapping. First capture group becomes the mapped principal. Only used when principalMapper is \u0027regex\u0027.",
+    "Default value": "^(.*)$",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.authenticator.oauth.groupMapper",
+    "Description": "Group mapper type for OAuth. Use \u0027regex\u0027 for regex-based mapping, or provide a fully qualified class name implementing org.apache.gravitino.auth.GroupMapper.",
+    "Default value": "regex",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.authenticator.oauth.groupMapper.regex.pattern",
+    "Description": "Regex pattern for OAuth group mapping. First capture group becomes the mapped group. Only used when groupMapper is \u0027regex\u0027.",
+    "Default value": "^(.*)$",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.authenticator.kerberos.principal",
+    "Description": "Indicates the Kerberos principal to be used for HTTP endpoint. Principal should start with HTTP/.",
+    "Default value": "(none)",
+    "Required": "Yes if use kerberos as the authenticator"
+  },
+  {
+    "Configuration item": "gravitino.authenticator.kerberos.keytab",
+    "Description": "Location of the keytab file with the credentials for the principal.",
+    "Default value": "(none)",
+    "Required": "Yes if use kerberos as the authenticator"
+  },
+  {
+    "Configuration item": "gravitino.authenticator.kerberos.principalMapper",
+    "Description": "Principal mapper type for Kerberos. Use \u0027regex\u0027 for regex-based mapping, or provide a fully qualified class name implementing org.apache.gravitino.auth.PrincipalMapper.",
+    "Default value": "regex",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.authenticator.kerberos.principalMapper.regex.pattern",
+    "Description": "Regex pattern for Kerberos principal mapping. First capture group becomes the mapped principal. Only used when principalMapper is \u0027regex\u0027.",
+    "Default value": "([^@]+).*",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.auxService.names",
+    "Description": "The auxiliary service name of the Gravitino Iceberg REST catalog service. Use iceberg-rest.",
+    "Default value": "(none)",
+    "Required": "Yes"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.classpath",
+    "Description": "The classpath of the Gravitino Iceberg REST catalog service. Use iceberg-rest-server/libs, iceberg-rest-server/conf for the regular Iceberg dependencies or iceberg-rest-server-experiment/libs, iceberg-rest-server-experiment/conf for the experimental dependencies. It supports both absolute and relative paths.",
+    "Default value": "(none)",
+    "Required": "Yes"
+  }
+]

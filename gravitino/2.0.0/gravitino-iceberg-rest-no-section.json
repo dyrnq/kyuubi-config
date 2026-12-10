@@ -1,0 +1,626 @@
+[
+  {
+    "Configuration item": "gravitino.iceberg-rest.classpath",
+    "Description": "The classpath of the Gravitino Iceberg REST catalog service. Use iceberg-rest-server/libs, iceberg-rest-server/conf for the regular Iceberg dependencies or iceberg-rest-server-experiment/libs, iceberg-rest-server-experiment/conf for the experimental dependencies. It supports both absolute and relative paths.",
+    "Default value": "(none)",
+    "Required": "Yes"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.host",
+    "Description": "The host of the Gravitino Iceberg REST catalog service.",
+    "Default value": "0.0.0.0",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.httpPort",
+    "Description": "The port of the Gravitino Iceberg REST catalog service.",
+    "Default value": "9001",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.minThreads",
+    "Description": "The minimum number of threads in the thread pool used by the Jetty web server. minThreads is 8 if the value is less than 8.",
+    "Default value": "Math.max(Math.min(Runtime.getRuntime().availableProcessors() * 2, 100), 8)",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.maxThreads",
+    "Description": "The maximum number of threads in the thread pool used by the Jetty web server. maxThreads is 8 if the value is less than 8, and maxThreads must be greater than or equal to minThreads.",
+    "Default value": "Math.max(Runtime.getRuntime().availableProcessors() * 4, 400)",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.threadPoolWorkQueueSize",
+    "Description": "The size of the queue in the thread pool used by Gravitino Iceberg REST catalog service.",
+    "Default value": "100",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.stopTimeout",
+    "Description": "The amount of time in ms for the Gravitino Iceberg REST catalog service to stop gracefully. For more information, see org.eclipse.jetty.server.Server#setStopTimeout.",
+    "Default value": "30000",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.idleTimeout",
+    "Description": "The timeout in ms of idle connections.",
+    "Default value": "30000",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.requestHeaderSize",
+    "Description": "The maximum size of an HTTP request.",
+    "Default value": "131072",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.responseHeaderSize",
+    "Description": "The maximum size of an HTTP response.",
+    "Default value": "131072",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.includeErrorStackTrace",
+    "Description": "Whether error responses include server-side stack traces. Set this to false in new deployments because responses can expose internal implementation details.",
+    "Default value": "true",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.metrics.enabled",
+    "Description": "Whether standalone mode serves metrics endpoints. Ignored in auxiliary mode; use the Gravitino server endpoint there. Enable only on a trusted network.",
+    "Default value": "false",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.customFilters",
+    "Description": "Comma-separated list of filter class names to apply to the APIs.",
+    "Default value": "(none)",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.trustedProxies",
+    "Description": "Comma-separated list of IP addresses or CIDR blocks of reverse proxies whose X-Forwarded-For header is trusted when recording the client address in audit events.",
+    "Default value": "(none)",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.requestHeaderAllowlist",
+    "Description": "Comma-separated HTTP header names to capture in request MDC and audit events; sensitive names are rejected. See request correlation headers.",
+    "Default value": "(none)",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.advertised-uri",
+    "Description": "The public endpoint reported to clients that discover the service through the Gravitino server. Must be an absolute http/https URI with a host and no query or fragment.",
+    "Default value": "(none)",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.async-cleanup.worker-threads",
+    "Description": "Worker pool size per server. Each worker claims and runs cleanup jobs from the shared backend table.",
+    "Default value": "2",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.async-cleanup.delete-threads",
+    "Description": "Server-wide file-delete pool size shared by cleanup jobs.",
+    "Default value": "4",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.async-cleanup.delete-batch-size",
+    "Description": "Number of files per bulk-delete batch.",
+    "Default value": "1000",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.async-cleanup.poll-interval-secs",
+    "Description": "Worker polling interval in seconds. This also controls retry pacing for pending jobs.",
+    "Default value": "5",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.async-cleanup.heartbeat-timeout-secs",
+    "Description": "Age in seconds after which a running job with no fresh heartbeat can be reclaimed by another worker.",
+    "Default value": "300",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.async-cleanup.max-attempts",
+    "Description": "Number of failed attempts before a cleanup job is marked FAILED.",
+    "Default value": "5",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.async-cleanup.retention-hours",
+    "Description": "Retention time for terminal SUCCEEDED or FAILED cleanup rows before pruning.",
+    "Default value": "720",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.idempotency-enabled",
+    "Description": "Whether to honor the Idempotency-Key header. When false, the header is ignored and no lifetime is advertised.",
+    "Default value": "false",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.idempotency-key-lifetime",
+    "Description": "The client reuse window for a key, an ISO-8601 duration such as PT30M. Advertised to clients as idempotency-key-lifetime.",
+    "Default value": "PT30M",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.idempotency-store-type",
+    "Description": "The store holding idempotency records: in-memory, jdbc in auxiliary mode, or the fully-qualified class name of an IdempotencyStore implementation.",
+    "Default value": "in-memory",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.idempotency-max-entries",
+    "Description": "The maximum number of records retained by the in-memory store. Records beyond it are evicted before their reuse window elapses.",
+    "Default value": "10000",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.idempotency-store-type",
+    "Description": "Select jdbc for durable storage, in-memory for node-local storage, or a custom implementation class.",
+    "Default value": "in-memory",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.idempotency-cleanup-interval",
+    "Description": "Time between bounded JDBC cleanup passes, as an ISO-8601 duration of at least one millisecond.",
+    "Default value": "PT5M",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.catalog-backend",
+    "Description": "The Catalog backend of the Gravitino Iceberg REST catalog service. Use the value hive for the Hive catalog backend.",
+    "Default value": "memory",
+    "Required": "Yes"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.uri",
+    "Description": "The Hive metadata address, such as thrift://127.0.0.1:9083.",
+    "Default value": "(none)",
+    "Required": "Yes"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.warehouse",
+    "Description": "The warehouse directory of the Hive catalog, such as /user/hive/warehouse-hive/.",
+    "Default value": "(none)",
+    "Required": "Yes"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.catalog-backend-name",
+    "Description": "The catalog backend name passed to underlying Iceberg catalog backend. Catalog name in JDBC backend is used to isolate namespace and tables.",
+    "Default value": "hive for Hive backend, jdbc for JDBC backend, memory for memory backend",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.catalog-backend",
+    "Description": "The Catalog backend of the Gravitino Iceberg REST catalog service. Use the value jdbc for the JDBC catalog backend.",
+    "Default value": "memory",
+    "Required": "Yes"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.uri",
+    "Description": "The JDBC connection address, such as jdbc:postgresql://127.0.0.1:5432 for Postgres, or jdbc:mysql://127.0.0.1:3306/ for mysql.",
+    "Default value": "(none)",
+    "Required": "Yes"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.warehouse",
+    "Description": "The warehouse directory of JDBC catalog. Set the HDFS prefix if using HDFS, such as hdfs://127.0.0.1:9000/user/hive/warehouse-jdbc",
+    "Default value": "(none)",
+    "Required": "Yes"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.catalog-backend-name",
+    "Description": "The catalog name passed to underlying Iceberg catalog backend. Catalog name in JDBC backend is used to isolate namespace and tables.",
+    "Default value": "jdbc for JDBC backend",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.jdbc-user",
+    "Description": "The username of the JDBC connection.",
+    "Default value": "(none)",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.jdbc-password",
+    "Description": "The password of the JDBC connection.",
+    "Default value": "(none)",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.jdbc-initialize",
+    "Description": "Whether to initialize the meta tables when creating the JDBC catalog.",
+    "Default value": "true",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.jdbc-driver",
+    "Description": "com.mysql.jdbc.Driver or com.mysql.cj.jdbc.Driver for MySQL, org.postgresql.Driver for PostgreSQL.",
+    "Default value": "(none)",
+    "Required": "Yes"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.jdbc-schema-version",
+    "Description": "The schema version of the JDBC catalog. Defaults to V1 to enable view support. Set to V0 only if you need to opt out of view support. Once the underlying database is migrated to V1, this property is no longer required on subsequent restarts.",
+    "Default value": "V1",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.jdbc.strict-mode",
+    "Description": "Whether the JDBC catalog runs in strict mode. Defaults to true so that creating a table or view in a namespace that does not exist fails with NoSuchNamespace (HTTP 404), matching the Iceberg REST specification. Set to false to restore the legacy behavior of implicitly creating the namespace.",
+    "Default value": "true",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.catalog-backend",
+    "Description": "The Catalog backend of the Gravitino Iceberg REST catalog service. Use the value rest for the REST catalog backend.",
+    "Default value": "memory",
+    "Required": "Yes"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.uri",
+    "Description": "The Iceberg REST catalog URI (IRC2), such as http://127.0.0.1:9001/iceberg.",
+    "Default value": "(none)",
+    "Required": "Yes"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.warehouse",
+    "Description": "The catalog name in the Iceberg REST spec. Set to a specific catalog name, or leave empty to use the default catalog on IRC2.",
+    "Default value": "(none)",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.rest-client-connection-timeout-ms",
+    "Description": "The HTTP connection timeout in milliseconds for IRC1 requests to the REST catalog backend.",
+    "Default value": "10000",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.rest-client-socket-timeout-ms",
+    "Description": "The HTTP socket timeout in milliseconds for IRC1 requests to the REST catalog backend.",
+    "Default value": "60000",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.data-access",
+    "Description": "Data access mode exposed to Iceberg REST clients via /v1/config. Supported values: vended-credentials, remote-signing.",
+    "Default value": "(none)",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.disable-rest-authz",
+    "Description": "Whether IRC1 disables authorization when the target backend catalog is a REST catalog. Set to false if you want IRC1 to enforce authorization before proxying.",
+    "Default value": "true",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.rest-backend-auth-type",
+    "Description": "How IRC1 authenticates to IRC2. user-token forwards the calling user\u0027s access token. service-account connects with the credential below.",
+    "Default value": "user-token",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.rest-backend-token",
+    "Description": "Static bearer token the service account presents to IRC2.",
+    "Default value": "(none)",
+    "Required": "One of token or credential with service-account"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.rest-backend-credential",
+    "Description": "OAuth2 client credential (client_id:client_secret) the service account exchanges for a token.",
+    "Default value": "(none)",
+    "Required": "One of token or credential with service-account"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.rest-backend-oauth2-server-uri",
+    "Description": "OAuth2 token endpoint for the client credential. Defaults to IRC2\u0027s own token endpoint.",
+    "Default value": "(none)",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.rest-backend-scope",
+    "Description": "OAuth2 scope requested with the client credential.",
+    "Default value": "(none)",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.rest-backend-storage-credential-source",
+    "Description": "Who issues storage credentials for tables of the federated catalog. remote passes through IRC2\u0027s credentials. local uses IRC1\u0027s credential-providers. A service-account catalog always uses local, regardless of this setting.",
+    "Default value": "remote",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.catalog-backend",
+    "Description": "The Catalog backend of the Gravitino Iceberg REST catalog service. Use the value custom for the custom catalog backend.",
+    "Default value": "memory",
+    "Required": "Yes"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.catalog-backend-impl",
+    "Description": "The fully-qualified class name of a custom catalog implementation, only worked if catalog-backend is custom.",
+    "Default value": "(none)",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.catalog-config-provider",
+    "Description": "The className of catalog configuration provider, Gravitino provides build-in static-config-provider and dynamic-config-provider, you could also develop a custom class that implements apache.gravitino.iceberg.service.provider.IcebergConfigProvider and add the corresponding jar file to the Iceberg REST service classpath directory.",
+    "Default value": "static-config-provider",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.gravitino-uri",
+    "Description": "The uri of Gravitino server address, only worked if catalog-config-provider is dynamic-config-provider. Not required when running as an auxiliary service embedded in Gravitino server.",
+    "Default value": "(none)",
+    "Required": "Yes, when using dynamic-config-provider in standalone mode"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.gravitino-metalake",
+    "Description": "The metalake name that dynamic-config-provider used to request to Gravitino, only worked if catalog-config-provider is dynamic-config-provider.",
+    "Default value": "(none)",
+    "Required": "Yes, when using dynamic-config-provider"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.default-catalog-name",
+    "Description": "The default catalog name used by Iceberg REST server if the Iceberg REST client doesn\u0027t specify the catalog name explicitly. Only worked if catalog-config-provider is dynamic-config-provider.",
+    "Default value": "(none)",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.catalog-cache-eviction-interval-ms",
+    "Description": "Catalog cache eviction interval.",
+    "Default value": "3600000",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.gravitino-auth-type",
+    "Description": "The auth type for communicating with the Gravitino server. Supported values: simple, oauth2.",
+    "Default value": "simple",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.gravitino-simple.user-name",
+    "Description": "The username when using simple auth type.",
+    "Default value": "iceberg-rest-server",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.gravitino-oauth2.server-uri",
+    "Description": "The OAuth2 server uri address.",
+    "Default value": "(none)",
+    "Required": "Yes, for oauth2"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.gravitino-oauth2.credential",
+    "Description": "The credential to request the OAuth2 token.",
+    "Default value": "(none)",
+    "Required": "Yes, for oauth2"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.gravitino-oauth2.token-path",
+    "Description": "The path for token of the default OAuth server.",
+    "Default value": "(none)",
+    "Required": "Yes, for oauth2"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.gravitino-oauth2.scope",
+    "Description": "The scope to request the OAuth2 token.",
+    "Default value": "(none)",
+    "Required": "Yes, for oauth2"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.authentication.type",
+    "Description": "The authentication type for HDFS warehouse access. Supports kerberos and simple for Hive and JDBC catalog backends.",
+    "Default value": "simple",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.authentication.impersonation-enable",
+    "Description": "Whether to enable impersonation for the Iceberg catalog.",
+    "Default value": "false",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.hive.metastore.sasl.enabled",
+    "Description": "Whether to enable SASL when connecting to a Kerberos Hive Metastore.",
+    "Default value": "false",
+    "Required": "No. Set to true in most cases when gravitino.iceberg-rest.authentication.type is kerberos (some deployments use SSL instead, but that is rare)."
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.authentication.kerberos.principal",
+    "Description": "The principal for Kerberos authentication.",
+    "Default value": "(none)",
+    "Required": "Yes, if gravitino.iceberg-rest.authentication.type is kerberos."
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.authentication.kerberos.keytab-uri",
+    "Description": "The URI of the keytab for Kerberos authentication.",
+    "Default value": "(none)",
+    "Required": "Yes, if gravitino.iceberg-rest.authentication.type is kerberos."
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.authentication.kerberos.check-interval-sec",
+    "Description": "The check interval of Kerberos credential for the Iceberg catalog.",
+    "Default value": "60",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.authentication.kerberos.keytab-fetch-timeout-sec",
+    "Description": "The fetch timeout for retrieving Kerberos keytab from authentication.kerberos.keytab-uri.",
+    "Default value": "60",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.io-impl",
+    "Description": "The IO implementation for FileIO in Iceberg. Set it to org.apache.iceberg.aws.s3.S3FileIO to explicitly use S3FileIO.",
+    "Default value": "org.apache.iceberg.io.ResolvingFileIO",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.s3-endpoint",
+    "Description": "An alternative endpoint of the S3 service, This could be used for S3FileIO with any s3-compatible object storage service that has a different endpoint, or access a private S3 endpoint in a virtual private cloud.",
+    "Default value": "(none)",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.s3-region",
+    "Description": "The region of the S3 service, like us-west-2.",
+    "Default value": "(none)",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.s3-path-style-access",
+    "Description": "Whether to use path style access for S3.",
+    "Default value": "false",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.io-impl",
+    "Description": "The IO implementation for FileIO in Iceberg. Set it to org.apache.iceberg.aliyun.oss.OSSFileIO to explicitly use OSSFileIO.",
+    "Default value": "org.apache.iceberg.io.ResolvingFileIO",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.oss-endpoint",
+    "Description": "The endpoint of Aliyun OSS service.",
+    "Default value": "(none)",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.oss-region",
+    "Description": "The region of the OSS service, like oss-cn-hangzhou, only used when credential-providers is oss-token.",
+    "Default value": "(none)",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.io-impl",
+    "Description": "The IO implementation for FileIO in Iceberg. Set it to org.apache.iceberg.gcp.gcs.GCSFileIO to explicitly use GCSFileIO.",
+    "Default value": "org.apache.iceberg.io.ResolvingFileIO",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.gcs-service-account-file",
+    "Description": "Path of the GCS service account JSON file. Used for server-side FileIO and for gcs-token credential vending.",
+    "Default value": "GCS Application default credential.",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.io-impl",
+    "Description": "The IO implementation for FileIO in Iceberg. Set it to org.apache.iceberg.azure.adlsv2.ADLSFileIO to explicitly use ADLSFileIO.",
+    "Default value": "org.apache.iceberg.io.ResolvingFileIO",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.io-impl",
+    "Description": "The IO implementation for FileIO in Iceberg. Use the fully qualified class name to override the default implementation.",
+    "Default value": "org.apache.iceberg.io.ResolvingFileIO",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.jdbc-schema-version",
+    "Description": "The schema version of the JDBC catalog backend. Defaults to V1 to enable view operations. Set to V0 to opt out.",
+    "Default value": "V1",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.clients",
+    "Description": "The client pool size of the catalog.",
+    "Default value": "2",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.jdbc.options",
+    "Description": "Extra JDBC connection options passed through to the Iceberg JDBC catalog. For PostgreSQL, -c plan_cache_mode\u003dforce_custom_plan keeps existence checks on custom plans.",
+    "Default value": "(none)",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.metricsStore",
+    "Description": "The Iceberg metrics storage class name.",
+    "Default value": "(none)",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.metricsStoreRetainDays",
+    "Description": "The days to retain Iceberg metrics in store, the value not greater than 0 means retain forever.",
+    "Default value": "-1",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.metricsQueueCapacity",
+    "Description": "The size of queue to store metrics temporally before storing to the persistent storage. Metrics will be dropped when queue is full.",
+    "Default value": "1000",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.jdbc-metrics.url",
+    "Description": "The JDBC connection address, such as jdbc:postgresql://127.0.0.1:5432/database for Postgres, or jdbc:mysql://127.0.0.1:3306/database for mysql.",
+    "Default value": "(none)",
+    "Required": "Yes"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.jdbc-metrics.jdbc-user",
+    "Description": "The username of the JDBC connection.",
+    "Default value": "(none)",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.jdbc-metrics.jdbc-password",
+    "Description": "The password of the JDBC connection.",
+    "Default value": "(none)",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.jdbc-metrics.jdbc-driver",
+    "Description": "com.mysql.jdbc.Driver or com.mysql.cj.jdbc.Driver for MySQL, org.postgresql.Driver for PostgreSQL.",
+    "Default value": "(none)",
+    "Required": "Yes"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.table-metadata-cache-impl",
+    "Description": "The implementation of the table metadata cache. Set to empty string(\"\") if catalog-backend is rest catalog, or custom catalog without the SupportsMetadataLocation interface.",
+    "Default value": "org.apache.gravitino.iceberg.common.cache.LocalTableMetadataCache",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.table-metadata-cache-capacity",
+    "Description": "The capacity of the table metadata cache.",
+    "Default value": "1000",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.table-metadata-cache-expire-minutes",
+    "Description": "The expiration time (in minutes) of the table metadata cache.",
+    "Default value": "60",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.scan-plan-cache-impl",
+    "Description": "The implementation of the scan plan cache.",
+    "Default value": "(none)",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.scan-plan-cache-capacity",
+    "Description": "The capacity of the scan plan cache.",
+    "Default value": "200",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.scan-plan-cache-expire-minutes",
+    "Description": "The expiration time (in minutes) of the scan plan cache.",
+    "Default value": "60",
+    "Required": "No"
+  },
+  {
+    "Configuration item": "gravitino.iceberg-rest.extension-packages",
+    "Description": "Comma-separated list of Iceberg REST API packages to expand.",
+    "Default value": "(none)",
+    "Required": "No"
+  }
+]

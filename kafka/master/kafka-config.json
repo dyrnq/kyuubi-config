@@ -85,7 +85,7 @@
       },
       {
         "Name": "broker.id",
-        "Desc": "The broker id for this server.",
+        "Desc": "The broker id for this server. This configuration is deprecated and will be removed in Apache Kafka 5.0. Please use node.id instead.",
         "Type": "int",
         "Default": "-1",
         "Valid Values": "",
@@ -642,6 +642,24 @@
         "Update Mode": "read-only"
       },
       {
+        "Name": "sasl.oauthbearer.expected.audience",
+        "Desc": "The comma-delimited setting for the broker to use to verify that the JWT was issued for one of the expected audiences. The JWT will be inspected for the standard OAuth \"aud\" claim and the broker will match the value(s) from the JWT\u0027s \"aud\" claim to see if there is an exact match. If there is no match, the broker will reject the JWT and authentication will fail. Required if sasl.oauthbearer.jwks.endpoint.url is set, with the ability to opt-out using sasl.oauthbearer.allow.unverified.audience.",
+        "Type": "list",
+        "Default": "\"\"",
+        "Valid Values": "",
+        "Importance": "high",
+        "Update Mode": "read-only"
+      },
+      {
+        "Name": "sasl.oauthbearer.expected.issuer",
+        "Desc": "The setting for the broker to use to verify that the JWT was created by the expected issuer. The JWT will be inspected for the standard OAuth \"iss\" claim and the broker will match it exactly against what is in the JWT\u0027s \"iss\" claim. If there is no match, the broker will reject the JWT and authentication will fail. Required if sasl.oauthbearer.jwks.endpoint.url is set, with the ability to opt-out using sasl.oauthbearer.allow.unverified.issuer.",
+        "Type": "string",
+        "Default": "null",
+        "Valid Values": "",
+        "Importance": "high",
+        "Update Mode": "read-only"
+      },
+      {
         "Name": "share.coordinator.load.buffer.size",
         "Desc": "Batch size for reading from the share-group state topic when loading state information into the cache (soft-limit, overridden if records are too large).",
         "Type": "int",
@@ -966,6 +984,24 @@
         "Update Mode": "read-only"
       },
       {
+        "Name": "errors.deadletterqueue.auto.create.topics.enable",
+        "Desc": "Whether automatic creation of DLQ topics is enabled (KIP-1191). When a share group has a DLQ topic configured, this setting controls whether the broker will automatically create the topic if it does not exist.",
+        "Type": "boolean",
+        "Default": "false",
+        "Valid Values": "",
+        "Importance": "medium",
+        "Update Mode": "cluster-wide"
+      },
+      {
+        "Name": "errors.deadletterqueue.topic.name.prefix",
+        "Desc": "The required prefix of topic names used by dead-letter queue topics for share groups. When set to \"\", there is no restriction on the names used for dead-letter queue topics.",
+        "Type": "string",
+        "Default": "dlq.",
+        "Valid Values": "",
+        "Importance": "medium",
+        "Update Mode": "cluster-wide"
+      },
+      {
         "Name": "fetch.max.bytes",
         "Desc": "The maximum number of bytes we will return for a fetch request. Must be at least 1024.",
         "Type": "int",
@@ -1012,7 +1048,7 @@
       },
       {
         "Name": "group.consumer.assignors",
-        "Desc": "The server side assignors as a list of either names for builtin assignors or full class names for customer assignors. The first one in the list is considered as the default assignor to be used in the case where the consumer does not specify an assignor. The supported builtin assignors are: uniform, range.",
+        "Desc": "The server side assignors as a list of either names for builtin assignors or full class names for customer assignors. The first one in the list is considered as the default assignor to be used in the case where the consumer does not specify an assignor. Changing the default assignor does not trigger a rebalance for existing groups; the new default takes effect on the next rebalance. The supported builtin assignors are: uniform, range.",
         "Type": "list",
         "Default": "uniform,range",
         "Valid Values": "",
@@ -1066,7 +1102,7 @@
       },
       {
         "Name": "group.consumer.migration.policy",
-        "Desc": "The config that enables converting the non-empty classic group using the consumer embedded protocol to the non-empty consumer group using the consumer group protocol and vice versa; conversions of empty groups in both directions are always enabled regardless of this policy. bidirectional: both upgrade from classic group to consumer group and downgrade from consumer group to classic group are enabled, upgrade: only upgrade from classic group to consumer group is enabled, downgrade: only downgrade from consumer group to classic group is enabled, disabled: neither upgrade nor downgrade is enabled.",
+        "Desc": "The config that enables converting the non-empty classic group using the consumer embedded protocol to the non-empty consumer group using the consumer group protocol and vice versa; conversions of empty groups in both directions are always enabled regardless of this policy. bidirectional: both upgrade from classic group to consumer group and downgrade from consumer group to classic group are enabled, upgrade: only upgrade from classic group to consumer group is enabled, downgrade: only downgrade from consumer group to classic group is enabled, disabled: neither upgrade nor downgrade is enabled. In this mode a member using the classic protocol is not allowed to join or rejoin a non-empty consumer group; if a group is already mixed (for example because this policy was changed), its classic-protocol members are rejected when they next attempt to rejoin.",
         "Type": "string",
         "Default": "bidirectional",
         "Valid Values": "(case insensitive) [DISABLED, DOWNGRADE, UPGRADE, BIDIRECTIONAL]",
@@ -1371,6 +1407,15 @@
         "Update Mode": "cluster-wide"
       },
       {
+        "Name": "group.streams.assignors",
+        "Desc": "The server side task assignors for streams groups as a list of either names for built-in assignors or fully qualified class names for custom assignors. The first one in the list is considered as the default assignor to be used in the case where the streams group does not specify an assignor. Changing the default assignor does not trigger a rebalance for existing groups; the new default takes effect on the next rebalance. The supported built-in assignors are: sticky.",
+        "Type": "list",
+        "Default": "sticky",
+        "Valid Values": "",
+        "Importance": "medium",
+        "Update Mode": "read-only"
+      },
+      {
         "Name": "group.streams.heartbeat.interval.ms",
         "Desc": "The heartbeat interval given to the members.",
         "Type": "int",
@@ -1475,6 +1520,15 @@
         "Type": "int",
         "Default": "45000 (45 seconds)",
         "Valid Values": "[1,...]",
+        "Importance": "medium",
+        "Update Mode": "read-only"
+      },
+      {
+        "Name": "group.streams.topology.description.plugin.class",
+        "Desc": "The fully qualified class name of a StreamsGroupTopologyDescriptionPlugin implementation. When not set, the feature is disabled.",
+        "Type": "class",
+        "Default": "null",
+        "Valid Values": "",
         "Importance": "medium",
         "Update Mode": "read-only"
       },
@@ -1686,6 +1740,24 @@
         "Update Mode": "cluster-wide"
       },
       {
+        "Name": "log.remote.copy.lag.bytes",
+        "Desc": "Controls one of the two upload eligibility checks (time and size) for copying segments to remote storage. A non-active segment is upload-eligible when either this size-based check or log.remote.copy.lag.ms is satisfied. When set to 0, uploads are immediately eligible regardless of lag checks. When set to a positive value (bytes), the segment is size-eligible once bytes of newer local log data after that segment reaches this value. When set to -1, this value is derived from effective local retention size (log.local.retention.bytes). If that effective local retention size is unlimited (-1), this size-based check is not applied. A positive value should not exceed effective local retention size unless local retention is unlimited (-1).",
+        "Type": "long",
+        "Default": "-1",
+        "Valid Values": "[-1,...]",
+        "Importance": "medium",
+        "Update Mode": "cluster-wide"
+      },
+      {
+        "Name": "log.remote.copy.lag.ms",
+        "Desc": "Controls one of the two upload eligibility checks (time and size) for copying segments to remote storage. A non-active segment is upload-eligible when either this time-based check or log.remote.copy.lag.bytes is satisfied. When set to 0, uploads are immediately eligible regardless of lag checks. When set to a positive value (ms), the segment is time-eligible once elapsed time since its latest record reaches this value. When set to -1, this value is derived from effective local retention time (log.local.retention.ms). If that effective local retention time is unlimited (-1), this time-based check is not applied. A positive value should not exceed effective local retention time unless local retention is unlimited (-1).",
+        "Type": "long",
+        "Default": "0",
+        "Valid Values": "[-1,...]",
+        "Importance": "medium",
+        "Update Mode": "cluster-wide"
+      },
+      {
         "Name": "log.retention.check.interval.ms",
         "Desc": "The frequency in milliseconds that the log cleaner checks whether any log is eligible for deletion",
         "Type": "long",
@@ -1727,6 +1799,15 @@
         "Type": "string",
         "Default": "\"\"",
         "Valid Values": "",
+        "Importance": "medium",
+        "Update Mode": "cluster-wide"
+      },
+      {
+        "Name": "max.decompressed.message.bytes",
+        "Desc": "The maximum decompressed size, in bytes, of a single record the broker will accept; larger records are rejected with an InvalidRecordException. It is enforced where the broker decompresses records: produce validation of compressed batches, log compaction, and offset lookups by timestamp or max timestamp against the local log or remote storage. Unlike max.message.bytes, which bounds the compressed batch on the wire, this bounds the decompressed size of an individual record. Lowering it below the size of already-stored records makes compaction and timestamp offset lookups of affected partitions fail until it is raised again. The default imposes no limit beyond the largest record the broker could allocate anyway; set a smaller value to enforce a per-record cap. This can be set per topic with the topic level max.decompressed.message.bytes config.",
+        "Type": "int",
+        "Default": "2147483639",
+        "Valid Values": "[1,...,2147483639]",
         "Importance": "medium",
         "Update Mode": "cluster-wide"
       },
@@ -2170,6 +2251,24 @@
         "Valid Values": "",
         "Importance": "medium",
         "Update Mode": "per-broker"
+      },
+      {
+        "Name": "sasl.oauthbearer.allow.unverified.audience",
+        "Desc": "The (optional) setting that allows the broker to validate JWTs without verifying the audience. By default the broker requires sasl.oauthbearer.expected.audience to be set whenever sasl.oauthbearer.jwks.endpoint.url is configured, and rejects any JWT whose \"aud\" claim does not match one of the expected audiences. When this is set to true that requirement is lifted: the \"aud\" claim is no longer checked and a JWT bearing any (or no) audience is accepted. Leaving the audience unverified is insecure and strongly discouraged; enable it only for deployments that intentionally accept tokens regardless of their intended audience. The default value is \u0027false\u0027.",
+        "Type": "boolean",
+        "Default": "false",
+        "Valid Values": "",
+        "Importance": "medium",
+        "Update Mode": "read-only"
+      },
+      {
+        "Name": "sasl.oauthbearer.allow.unverified.issuer",
+        "Desc": "The (optional) setting that allows the broker to validate JWTs without verifying the issuer. By default the broker requires sasl.oauthbearer.expected.issuer to be set whenever sasl.oauthbearer.jwks.endpoint.url is configured, and rejects any JWT whose \"iss\" claim does not match the expected issuer. When this is set to true that requirement is lifted: the \"iss\" claim is no longer checked and a JWT bearing any (or no) issuer is accepted. Leaving the issuer unverified is insecure and strongly discouraged; enable it only for deployments that intentionally accept tokens regardless of which issuer minted them. The default value is \u0027false\u0027.",
+        "Type": "boolean",
+        "Default": "false",
+        "Valid Values": "",
+        "Importance": "medium",
+        "Update Mode": "read-only"
       },
       {
         "Name": "sasl.oauthbearer.assertion.algorithm",
@@ -2703,6 +2802,15 @@
         "Update Mode": "read-only"
       },
       {
+        "Name": "group.streams.rack.aware.assignment.tags",
+        "Desc": "List of client tag keys used to distribute standby replicas across Kafka Streams instances. When configured, and the used broker-side assignor supports it, it will make a best-effort to distribute standby tasks over each client tag dimension.",
+        "Type": "list",
+        "Default": "\"\"",
+        "Valid Values": "",
+        "Importance": "low",
+        "Update Mode": "read-only"
+      },
+      {
         "Name": "kafka.metrics.polling.interval.secs",
         "Desc": "The metrics polling interval (in seconds) which can be used in kafka.metrics.reporters implementations.",
         "Type": "int",
@@ -2914,24 +3022,6 @@
         "Desc": "The (optional) value in seconds to allow for differences between the time of the OAuth/OIDC identity provider and the broker.",
         "Type": "int",
         "Default": "30",
-        "Valid Values": "",
-        "Importance": "low",
-        "Update Mode": "read-only"
-      },
-      {
-        "Name": "sasl.oauthbearer.expected.audience",
-        "Desc": "The (optional) comma-delimited setting for the broker to use to verify that the JWT was issued for one of the expected audiences. The JWT will be inspected for the standard OAuth \"aud\" claim and if this value is set, the broker will match the value from JWT\u0027s \"aud\" claim to see if there is an exact match. If there is no match, the broker will reject the JWT and authentication will fail.",
-        "Type": "list",
-        "Default": "\"\"",
-        "Valid Values": "",
-        "Importance": "low",
-        "Update Mode": "read-only"
-      },
-      {
-        "Name": "sasl.oauthbearer.expected.issuer",
-        "Desc": "The (optional) setting for the broker to use to verify that the JWT was created by the expected issuer. The JWT will be inspected for the standard OAuth \"iss\" claim and if this value is set, the broker will match it exactly against what is in the JWT\u0027s \"iss\" claim. If there is no match, the broker will reject the JWT and authentication will fail.",
-        "Type": "string",
-        "Default": "null",
         "Valid Values": "",
         "Importance": "low",
         "Update Mode": "read-only"
@@ -3149,6 +3239,15 @@
         "Importance": "medium"
       },
       {
+        "Name": "errors.deadletterqueue.group.enable",
+        "Desc": "Enable this topic to be used as a dead-letter queue for share groups. When set to true, share groups can write undeliverable records to this topic. When set to false (the default), attempts to use this topic as a DLQ will be rejected.",
+        "Type": "boolean",
+        "Default": "false",
+        "Valid Values": "",
+        "Server Default Property": "null",
+        "Importance": "medium"
+      },
+      {
         "Name": "file.delete.delay.ms",
         "Desc": "The time to wait before deleting a file from the filesystem",
         "Type": "long",
@@ -3222,11 +3321,20 @@
       },
       {
         "Name": "max.compaction.lag.ms",
-        "Desc": "The maximum time a message will remain ineligible for compaction in the log. Only applicable for logs that are being compacted.",
+        "Desc": "The maximum time a message will remain ineligible for compaction in the log. Only applicable for logs that are being compacted. Because the active segment is never compacted, for compacted topics this value also drives active segment rolling: the effective time-based roll threshold is the smaller of segment.ms and max.compaction.lag.ms. Active segment rolling moves records out of the active segment, after which max.compaction.lag.ms makes them eligible for compaction even if min.cleanable.dirty.ratio is not met. See log compaction.",
         "Type": "long",
         "Default": "9223372036854775807",
         "Valid Values": "[1,...]",
         "Server Default Property": "log.cleaner.max.compaction.lag.ms",
+        "Importance": "medium"
+      },
+      {
+        "Name": "max.decompressed.message.bytes",
+        "Desc": "The maximum decompressed size, in bytes, of a single record the broker will accept; larger records are rejected with an InvalidRecordException. It is enforced where the broker decompresses records: produce validation of compressed batches, log compaction, and offset lookups by timestamp or max timestamp against the local log or remote storage. Unlike max.message.bytes, which bounds the compressed batch on the wire, this bounds the decompressed size of an individual record. Lowering it below the size of already-stored records makes compaction and timestamp offset lookups of affected partitions fail until it is raised again. The default imposes no limit beyond the largest record the broker could allocate anyway; set a smaller value to enforce a per-record cap.",
+        "Type": "int",
+        "Default": "2147483639",
+        "Valid Values": "[1,...,2147483639]",
+        "Server Default Property": "max.decompressed.message.bytes",
         "Importance": "medium"
       },
       {
@@ -3302,6 +3410,24 @@
         "Importance": "medium"
       },
       {
+        "Name": "remote.copy.lag.bytes",
+        "Desc": "Controls one of the two upload eligibility checks (time and size) for copying segments to remote storage. A non-active segment is upload-eligible when either this size-based check or remote.copy.lag.ms is satisfied. When set to 0, uploads are immediately eligible regardless of lag checks. When set to a positive value (bytes), the segment is size-eligible once bytes of newer local log data after that segment reaches this value. When set to -1, this value is derived from effective local retention size (local.retention.bytes). If that effective local retention size is unlimited (-1), this size-based check is not applied. A positive value should not exceed effective local retention size unless local retention is unlimited (-1).",
+        "Type": "long",
+        "Default": "-1",
+        "Valid Values": "[-1,...]",
+        "Server Default Property": "log.remote.copy.lag.bytes",
+        "Importance": "medium"
+      },
+      {
+        "Name": "remote.copy.lag.ms",
+        "Desc": "Controls one of the two upload eligibility checks (time and size) for copying segments to remote storage. A non-active segment is upload-eligible when either this time-based check or remote.copy.lag.bytes is satisfied. When set to 0, uploads are immediately eligible regardless of lag checks. When set to a positive value (ms), the segment is time-eligible once elapsed time since its latest record reaches this value. When set to -1, this value is derived from effective local retention time (local.retention.ms). If that effective local retention time is unlimited (-1), this time-based check is not applied. A positive value should not exceed effective local retention time unless local retention is unlimited (-1).",
+        "Type": "long",
+        "Default": "0",
+        "Valid Values": "[-1,...]",
+        "Server Default Property": "log.remote.copy.lag.ms",
+        "Importance": "medium"
+      },
+      {
         "Name": "remote.log.copy.disable",
         "Desc": "Determines whether tiered data for a topic should become read only, and no more data uploading on a topic. Once this config is set to true, the local retention configuration (i.e. local.retention.ms/bytes) becomes irrelevant, and all data expiration follows the topic-wide retention configuration(i.e. retention.ms/bytes).",
         "Type": "boolean",
@@ -3348,7 +3474,7 @@
       },
       {
         "Name": "segment.bytes",
-        "Desc": "This configuration controls the segment file size for the log. Retention and cleaning is always done a file at a time so a larger segment size means fewer files but less granular control over retention.",
+        "Desc": "This configuration controls the segment file size for the log. Retention and cleaning is always done a file at a time so a larger segment size means fewer files but less granular control over retention. The active segment is rolled once it reaches this size.",
         "Type": "int",
         "Default": "1073741824 (1 gibibyte)",
         "Valid Values": "[1048576,...]",
@@ -3375,7 +3501,7 @@
       },
       {
         "Name": "segment.ms",
-        "Desc": "This configuration controls the period of time after which Kafka will force the log to roll even if the segment file isn\u0027t full to ensure that retention can delete or compact old data.",
+        "Desc": "This configuration controls the period of time after which Kafka will force the log to roll even if the segment file isn\u0027t full to ensure that retention can delete or compact old data. This forces active segment rolling by time, even if the active segment has not reached segment.bytes. For compacted topics, max.compaction.lag.ms can trigger active segment rolling sooner: the effective time-based roll threshold is the smaller of segment.ms and max.compaction.lag.ms.",
         "Type": "long",
         "Default": "604800000 (7 days)",
         "Valid Values": "[1,...]",
@@ -3418,6 +3544,22 @@
         "Type": "int",
         "Default": "45000 (45 seconds)",
         "Valid Values": "[1,...]",
+        "Importance": "medium"
+      },
+      {
+        "Name": "errors.deadletterqueue.copy.record.enable",
+        "Desc": "When writing onto the dead-letter queue topic, whether to copy the original record onto the DLQ topic, or just write a record containing the context information headers.",
+        "Type": "boolean",
+        "Default": "false",
+        "Valid Values": "",
+        "Importance": "medium"
+      },
+      {
+        "Name": "errors.deadletterqueue.topic.name",
+        "Desc": "The name of the topic to be used as the dead-letter queue (DLQ) topic for this share group. If blank (the default), the group does not have a DLQ topic.",
+        "Type": "string",
+        "Default": "\"\"",
+        "Valid Values": "",
         "Importance": "medium"
       },
       {
@@ -3501,6 +3643,14 @@
         "Importance": "medium"
       },
       {
+        "Name": "streams.assignor.name",
+        "Desc": "The task assignor to use for this streams group, selected by short name from the assignors registered via the broker configuration group.streams.assignors. When unset, the group defaults to the first assignor configured in the broker\u0027s group.streams.assignors setting. Changing the assignor does not trigger a rebalance for the group; the new assignor takes effect on the next rebalance.",
+        "Type": "string",
+        "Default": "null",
+        "Valid Values": "",
+        "Importance": "medium"
+      },
+      {
         "Name": "streams.heartbeat.interval.ms",
         "Desc": "The heartbeat interval given to the members.",
         "Type": "int",
@@ -3531,6 +3681,14 @@
         "Default": "45000 (45 seconds)",
         "Valid Values": "[1,...]",
         "Importance": "medium"
+      },
+      {
+        "Name": "streams.rack.aware.assignment.tags",
+        "Desc": "List of client tag keys used to distribute standby replicas across Kafka Streams instances. When configured, and the used broker-side assignor supports it, it will make a best-effort to distribute standby tasks over each client tag dimension.",
+        "Type": "list",
+        "Default": "\"\"",
+        "Valid Values": "",
+        "Importance": "low"
       }
     ]
   },
@@ -3562,6 +3720,14 @@
         "Importance": "high"
       },
       {
+        "Name": "bootstrap.resolve.timeout.ms",
+        "Desc": "Selects the client\u0027s bootstrap DNS resolution mode. When set to 0 (the default), DNS is resolved synchronously during client construction; any failure surfaces as ConfigException and no client instance is created. When set to a positive value, DNS is resolved asynchronously and this is the maximum amount of time the client will spend retrying resolution before failing with an unrecoverable BootstrapResolutionException from subsequent API calls (the client must then be closed and re-created after fixing the underlying DNS or bootstrap.servers configuration issue). Setting this config to a positive value enables an evolving feature whose compatibility may be broken in a minor release.",
+        "Type": "long",
+        "Default": "0",
+        "Valid Values": "[0,...]",
+        "Importance": "high"
+      },
+      {
         "Name": "buffer.memory",
         "Desc": "The total bytes of memory the producer can use to buffer records waiting to be sent to the server. If records are sent faster than they can be delivered to the server the producer will block for max.block.ms after which it will fail with an exception.",
         "Type": "long",
@@ -3583,6 +3749,22 @@
         "Type": "int",
         "Default": "2147483647",
         "Valid Values": "[0,...,2147483647]",
+        "Importance": "high"
+      },
+      {
+        "Name": "sasl.oauthbearer.expected.audience",
+        "Desc": "The comma-delimited setting for the broker to use to verify that the JWT was issued for one of the expected audiences. The JWT will be inspected for the standard OAuth \"aud\" claim and the broker will match the value(s) from the JWT\u0027s \"aud\" claim to see if there is an exact match. If there is no match, the broker will reject the JWT and authentication will fail. Required if sasl.oauthbearer.jwks.endpoint.url is set, with the ability to opt-out using sasl.oauthbearer.allow.unverified.audience.",
+        "Type": "list",
+        "Default": "\"\"",
+        "Valid Values": "",
+        "Importance": "high"
+      },
+      {
+        "Name": "sasl.oauthbearer.expected.issuer",
+        "Desc": "The setting for the broker to use to verify that the JWT was created by the expected issuer. The JWT will be inspected for the standard OAuth \"iss\" claim and the broker will match it exactly against what is in the JWT\u0027s \"iss\" claim. If there is no match, the broker will reject the JWT and authentication will fail. Required if sasl.oauthbearer.jwks.endpoint.url is set, with the ability to opt-out using sasl.oauthbearer.allow.unverified.issuer.",
+        "Type": "string",
+        "Default": "null",
+        "Valid Values": "",
         "Importance": "high"
       },
       {
@@ -3818,6 +4000,22 @@
         "Importance": "medium"
       },
       {
+        "Name": "sasl.oauthbearer.allow.unverified.audience",
+        "Desc": "The (optional) setting that allows the broker to validate JWTs without verifying the audience. By default the broker requires sasl.oauthbearer.expected.audience to be set whenever sasl.oauthbearer.jwks.endpoint.url is configured, and rejects any JWT whose \"aud\" claim does not match one of the expected audiences. When this is set to true that requirement is lifted: the \"aud\" claim is no longer checked and a JWT bearing any (or no) audience is accepted. Leaving the audience unverified is insecure and strongly discouraged; enable it only for deployments that intentionally accept tokens regardless of their intended audience. The default value is \u0027false\u0027.",
+        "Type": "boolean",
+        "Default": "false",
+        "Valid Values": "",
+        "Importance": "medium"
+      },
+      {
+        "Name": "sasl.oauthbearer.allow.unverified.issuer",
+        "Desc": "The (optional) setting that allows the broker to validate JWTs without verifying the issuer. By default the broker requires sasl.oauthbearer.expected.issuer to be set whenever sasl.oauthbearer.jwks.endpoint.url is configured, and rejects any JWT whose \"iss\" claim does not match the expected issuer. When this is set to true that requirement is lifted: the \"iss\" claim is no longer checked and a JWT bearing any (or no) issuer is accepted. Leaving the issuer unverified is insecure and strongly discouraged; enable it only for deployments that intentionally accept tokens regardless of which issuer minted them. The default value is \u0027false\u0027.",
+        "Type": "boolean",
+        "Default": "false",
+        "Valid Values": "",
+        "Importance": "medium"
+      },
+      {
         "Name": "sasl.oauthbearer.assertion.algorithm",
         "Desc": "",
         "Type": "string",
@@ -4026,6 +4224,14 @@
         "Importance": "low"
       },
       {
+        "Name": "client.rack",
+        "Desc": "A rack identifier for this client. This can be any string value which indicates where this client is physically located. It corresponds with the broker config \u0027broker.rack\u0027",
+        "Type": "string",
+        "Default": "\"\"",
+        "Valid Values": "",
+        "Importance": "low"
+      },
+      {
         "Name": "config.providers",
         "Desc": "Comma-separated alias names for classes implementing the ConfigProvider interface. This enables loading configuration data (such as passwords, API keys, and other credentials) from external sources. For example, see Configuration Providers.",
         "Type": "list",
@@ -4063,6 +4269,14 @@
         "Type": "int",
         "Default": "5",
         "Valid Values": "[1,...]",
+        "Importance": "low"
+      },
+      {
+        "Name": "metadata.cluster.check.enable",
+        "Desc": "Whether the client should send cluster and node information when connecting to a broker to enable it to check for a misrouted connection. This configuration is ignored if rebootstrapping is disabled by setting the configuration metadata.recovery.strategy\u003dnone. If the client is connecting to a broker older than Apache Kafka 4.4, no checking is performed and this configuration has no effect.",
+        "Type": "boolean",
+        "Default": "true",
+        "Valid Values": "",
         "Importance": "low"
       },
       {
@@ -4143,6 +4357,14 @@
         "Type": "long",
         "Default": "0",
         "Valid Values": "[0,...]",
+        "Importance": "low"
+      },
+      {
+        "Name": "partitioner.rack.aware",
+        "Desc": "Controls whether the default partitioner is rack-aware. This has no effect when a custom partitioner is used.",
+        "Type": "boolean",
+        "Default": "false",
+        "Valid Values": "",
         "Importance": "low"
       },
       {
@@ -4294,22 +4516,6 @@
         "Desc": "The (optional) value in seconds to allow for differences between the time of the OAuth/OIDC identity provider and the broker.",
         "Type": "int",
         "Default": "30",
-        "Valid Values": "",
-        "Importance": "low"
-      },
-      {
-        "Name": "sasl.oauthbearer.expected.audience",
-        "Desc": "The (optional) comma-delimited setting for the broker to use to verify that the JWT was issued for one of the expected audiences. The JWT will be inspected for the standard OAuth \"aud\" claim and if this value is set, the broker will match the value from JWT\u0027s \"aud\" claim to see if there is an exact match. If there is no match, the broker will reject the JWT and authentication will fail.",
-        "Type": "list",
-        "Default": "\"\"",
-        "Valid Values": "",
-        "Importance": "low"
-      },
-      {
-        "Name": "sasl.oauthbearer.expected.issuer",
-        "Desc": "The (optional) setting for the broker to use to verify that the JWT was created by the expected issuer. The JWT will be inspected for the standard OAuth \"iss\" claim and if this value is set, the broker will match it exactly against what is in the JWT\u0027s \"iss\" claim. If there is no match, the broker will reject the JWT and authentication will fail.",
-        "Type": "string",
-        "Default": "null",
         "Valid Values": "",
         "Importance": "low"
       },
@@ -4471,6 +4677,14 @@
         "Importance": "high"
       },
       {
+        "Name": "bootstrap.resolve.timeout.ms",
+        "Desc": "Selects the client\u0027s bootstrap DNS resolution mode. When set to 0 (the default), DNS is resolved synchronously during client construction; any failure surfaces as ConfigException and no client instance is created. When set to a positive value, DNS is resolved asynchronously and this is the maximum amount of time the client will spend retrying resolution before failing with an unrecoverable BootstrapResolutionException from subsequent API calls (the client must then be closed and re-created after fixing the underlying DNS or bootstrap.servers configuration issue). Setting this config to a positive value enables an evolving feature whose compatibility may be broken in a minor release.",
+        "Type": "long",
+        "Default": "0",
+        "Valid Values": "[0,...]",
+        "Importance": "high"
+      },
+      {
         "Name": "fetch.min.bytes",
         "Desc": "The minimum amount of data the server should return for a fetch request. If insufficient data is available the request will wait for that much data to accumulate before answering the request. The default setting of 1 byte means that fetch requests are answered as soon as that many byte(s) of data is available or the fetch request times out waiting for data to arrive. Setting this to a larger value will cause the server to wait for larger amounts of data to accumulate which can improve server throughput a bit at the cost of some additional latency. Even if the total data available in the broker exceeds fetch.min.bytes, the actual returned size may still be less than this value due to per-partition limits max.partition.fetch.bytes and max returned limits fetch.max.bytes.",
         "Type": "int",
@@ -4508,6 +4722,22 @@
         "Type": "int",
         "Default": "1048576 (1 mebibyte)",
         "Valid Values": "[0,...]",
+        "Importance": "high"
+      },
+      {
+        "Name": "sasl.oauthbearer.expected.audience",
+        "Desc": "The comma-delimited setting for the broker to use to verify that the JWT was issued for one of the expected audiences. The JWT will be inspected for the standard OAuth \"aud\" claim and the broker will match the value(s) from the JWT\u0027s \"aud\" claim to see if there is an exact match. If there is no match, the broker will reject the JWT and authentication will fail. Required if sasl.oauthbearer.jwks.endpoint.url is set, with the ability to opt-out using sasl.oauthbearer.allow.unverified.audience.",
+        "Type": "list",
+        "Default": "\"\"",
+        "Valid Values": "",
+        "Importance": "high"
+      },
+      {
+        "Name": "sasl.oauthbearer.expected.issuer",
+        "Desc": "The setting for the broker to use to verify that the JWT was created by the expected issuer. The JWT will be inspected for the standard OAuth \"iss\" claim and the broker will match it exactly against what is in the JWT\u0027s \"iss\" claim. If there is no match, the broker will reject the JWT and authentication will fail. Required if sasl.oauthbearer.jwks.endpoint.url is set, with the ability to opt-out using sasl.oauthbearer.allow.unverified.issuer.",
+        "Type": "string",
+        "Default": "null",
+        "Valid Values": "",
         "Importance": "high"
       },
       {
@@ -4672,7 +4902,7 @@
       },
       {
         "Name": "max.poll.interval.ms",
-        "Desc": "The maximum delay between invocations of poll() when using consumer group management. This places an upper bound on the amount of time that the consumer can be idle before fetching more records. If poll() is not called before expiration of this timeout, then the consumer is considered failed and the group will rebalance in order to reassign the partitions to another member. For consumers using a non-null group.instance.id which reach this timeout, partitions will not be immediately reassigned. Instead, the consumer will stop sending heartbeats and partitions will be reassigned after expiration of the session timeout (defined by the client config session.timeout.ms if using the Classic rebalance protocol, or by the broker config group.consumer.session.timeout.ms if using the Consumer protocol). This mirrors the behavior of a static consumer which has shutdown.",
+        "Desc": "The maximum delay between invocations of poll() when using consumer group management. This places an upper bound on the amount of time that the consumer can be idle before fetching more records. If poll() is not called before expiration of this timeout, then the consumer is considered failed and the group will rebalance in order to reassign the partitions to another member. For consumers using a non-null group.instance.id which reach this timeout, partitions will not be immediately reassigned. Instead, the consumer will stop sending heartbeats and partitions will be reassigned after expiration of the session timeout (defined by the client config session.timeout.ms if using the Classic rebalance protocol, or by the broker config group.consumer.session.timeout.ms if using the Consumer protocol). This mirrors the behavior of a static consumer which has shutdown. In the Classic consumer, connections.max.idle.ms should be set to a value greater than or equal to this timeout to avoid closing the connection to the group coordinator during an ongoing rebalance. This is particularly important in large groups, where a rebalance may take longer to complete while the coordinator waits for all members to rejoin.",
         "Type": "int",
         "Default": "300000 (5 minutes)",
         "Valid Values": "[1,...]",
@@ -4755,6 +4985,22 @@
         "Desc": "SASL mechanism used for client connections. This may be any mechanism for which a security provider is available. GSSAPI is the default mechanism.",
         "Type": "string",
         "Default": "GSSAPI",
+        "Valid Values": "",
+        "Importance": "medium"
+      },
+      {
+        "Name": "sasl.oauthbearer.allow.unverified.audience",
+        "Desc": "The (optional) setting that allows the broker to validate JWTs without verifying the audience. By default the broker requires sasl.oauthbearer.expected.audience to be set whenever sasl.oauthbearer.jwks.endpoint.url is configured, and rejects any JWT whose \"aud\" claim does not match one of the expected audiences. When this is set to true that requirement is lifted: the \"aud\" claim is no longer checked and a JWT bearing any (or no) audience is accepted. Leaving the audience unverified is insecure and strongly discouraged; enable it only for deployments that intentionally accept tokens regardless of their intended audience. The default value is \u0027false\u0027.",
+        "Type": "boolean",
+        "Default": "false",
+        "Valid Values": "",
+        "Importance": "medium"
+      },
+      {
+        "Name": "sasl.oauthbearer.allow.unverified.issuer",
+        "Desc": "The (optional) setting that allows the broker to validate JWTs without verifying the issuer. By default the broker requires sasl.oauthbearer.expected.issuer to be set whenever sasl.oauthbearer.jwks.endpoint.url is configured, and rejects any JWT whose \"iss\" claim does not match the expected issuer. When this is set to true that requirement is lifted: the \"iss\" claim is no longer checked and a JWT bearing any (or no) issuer is accepted. Leaving the issuer unverified is insecure and strongly discouraged; enable it only for deployments that intentionally accept tokens regardless of which issuer minted them. The default value is \u0027false\u0027.",
+        "Type": "boolean",
+        "Default": "false",
         "Valid Values": "",
         "Importance": "medium"
       },
@@ -5039,6 +5285,14 @@
         "Importance": "low"
       },
       {
+        "Name": "metadata.cluster.check.enable",
+        "Desc": "Whether the client should send cluster and node information when connecting to a broker to enable it to check for a misrouted connection. This configuration is ignored if rebootstrapping is disabled by setting the configuration metadata.recovery.strategy\u003dnone. If the client is connecting to a broker older than Apache Kafka 4.4, no checking is performed and this configuration has no effect.",
+        "Type": "boolean",
+        "Default": "true",
+        "Valid Values": "",
+        "Importance": "low"
+      },
+      {
         "Name": "metadata.max.age.ms",
         "Desc": "The period of time in milliseconds after which we force a refresh of metadata even if we haven\u0027t seen any partition leadership changes to proactively discover any new brokers or partitions.",
         "Type": "long",
@@ -5247,22 +5501,6 @@
         "Importance": "low"
       },
       {
-        "Name": "sasl.oauthbearer.expected.audience",
-        "Desc": "The (optional) comma-delimited setting for the broker to use to verify that the JWT was issued for one of the expected audiences. The JWT will be inspected for the standard OAuth \"aud\" claim and if this value is set, the broker will match the value from JWT\u0027s \"aud\" claim to see if there is an exact match. If there is no match, the broker will reject the JWT and authentication will fail.",
-        "Type": "list",
-        "Default": "\"\"",
-        "Valid Values": "",
-        "Importance": "low"
-      },
-      {
-        "Name": "sasl.oauthbearer.expected.issuer",
-        "Desc": "The (optional) setting for the broker to use to verify that the JWT was created by the expected issuer. The JWT will be inspected for the standard OAuth \"iss\" claim and if this value is set, the broker will match it exactly against what is in the JWT\u0027s \"iss\" claim. If there is no match, the broker will reject the JWT and authentication will fail.",
-        "Type": "string",
-        "Default": "null",
-        "Valid Values": "",
-        "Importance": "low"
-      },
-      {
         "Name": "sasl.oauthbearer.header.urlencode",
         "Desc": "The (optional) setting to enable the OAuth client to URL-encode the client_id and client_secret in the authorization header in accordance with RFC6749, see here for more details. The default value is set to \u0027false\u0027 for backward compatibility",
         "Type": "boolean",
@@ -5445,9 +5683,25 @@
       },
       {
         "Name": "rebalance.timeout.ms",
-        "Desc": "The maximum allowed time for each worker to join the group once a rebalance has begun. This is basically a limit on the amount of time needed for all tasks to flush any pending data and commit offsets. If the timeout is exceeded, then the worker will be removed from the group, which will cause offset commit failures.",
+        "Desc": "The maximum allowed time for each worker to join the group once a rebalance has begun. This is basically a limit on the amount of time needed for all tasks to flush any pending data and commit offsets. If the timeout is exceeded, then the worker will be removed from the group, which will cause offset commit failures. connections.max.idle.ms should be set to a value greater than or equal to this timeout to avoid closing the connection to the group coordinator during an ongoing rebalance.",
         "Type": "int",
         "Default": "60000 (1 minute)",
+        "Valid Values": "",
+        "Importance": "high"
+      },
+      {
+        "Name": "sasl.oauthbearer.expected.audience",
+        "Desc": "The comma-delimited setting for the broker to use to verify that the JWT was issued for one of the expected audiences. The JWT will be inspected for the standard OAuth \"aud\" claim and the broker will match the value(s) from the JWT\u0027s \"aud\" claim to see if there is an exact match. If there is no match, the broker will reject the JWT and authentication will fail. Required if sasl.oauthbearer.jwks.endpoint.url is set, with the ability to opt-out using sasl.oauthbearer.allow.unverified.audience.",
+        "Type": "list",
+        "Default": "\"\"",
+        "Valid Values": "",
+        "Importance": "high"
+      },
+      {
+        "Name": "sasl.oauthbearer.expected.issuer",
+        "Desc": "The setting for the broker to use to verify that the JWT was created by the expected issuer. The JWT will be inspected for the standard OAuth \"iss\" claim and the broker will match it exactly against what is in the JWT\u0027s \"iss\" claim. If there is no match, the broker will reject the JWT and authentication will fail. Required if sasl.oauthbearer.jwks.endpoint.url is set, with the ability to opt-out using sasl.oauthbearer.allow.unverified.issuer.",
+        "Type": "string",
+        "Default": "null",
         "Valid Values": "",
         "Importance": "high"
       },
@@ -5548,6 +5802,14 @@
         "Importance": "medium"
       },
       {
+        "Name": "internal.topics.automatic.creation.enable",
+        "Desc": "Whether to automatically create internal topics used by Connect. This includes the offset, config, and status topics, as well as connector-specific offset topics configured via \u0027offsets.storage.topic\u0027 in the source connector configuration.",
+        "Type": "boolean",
+        "Default": "true",
+        "Valid Values": "",
+        "Importance": "medium"
+      },
+      {
         "Name": "receive.buffer.bytes",
         "Desc": "The size of the TCP receive buffer (SO_RCVBUF) to use when reading data. If the value is -1, the OS default will be used.",
         "Type": "int",
@@ -5608,6 +5870,22 @@
         "Desc": "SASL mechanism used for client connections. This may be any mechanism for which a security provider is available. GSSAPI is the default mechanism.",
         "Type": "string",
         "Default": "GSSAPI",
+        "Valid Values": "",
+        "Importance": "medium"
+      },
+      {
+        "Name": "sasl.oauthbearer.allow.unverified.audience",
+        "Desc": "The (optional) setting that allows the broker to validate JWTs without verifying the audience. By default the broker requires sasl.oauthbearer.expected.audience to be set whenever sasl.oauthbearer.jwks.endpoint.url is configured, and rejects any JWT whose \"aud\" claim does not match one of the expected audiences. When this is set to true that requirement is lifted: the \"aud\" claim is no longer checked and a JWT bearing any (or no) audience is accepted. Leaving the audience unverified is insecure and strongly discouraged; enable it only for deployments that intentionally accept tokens regardless of their intended audience. The default value is \u0027false\u0027.",
+        "Type": "boolean",
+        "Default": "false",
+        "Valid Values": "",
+        "Importance": "medium"
+      },
+      {
+        "Name": "sasl.oauthbearer.allow.unverified.issuer",
+        "Desc": "The (optional) setting that allows the broker to validate JWTs without verifying the issuer. By default the broker requires sasl.oauthbearer.expected.issuer to be set whenever sasl.oauthbearer.jwks.endpoint.url is configured, and rejects any JWT whose \"iss\" claim does not match the expected issuer. When this is set to true that requirement is lifted: the \"iss\" claim is no longer checked and a JWT bearing any (or no) issuer is accepted. Leaving the issuer unverified is insecure and strongly discouraged; enable it only for deployments that intentionally accept tokens regardless of which issuer minted them. The default value is \u0027false\u0027.",
+        "Type": "boolean",
+        "Default": "false",
         "Valid Values": "",
         "Importance": "medium"
       },
@@ -5836,6 +6114,14 @@
         "Importance": "low"
       },
       {
+        "Name": "bootstrap.resolve.timeout.ms",
+        "Desc": "Kafka Connect does not support asynchronous bootstrap resolution; this configuration is ignored and always treated as 0 (synchronous resolution).",
+        "Type": "long",
+        "Default": "0",
+        "Valid Values": "[0,...]",
+        "Importance": "low"
+      },
+      {
         "Name": "client.id",
         "Desc": "An id string to pass to the server when making requests. The purpose of this is to be able to track the source of requests beyond just ip/port by allowing a logical application name to be included in server-side request logging.",
         "Type": "string",
@@ -5940,6 +6226,14 @@
         "Importance": "low"
       },
       {
+        "Name": "metadata.cluster.check.enable",
+        "Desc": "Whether the client should send cluster and node information when connecting to a broker to enable it to check for a misrouted connection. This configuration is ignored if rebootstrapping is disabled by setting the configuration metadata.recovery.strategy\u003dnone. If the client is connecting to a broker older than Apache Kafka 4.4, no checking is performed and this configuration has no effect.",
+        "Type": "boolean",
+        "Default": "true",
+        "Valid Values": "",
+        "Importance": "low"
+      },
+      {
         "Name": "metadata.max.age.ms",
         "Desc": "The period of time in milliseconds after which we force a refresh of metadata even if we haven\u0027t seen any partition leadership changes to proactively discover any new brokers or partitions.",
         "Type": "long",
@@ -6037,7 +6331,7 @@
       },
       {
         "Name": "plugin.path",
-        "Desc": "List of paths separated by commas (,) that contain plugins (connectors, converters, transformations). The list should consist of top level directories that include any combination of: a) directories immediately containing jars with plugins and their dependencies b) uber-jars with plugins and their dependencies c) directories immediately containing the package directory structure of classes of plugins and their dependencies Note: symlinks will be followed to discover dependencies or plugins. Examples: plugin.path\u003d/usr/local/share/java,/usr/local/share/kafka/plugins,/opt/connectors Do not use config provider variables in this property, since the raw path is used by the worker\u0027s scanner before config providers are initialized and used to replace variables.",
+        "Desc": "List of paths separated by commas (,) that contain plugins (connectors, converters, transformations). A path may be a plugin archive (JAR or ZIP), or a directory containing plugins. When the path is a directory, each direct child directory or archive is loaded separately and may be: a) a directory containing JARs or ZIPs with plugins and their dependencies b) an uber-jar with plugins and their dependencies c) a directory containing the package directory structure of classes of plugins and their dependencies Each direct child directory is scanned recursively, so archives, classes and dependencies may be located in nested subdirectories. Multiple plugins placed under the same direct child directory share the same class loader. For class loading isolation, place each plugin and its dependencies in its own direct child directory under a path listed in plugin.path. Symlinks will be followed to discover dependencies or plugins. Examples: plugin.path\u003d/usr/local/share/java,/usr/local/share/kafka/plugins,/opt/connectors With plugin.path\u003d/opt/connectors, place each plugin in its own direct child of /opt/connectors. A plugin can be a directory such as /opt/connectors/my-plugin/ (dependencies may be nested, e.g. /opt/connectors/my-plugin/lib/dep.jar), or an uber-jar such as /opt/connectors/another-plugin.jar. Do not use config provider variables in this property, since the raw path is used by the worker\u0027s scanner before config providers are initialized and used to replace variables.",
         "Type": "list",
         "Default": "null",
         "Valid Values": "",
@@ -6232,22 +6526,6 @@
         "Desc": "The (optional) value in seconds to allow for differences between the time of the OAuth/OIDC identity provider and the broker.",
         "Type": "int",
         "Default": "30",
-        "Valid Values": "",
-        "Importance": "low"
-      },
-      {
-        "Name": "sasl.oauthbearer.expected.audience",
-        "Desc": "The (optional) comma-delimited setting for the broker to use to verify that the JWT was issued for one of the expected audiences. The JWT will be inspected for the standard OAuth \"aud\" claim and if this value is set, the broker will match the value from JWT\u0027s \"aud\" claim to see if there is an exact match. If there is no match, the broker will reject the JWT and authentication will fail.",
-        "Type": "list",
-        "Default": "\"\"",
-        "Valid Values": "",
-        "Importance": "low"
-      },
-      {
-        "Name": "sasl.oauthbearer.expected.issuer",
-        "Desc": "The (optional) setting for the broker to use to verify that the JWT was created by the expected issuer. The JWT will be inspected for the standard OAuth \"iss\" claim and if this value is set, the broker will match it exactly against what is in the JWT\u0027s \"iss\" claim. If there is no match, the broker will reject the JWT and authentication will fail.",
-        "Type": "string",
-        "Default": "null",
         "Valid Values": "",
         "Importance": "low"
       },
@@ -6456,7 +6734,7 @@
         "Desc": "Version of the connector.",
         "Type": "string",
         "Default": "null",
-        "Valid Values": "org.apache.kafka.connect.runtime.ConnectorConfig$PluginVersionValidator@4b1c1ea0",
+        "Valid Values": "org.apache.kafka.connect.runtime.ConnectorConfig$PluginVersionValidator@2cdf8d8a",
         "Importance": "medium"
       },
       {
@@ -6488,7 +6766,7 @@
         "Desc": "Version of the key converter.",
         "Type": "string",
         "Default": "null",
-        "Valid Values": "org.apache.kafka.connect.runtime.ConnectorConfig$PluginVersionValidator@17579e0f",
+        "Valid Values": "org.apache.kafka.connect.runtime.ConnectorConfig$PluginVersionValidator@30946e09",
         "Importance": "low"
       },
       {
@@ -6504,7 +6782,7 @@
         "Desc": "Version of the value converter.",
         "Type": "string",
         "Default": "null",
-        "Valid Values": "org.apache.kafka.connect.runtime.ConnectorConfig$PluginVersionValidator@4d41cee",
+        "Valid Values": "org.apache.kafka.connect.runtime.ConnectorConfig$PluginVersionValidator@5cb0d902",
         "Importance": "low"
       },
       {
@@ -6520,7 +6798,7 @@
         "Desc": "Version of the header converter.",
         "Type": "string",
         "Default": "null",
-        "Valid Values": "org.apache.kafka.connect.runtime.ConnectorConfig$PluginVersionValidator@3712b94",
+        "Valid Values": "org.apache.kafka.connect.runtime.ConnectorConfig$PluginVersionValidator@46fbb2c1",
         "Importance": "low"
       },
       {
@@ -6648,7 +6926,7 @@
         "Desc": "Version of the connector.",
         "Type": "string",
         "Default": "null",
-        "Valid Values": "org.apache.kafka.connect.runtime.ConnectorConfig$PluginVersionValidator@7fac631b",
+        "Valid Values": "org.apache.kafka.connect.runtime.ConnectorConfig$PluginVersionValidator@3eb07fd3",
         "Importance": "medium"
       },
       {
@@ -6696,7 +6974,7 @@
         "Desc": "Version of the key converter.",
         "Type": "string",
         "Default": "null",
-        "Valid Values": "org.apache.kafka.connect.runtime.ConnectorConfig$PluginVersionValidator@9660f4e",
+        "Valid Values": "org.apache.kafka.connect.runtime.ConnectorConfig$PluginVersionValidator@446cdf90",
         "Importance": "low"
       },
       {
@@ -6712,7 +6990,7 @@
         "Desc": "Version of the value converter.",
         "Type": "string",
         "Default": "null",
-        "Valid Values": "org.apache.kafka.connect.runtime.ConnectorConfig$PluginVersionValidator@5a8806ef",
+        "Valid Values": "org.apache.kafka.connect.runtime.ConnectorConfig$PluginVersionValidator@799f7e29",
         "Importance": "low"
       },
       {
@@ -6728,7 +7006,7 @@
         "Desc": "Version of the header converter.",
         "Type": "string",
         "Default": "null",
-        "Valid Values": "org.apache.kafka.connect.runtime.ConnectorConfig$PluginVersionValidator@6c49835d",
+        "Valid Values": "org.apache.kafka.connect.runtime.ConnectorConfig$PluginVersionValidator@4b85612c",
         "Importance": "low"
       },
       {
@@ -7081,6 +7359,14 @@
         "Importance": "medium"
       },
       {
+        "Name": "topology.description.push.enabled",
+        "Desc": "Controls whether the Kafka Streams client sends topology descriptions to the broker when requested. When set to false, the client will not prepare or push topology descriptions. Enabled by default.",
+        "Type": "boolean",
+        "Default": "true",
+        "Valid Values": "",
+        "Importance": "medium"
+      },
+      {
         "Name": "topology.optimization",
         "Desc": "A configuration telling Kafka Streams if it should optimize the topology and what optimizations to apply. Acceptable values are: \"+NO_OPTIMIZATION+\", \"+OPTIMIZE+\", or a comma separated list of specific optimizations: (\"+REUSE_KTABLE_SOURCE_TOPICS+\", \"+MERGE_REPARTITION_TOPICS+\" + \"SINGLE_STORE_SELF_JOIN+\").\"NO_OPTIMIZATION\" by default. Note: this config must also be passed to StreamsBuilder#build(Properties) for optimizations to take effect.",
         "Type": "string",
@@ -7101,7 +7387,7 @@
         "Desc": "A host:port pair pointing to a user-defined endpoint that can be used for state store discovery and interactive queries on this KafkaStreams instance.",
         "Type": "string",
         "Default": "\"\"",
-        "Valid Values": "",
+        "Valid Values": "A host:port pair, protocol://host:port, or an empty string",
         "Importance": "low"
       },
       {
@@ -7161,6 +7447,14 @@
         "Importance": "low"
       },
       {
+        "Name": "default.interactive.query.isolation.level",
+        "Desc": "The default IsolationLevel used by interactive queries. Only meaningful when enable.transactional.statestores is true: READ_UNCOMMITTED reads include writes staged in the transaction buffer since the last commit; READ_COMMITTED reads skip the transaction buffer and return only committed data. IQv1 queries always use this value. IQv2 queries use this value as a default, but can override it per-query.",
+        "Type": "string",
+        "Default": "READ_UNCOMMITTED",
+        "Valid Values": "(case insensitive) [READ_UNCOMMITTED, READ_COMMITTED]",
+        "Importance": "low"
+      },
+      {
         "Name": "dsl.store.format",
         "Desc": "Specifies the state store format for DSL operators. \u0027DEFAULT\u0027 creates either timestamped or plain state stores, depending on context. \u0027HEADERS\u0027 creates headers-aware stores that preserve record headers.",
         "Type": "string",
@@ -7185,10 +7479,26 @@
         "Importance": "low"
       },
       {
+        "Name": "enable.transactional.statestores",
+        "Desc": "Whether to enable transactional state stores. When enabled, state stores will buffer writes in a transaction buffer (if supported by the state store implementation), before committing them when the corresponding Kafka changelog transaction has committed. Under EOS, state stores will no longer be wiped on-error and rebuilt from scratch. In the event of an error (under either EOS or ALOS), only the writes since the last successful commit will be lost and replayed through the topology.",
+        "Type": "boolean",
+        "Default": "false",
+        "Valid Values": "",
+        "Importance": "low"
+      },
+      {
         "Name": "log.summary.interval.ms",
         "Desc": "The output interval in milliseconds for logging summary information. If greater or equal to 0, the summary log will be output according to the set time interval; If less than 0, summary output is disabled.",
         "Type": "long",
         "Default": "120000 (2 minutes)",
+        "Valid Values": "",
+        "Importance": "low"
+      },
+      {
+        "Name": "metadata.cluster.check.enable",
+        "Desc": "Whether the client should send cluster and node information when connecting to a broker to enable it to check for a misrouted connection. This configuration is ignored if rebootstrapping is disabled by setting the configuration metadata.recovery.strategy\u003dnone. If the client is connecting to a broker older than Apache Kafka 4.4, no checking is performed and this configuration has no effect.",
+        "Type": "boolean",
+        "Default": "true",
         "Valid Values": "",
         "Importance": "low"
       },
@@ -7385,11 +7695,19 @@
         "Importance": "low"
       },
       {
+        "Name": "statestore.uncommitted.max.bytes",
+        "Desc": "The maximum number of uncommitted bytes across all transactional state stores on this application instance before an early commit is triggered, regardless of commit.interval.ms. The limit is divided equally across the configured number of stream threads, and the global state thread,if the topology has any global stores. Set to -1 to disable. Default is 67108864 (64 MB).",
+        "Type": "long",
+        "Default": "67108864 (64 mebibytes)",
+        "Valid Values": "[-1,...]",
+        "Importance": "low"
+      },
+      {
         "Name": "upgrade.from",
         "Desc": "Allows live upgrading (and downgrading in some cases -- see upgrade guide) in a backward compatible way. Default is null. Please refer to the Kafka Streams upgrade guide for instructions on how and when to use this config. Note that when upgrading from 3.5 to a newer version it is never required to specify this config, while upgrading live directly to 4.0+ from 2.3 or below is no longer supported even with this config.",
         "Type": "string",
         "Default": "null",
-        "Valid Values": "[null, 2.4, 2.5, 2.6, 2.7, 2.8, 3.0, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.0, 4.1, 4.2]",
+        "Valid Values": "[null, 2.4, 2.5, 2.6, 2.7, 2.8, 3.0, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 4.0, 4.1, 4.2, 4.3]",
         "Importance": "low"
       },
       {
@@ -7430,10 +7748,34 @@
         "Importance": "high"
       },
       {
+        "Name": "bootstrap.resolve.timeout.ms",
+        "Desc": "Selects the client\u0027s bootstrap DNS resolution mode. When set to 0 (the default), DNS is resolved synchronously during client construction; any failure surfaces as ConfigException and no client instance is created. When set to a positive value, DNS is resolved asynchronously and this is the maximum amount of time the client will spend retrying resolution before failing with an unrecoverable BootstrapResolutionException from subsequent API calls (the client must then be closed and re-created after fixing the underlying DNS or bootstrap.servers configuration issue). Setting this config to a positive value enables an evolving feature whose compatibility may be broken in a minor release.",
+        "Type": "long",
+        "Default": "0",
+        "Valid Values": "[0,...]",
+        "Importance": "high"
+      },
+      {
         "Name": "bootstrap.servers",
         "Desc": "A list of host/port pairs used to establish the initial connection to the Kafka cluster. Clients use this list to bootstrap and discover the full set of Kafka brokers. While the order of servers in the list does not matter, we recommend including more than one server to ensure resilience if any servers are down. This list does not need to contain the entire set of brokers, as Kafka clients automatically manage and update connections to the cluster efficiently. This list must be in the form host1:port1,host2:port2,....",
         "Type": "list",
         "Default": "\"\"",
+        "Valid Values": "",
+        "Importance": "high"
+      },
+      {
+        "Name": "sasl.oauthbearer.expected.audience",
+        "Desc": "The comma-delimited setting for the broker to use to verify that the JWT was issued for one of the expected audiences. The JWT will be inspected for the standard OAuth \"aud\" claim and the broker will match the value(s) from the JWT\u0027s \"aud\" claim to see if there is an exact match. If there is no match, the broker will reject the JWT and authentication will fail. Required if sasl.oauthbearer.jwks.endpoint.url is set, with the ability to opt-out using sasl.oauthbearer.allow.unverified.audience.",
+        "Type": "list",
+        "Default": "\"\"",
+        "Valid Values": "",
+        "Importance": "high"
+      },
+      {
+        "Name": "sasl.oauthbearer.expected.issuer",
+        "Desc": "The setting for the broker to use to verify that the JWT was created by the expected issuer. The JWT will be inspected for the standard OAuth \"iss\" claim and the broker will match it exactly against what is in the JWT\u0027s \"iss\" claim. If there is no match, the broker will reject the JWT and authentication will fail. Required if sasl.oauthbearer.jwks.endpoint.url is set, with the ability to opt-out using sasl.oauthbearer.allow.unverified.issuer.",
+        "Type": "string",
+        "Default": "null",
         "Valid Values": "",
         "Importance": "high"
       },
@@ -7594,6 +7936,22 @@
         "Desc": "SASL mechanism used for client connections. This may be any mechanism for which a security provider is available. GSSAPI is the default mechanism.",
         "Type": "string",
         "Default": "GSSAPI",
+        "Valid Values": "",
+        "Importance": "medium"
+      },
+      {
+        "Name": "sasl.oauthbearer.allow.unverified.audience",
+        "Desc": "The (optional) setting that allows the broker to validate JWTs without verifying the audience. By default the broker requires sasl.oauthbearer.expected.audience to be set whenever sasl.oauthbearer.jwks.endpoint.url is configured, and rejects any JWT whose \"aud\" claim does not match one of the expected audiences. When this is set to true that requirement is lifted: the \"aud\" claim is no longer checked and a JWT bearing any (or no) audience is accepted. Leaving the audience unverified is insecure and strongly discouraged; enable it only for deployments that intentionally accept tokens regardless of their intended audience. The default value is \u0027false\u0027.",
+        "Type": "boolean",
+        "Default": "false",
+        "Valid Values": "",
+        "Importance": "medium"
+      },
+      {
+        "Name": "sasl.oauthbearer.allow.unverified.issuer",
+        "Desc": "The (optional) setting that allows the broker to validate JWTs without verifying the issuer. By default the broker requires sasl.oauthbearer.expected.issuer to be set whenever sasl.oauthbearer.jwks.endpoint.url is configured, and rejects any JWT whose \"iss\" claim does not match the expected issuer. When this is set to true that requirement is lifted: the \"iss\" claim is no longer checked and a JWT bearing any (or no) issuer is accepted. Leaving the issuer unverified is insecure and strongly discouraged; enable it only for deployments that intentionally accept tokens regardless of which issuer minted them. The default value is \u0027false\u0027.",
+        "Type": "boolean",
+        "Default": "false",
         "Valid Values": "",
         "Importance": "medium"
       },
@@ -7814,6 +8172,14 @@
         "Importance": "low"
       },
       {
+        "Name": "metadata.cluster.check.enable",
+        "Desc": "Whether the client should send cluster and node information when connecting to a broker to enable it to check for a misrouted connection. This configuration is ignored if rebootstrapping is disabled by setting the configuration metadata.recovery.strategy\u003dnone. If the client is connecting to a broker older than Apache Kafka 4.4, no checking is performed and this configuration has no effect.",
+        "Type": "boolean",
+        "Default": "true",
+        "Valid Values": "",
+        "Importance": "low"
+      },
+      {
         "Name": "metadata.max.age.ms",
         "Desc": "The period of time in milliseconds after which we force a refresh of metadata even if we haven\u0027t seen any partition leadership changes to proactively discover any new brokers or partitions.",
         "Type": "long",
@@ -8030,22 +8396,6 @@
         "Importance": "low"
       },
       {
-        "Name": "sasl.oauthbearer.expected.audience",
-        "Desc": "The (optional) comma-delimited setting for the broker to use to verify that the JWT was issued for one of the expected audiences. The JWT will be inspected for the standard OAuth \"aud\" claim and if this value is set, the broker will match the value from JWT\u0027s \"aud\" claim to see if there is an exact match. If there is no match, the broker will reject the JWT and authentication will fail.",
-        "Type": "list",
-        "Default": "\"\"",
-        "Valid Values": "",
-        "Importance": "low"
-      },
-      {
-        "Name": "sasl.oauthbearer.expected.issuer",
-        "Desc": "The (optional) setting for the broker to use to verify that the JWT was created by the expected issuer. The JWT will be inspected for the standard OAuth \"iss\" claim and if this value is set, the broker will match it exactly against what is in the JWT\u0027s \"iss\" claim. If there is no match, the broker will reject the JWT and authentication will fail.",
-        "Type": "string",
-        "Default": "null",
-        "Valid Values": "",
-        "Importance": "low"
-      },
-      {
         "Name": "sasl.oauthbearer.header.urlencode",
         "Desc": "The (optional) setting to enable the OAuth client to URL-encode the client_id and client_secret in the authorization header in accordance with RFC6749, see here for more details. The default value is set to \u0027false\u0027 for backward compatibility",
         "Type": "boolean",
@@ -8159,6 +8509,22 @@
         "Desc": "Alias of source cluster",
         "Type": "string",
         "Default": "",
+        "Valid Values": "",
+        "Importance": "high"
+      },
+      {
+        "Name": "sasl.oauthbearer.expected.audience",
+        "Desc": "The comma-delimited setting for the broker to use to verify that the JWT was issued for one of the expected audiences. The JWT will be inspected for the standard OAuth \"aud\" claim and the broker will match the value(s) from the JWT\u0027s \"aud\" claim to see if there is an exact match. If there is no match, the broker will reject the JWT and authentication will fail. Required if sasl.oauthbearer.jwks.endpoint.url is set, with the ability to opt-out using sasl.oauthbearer.allow.unverified.audience.",
+        "Type": "list",
+        "Default": "\"\"",
+        "Valid Values": "",
+        "Importance": "high"
+      },
+      {
+        "Name": "sasl.oauthbearer.expected.issuer",
+        "Desc": "The setting for the broker to use to verify that the JWT was created by the expected issuer. The JWT will be inspected for the standard OAuth \"iss\" claim and the broker will match it exactly against what is in the JWT\u0027s \"iss\" claim. If there is no match, the broker will reject the JWT and authentication will fail. Required if sasl.oauthbearer.jwks.endpoint.url is set, with the ability to opt-out using sasl.oauthbearer.allow.unverified.issuer.",
+        "Type": "string",
+        "Default": "null",
         "Valid Values": "",
         "Importance": "high"
       },
@@ -8279,6 +8645,22 @@
         "Desc": "SASL mechanism used for client connections. This may be any mechanism for which a security provider is available. GSSAPI is the default mechanism.",
         "Type": "string",
         "Default": "GSSAPI",
+        "Valid Values": "",
+        "Importance": "medium"
+      },
+      {
+        "Name": "sasl.oauthbearer.allow.unverified.audience",
+        "Desc": "The (optional) setting that allows the broker to validate JWTs without verifying the audience. By default the broker requires sasl.oauthbearer.expected.audience to be set whenever sasl.oauthbearer.jwks.endpoint.url is configured, and rejects any JWT whose \"aud\" claim does not match one of the expected audiences. When this is set to true that requirement is lifted: the \"aud\" claim is no longer checked and a JWT bearing any (or no) audience is accepted. Leaving the audience unverified is insecure and strongly discouraged; enable it only for deployments that intentionally accept tokens regardless of their intended audience. The default value is \u0027false\u0027.",
+        "Type": "boolean",
+        "Default": "false",
+        "Valid Values": "",
+        "Importance": "medium"
+      },
+      {
+        "Name": "sasl.oauthbearer.allow.unverified.issuer",
+        "Desc": "The (optional) setting that allows the broker to validate JWTs without verifying the issuer. By default the broker requires sasl.oauthbearer.expected.issuer to be set whenever sasl.oauthbearer.jwks.endpoint.url is configured, and rejects any JWT whose \"iss\" claim does not match the expected issuer. When this is set to true that requirement is lifted: the \"iss\" claim is no longer checked and a JWT bearing any (or no) issuer is accepted. Leaving the issuer unverified is insecure and strongly discouraged; enable it only for deployments that intentionally accept tokens regardless of which issuer minted them. The default value is \u0027false\u0027.",
+        "Type": "boolean",
+        "Default": "false",
         "Valid Values": "",
         "Importance": "medium"
       },
@@ -8643,22 +9025,6 @@
         "Importance": "low"
       },
       {
-        "Name": "sasl.oauthbearer.expected.audience",
-        "Desc": "The (optional) comma-delimited setting for the broker to use to verify that the JWT was issued for one of the expected audiences. The JWT will be inspected for the standard OAuth \"aud\" claim and if this value is set, the broker will match the value from JWT\u0027s \"aud\" claim to see if there is an exact match. If there is no match, the broker will reject the JWT and authentication will fail.",
-        "Type": "list",
-        "Default": "\"\"",
-        "Valid Values": "",
-        "Importance": "low"
-      },
-      {
-        "Name": "sasl.oauthbearer.expected.issuer",
-        "Desc": "The (optional) setting for the broker to use to verify that the JWT was created by the expected issuer. The JWT will be inspected for the standard OAuth \"iss\" claim and if this value is set, the broker will match it exactly against what is in the JWT\u0027s \"iss\" claim. If there is no match, the broker will reject the JWT and authentication will fail.",
-        "Type": "string",
-        "Default": "null",
-        "Valid Values": "",
-        "Importance": "low"
-      },
-      {
         "Name": "sasl.oauthbearer.header.urlencode",
         "Desc": "The (optional) setting to enable the OAuth client to URL-encode the client_id and client_secret in the authorization header in accordance with RFC6749, see here for more details. The default value is set to \u0027false\u0027 for backward compatibility",
         "Type": "boolean",
@@ -8775,7 +9141,7 @@
         "Desc": "Version of the connector.",
         "Type": "string",
         "Default": "null",
-        "Valid Values": "org.apache.kafka.connect.runtime.ConnectorConfig$PluginVersionValidator@4a87761d",
+        "Valid Values": "org.apache.kafka.connect.runtime.ConnectorConfig$PluginVersionValidator@66cd51c3",
         "Importance": "medium"
       },
       {
@@ -8807,7 +9173,7 @@
         "Desc": "Version of the key converter.",
         "Type": "string",
         "Default": "null",
-        "Valid Values": "org.apache.kafka.connect.runtime.ConnectorConfig$PluginVersionValidator@66d1af89",
+        "Valid Values": "org.apache.kafka.connect.runtime.ConnectorConfig$PluginVersionValidator@4dcbadb4",
         "Importance": "low"
       },
       {
@@ -8823,7 +9189,7 @@
         "Desc": "Version of the value converter.",
         "Type": "string",
         "Default": "null",
-        "Valid Values": "org.apache.kafka.connect.runtime.ConnectorConfig$PluginVersionValidator@8646db9",
+        "Valid Values": "org.apache.kafka.connect.runtime.ConnectorConfig$PluginVersionValidator@4e515669",
         "Importance": "low"
       },
       {
@@ -8839,7 +9205,7 @@
         "Desc": "Version of the header converter.",
         "Type": "string",
         "Default": "null",
-        "Valid Values": "org.apache.kafka.connect.runtime.ConnectorConfig$PluginVersionValidator@37374a5e",
+        "Valid Values": "org.apache.kafka.connect.runtime.ConnectorConfig$PluginVersionValidator@17d10166",
         "Importance": "low"
       },
       {
@@ -8988,7 +9354,7 @@
       },
       {
         "Name": "offset.lag.max",
-        "Desc": "How out-of-sync a remote partition can be before it is resynced.",
+        "Desc": "Defines the maximum lag (downstream offset - last synced downstream offset) threshold before MirrorSourceTask generates an offset-sync (upstream-downstream offset mapping) record during partition replication. In practice: Setting this value to 100 will produce an offset-sync at least after every 100 records. Lowering this value increases the precision of the consumer offset checkpoints created by the MirrorCheckpointTask based on the offset-syncs. This is particularly beneficial for low-lag consumers reading from the end of a topic. Conversely, when a consumer operates with high lag, checkpoint precision may degrade due to internal optimizations. Setting this value to 0 forces an offset-sync for every replicated record. While this maximizes precision, it may incur performance and storage overhead for high-throughput topics. A higher value can reduce the footprint of the offset-sync topic, but may result in excessive record duplication (consumer reprocessing) during a failover. Partition Count * offset.lag.max \u003d Approximate duplicated record count (Actual value can be lower or even higher depending on timing and consumer lag)",
         "Type": "long",
         "Default": "100",
         "Valid Values": "",
@@ -9248,6 +9614,22 @@
         "Type": "long",
         "Default": "-2",
         "Valid Values": "[-2,...]",
+        "Importance": "medium"
+      },
+      {
+        "Name": "log.remote.copy.lag.bytes",
+        "Desc": "Controls one of the two upload eligibility checks (time and size) for copying segments to remote storage. A non-active segment is upload-eligible when either this size-based check or log.remote.copy.lag.ms is satisfied. When set to 0, uploads are immediately eligible regardless of lag checks. When set to a positive value (bytes), the segment is size-eligible once bytes of newer local log data after that segment reaches this value. When set to -1, this value is derived from effective local retention size (log.local.retention.bytes). If that effective local retention size is unlimited (-1), this size-based check is not applied. A positive value should not exceed effective local retention size unless local retention is unlimited (-1).",
+        "Type": "long",
+        "Default": "-1",
+        "Valid Values": "[-1,...]",
+        "Importance": "medium"
+      },
+      {
+        "Name": "log.remote.copy.lag.ms",
+        "Desc": "Controls one of the two upload eligibility checks (time and size) for copying segments to remote storage. A non-active segment is upload-eligible when either this time-based check or log.remote.copy.lag.bytes is satisfied. When set to 0, uploads are immediately eligible regardless of lag checks. When set to a positive value (ms), the segment is time-eligible once elapsed time since its latest record reaches this value. When set to -1, this value is derived from effective local retention time (log.local.retention.ms). If that effective local retention time is unlimited (-1), this time-based check is not applied. A positive value should not exceed effective local retention time unless local retention is unlimited (-1).",
+        "Type": "long",
+        "Default": "0",
+        "Valid Values": "[-1,...]",
         "Importance": "medium"
       },
       {
