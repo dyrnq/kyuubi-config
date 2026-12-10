@@ -3,6 +3,7 @@ package com.dyrnq.kyuubi.command;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.Strings;
 import org.jsoup.Connection;
 import org.jsoup.Jsoup;
@@ -29,6 +30,23 @@ public class GravitinoConfig extends CommonOptions implements Callable<Integer> 
     String format;
     @CommandLine.Option(names = {"iceberg-rest"}, description = "icebergRest")
     boolean icebergRest;
+
+    /**
+     * Normalize the two columns every Gravitino config table carries to a
+     * fixed spelling, so the downstream lookups (and the emitted JSON) are
+     * stable across doc revisions that change header capitalization
+     * (1.x uses "Configuration item"/"Default value", 2.0.0 uses
+     * "Configuration Item"/"Default Value").
+     */
+    private static String canonicalHeader(String name) {
+        if (StringUtils.equalsIgnoreCase(name, "Configuration item")) {
+            return "Configuration item";
+        }
+        if (StringUtils.equalsIgnoreCase(name, "Default value")) {
+            return "Default value";
+        }
+        return name;
+    }
 
     @Override
     public Integer call() throws Exception {
@@ -58,7 +76,12 @@ public class GravitinoConfig extends CommonOptions implements Callable<Integer> 
 
                 for (Element table : tables) {
 
-                    if (!(table.html().contains("Configuration item") && table.html().contains("Description"))) {
+                    // Gravitino 2.0.0 re-cased the config table headers
+                    // ("Configuration item" -> "Configuration Item"), so the
+                    // match has to be case-insensitive or the whole
+                    // gravitino-server-config page is dropped.
+                    if (!(StringUtils.containsIgnoreCase(table.html(), "Configuration item")
+                            && StringUtils.containsIgnoreCase(table.html(), "Description"))) {
                         continue;
                     }
 
@@ -72,7 +95,7 @@ public class GravitinoConfig extends CommonOptions implements Callable<Integer> 
                     }
                     boolean isConfig = true;
                     for (Element th : ths) {
-                        String name = th.text().trim();
+                        String name = canonicalHeader(th.text().trim());
                         columnNames.add(name);
                         if (Strings.CI.equals("Command", name)) {
                             isConfig = false;

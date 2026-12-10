@@ -15,6 +15,8 @@ import picocli.CommandLine;
 import java.io.IOException;
 import java.util.*;
 import java.util.concurrent.Callable;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 @CommandLine.Command(name = "kafka", aliases = {"ka"}, description = "kafka")
 
@@ -46,6 +48,65 @@ public class KafkaConfig extends CommonOptions implements Callable<Integer> {
         return null;
     }
 
+    /**
+     * The Kafka docs site publishes one tree per released version under a
+     * numeric slug (Kafka 4.4 -> "/44/", 3.9 -> "/39/"). There is no "master"
+     * or nightly tree, so "master" has to resolve to the newest published
+     * version. The release dropdown on the site root lists them as
+     * {@code <a href="/44/">4.4</a>}, which is what we parse here - a hardcoded
+     * number goes stale with every Kafka release.
+     */
+    private static final Pattern VERSION_SLUG = Pattern.compile("^/(\\d+)/?$");
+    private static final Pattern VERSION_LABEL = Pattern.compile("^(\\d+)\\.(\\d+)$");
+
+    /**
+     * Fallback used only when the site root cannot be fetched, so a
+     * transient network failure still produces output for "master".
+     */
+    private static final String FALLBACK_MASTER_VERSION = "44";
+
+    /**
+     * Resolve "master" to the slug of the newest published Kafka docs.
+     */
+    private String resolveMasterVersion() {
+        try {
+            Document doc = applyProxy(Jsoup.connect("https://kafka.apache.org/"))
+                    .followRedirects(true)
+                    .timeout(2 * 60 * 1000).get();
+            String bestSlug = null;
+            String bestLabel = null;
+            int bestMajor = -1;
+            int bestMinor = -1;
+            for (Element a : doc.select("a[href]")) {
+                Matcher slugMatcher = VERSION_SLUG.matcher(a.attr("href").trim());
+                if (!slugMatcher.matches()) {
+                    continue;
+                }
+                Matcher labelMatcher = VERSION_LABEL.matcher(a.text().trim());
+                if (!labelMatcher.matches()) {
+                    continue;
+                }
+                int major = Integer.parseInt(labelMatcher.group(1));
+                int minor = Integer.parseInt(labelMatcher.group(2));
+                if (major > bestMajor || (major == bestMajor && minor > bestMinor)) {
+                    bestMajor = major;
+                    bestMinor = minor;
+                    bestSlug = slugMatcher.group(1);
+                    bestLabel = labelMatcher.group(0);
+                }
+            }
+            if (bestSlug != null) {
+                log.info("kafka : master resolved to latest published docs {} (slug {})", bestLabel, bestSlug);
+                return bestSlug;
+            }
+            log.warn("kafka : could not discover the latest published version, falling back to {}", FALLBACK_MASTER_VERSION);
+        } catch (IOException e) {
+            log.warn("kafka : failed to discover the latest published version ({}), falling back to {}",
+                    e.getMessage(), FALLBACK_MASTER_VERSION);
+        }
+        return FALLBACK_MASTER_VERSION;
+    }
+
 
     /**
      * Kafka 3.6+ documentation site was rebuilt on Hugo + Docsy. Configurations
@@ -66,7 +127,7 @@ public class KafkaConfig extends CommonOptions implements Callable<Integer> {
 
     @Override
     public Integer call() throws Exception {
-        String versionPath = Strings.CI.equals("master", kafkaVersion) ? "43" : kafkaVersion;
+        String versionPath = Strings.CI.equals("master", kafkaVersion) ? resolveMasterVersion() : kafkaVersion;
         String baseUrl = "https://kafka.apache.org/" + versionPath + "/configuration/";
 
         List<KyuubiConfigSection> result = new ArrayList<>();
