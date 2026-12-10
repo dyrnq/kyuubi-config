@@ -65,6 +65,35 @@ flink
 
 see <https://github.com/nineinchnick/trino-properties-index>.
 
+### mysql (Connector/J)
+
+The connection properties of section "6.3 Configuration Properties" of the
+[Connector/J Developer Guide](https://dev.mysql.com/doc/connector-j/en/connector-j-reference-configuration-properties.html).
+The index page is scraped together with the 18 category pages (6.3.1 .. 6.3.18)
+it links to, so every property is captured with its default value, the release
+that introduced it and its description.
+
+MySQL publishes a single documentation tree, there is no versioned tree for
+older releases. A concrete release is therefore resolved with the
+`Since Version` column of the guide, which holds the release that introduced
+each property.
+
+```bash
+Usage: <main class> mysql [-nv] [-f=<format>] [-fv=<mysqlVersion>] [-P=<proxy>]
+                          [-pt=<proxyType>]
+MySQL Connector/J
+  -f, --format=<format>   format
+      -fv, -ver, --mysql-version=<mysqlVersion>
+                          connector/j version e.g. 8.0.33, 26.10, current
+  -n, --no-section
+  -P, --proxy=<proxy>
+      -pt, --proxy-type=<proxyType>
+
+  -v, --verbose           explain what is being done
+
+```
+
+
 ### hadoop and yarn
 
 | ver     | hdfs-default.xml                                                                                            | core-default.xml                                                                                              | yarn-default.xml                                                                                           |

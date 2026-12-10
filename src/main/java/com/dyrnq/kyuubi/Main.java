@@ -18,7 +18,8 @@ import picocli.CommandLine;
                 GravitinoConfig.class,
                 SpringBootConfig.class,
                 DebeziumConfig.class,
-                VSCodeConfig.class
+                VSCodeConfig.class,
+                MysqlConfig.class
         },
         mixinStandardHelpOptions = true,
         showDefaultValues = true

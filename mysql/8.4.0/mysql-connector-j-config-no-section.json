@@ -1,0 +1,1346 @@
+[
+  {
+    "Name": "user",
+    "Default Value": "-",
+    "Since Version": "all versions",
+    "Description": "The user to connect as. If none is specified, it is authentication plugin dependent what user name is used. Built-in authentication plugins default to the session login user name."
+  },
+  {
+    "Name": "password",
+    "Default Value": "-",
+    "Since Version": "all versions",
+    "Description": "The password to use when authenticating the user."
+  },
+  {
+    "Name": "password1",
+    "Default Value": "-",
+    "Since Version": "8.0.28",
+    "Description": "The password to use in the first phase of a Multi-Factor Authentication workflow. It is a synonym of the connection property \u0027password\u0027 and can also be set with user credentials in the connection string."
+  },
+  {
+    "Name": "password2",
+    "Default Value": "-",
+    "Since Version": "8.0.28",
+    "Description": "The password to use in the second phase of a Multi-Factor Authentication workflow."
+  },
+  {
+    "Name": "password3",
+    "Default Value": "-",
+    "Since Version": "8.0.28",
+    "Description": "The password to use in the third phase of a Multi-Factor Authentication workflow."
+  },
+  {
+    "Name": "authenticationPlugins",
+    "Default Value": "-",
+    "Since Version": "5.1.19",
+    "Description": "Comma-delimited list of classes that implement the interface \u0027com.mysql.cj.protocol.AuthenticationPlugin\u0027. These plugins will be loaded at connection initialization and can be used together with their sever-side counterparts for authenticating users, unless they are disabled in the connection property \u0027disabledAuthenticationPlugins\u0027."
+  },
+  {
+    "Name": "disabledAuthenticationPlugins",
+    "Default Value": "-",
+    "Since Version": "5.1.19",
+    "Description": "Comma-delimited list of authentication plugins client-side protocol names or classes implementing the interface \u0027com.mysql.cj.protocol.AuthenticationPlugin\u0027. The authentication plugins listed will not be used for authenticating users and, if anyone of them is required during the authentication exchange, the connection fails. The default authentication plugin specified in the property \u0027defaultAuthenticationPlugin\u0027 cannot be disabled."
+  },
+  {
+    "Name": "defaultAuthenticationPlugin",
+    "Default Value": "caching_sha2_password",
+    "Since Version": "5.1.19",
+    "Description": "The default authentication plugin client-side protocol name or a fully qualified name of a class that implements the interface \u0027com.mysql.cj.protocol.AuthenticationPlugin\u0027. The specified authentication plugin must be either one of the built-in authentication plugins or one of the plugins listed in the property \u0027authenticationPlugins\u0027. Additionally, the default authentication plugin cannot be disabled with the property \u0027disabledAuthenticationPlugins\u0027. Neither an empty nor unknown plugin name or class can be set for this property. By default, Connector/J honors the server-side default authentication plugin, which is known after receiving the initial handshake packet, and falls back to this property\u0027s default value if that plugin cannot be used. However, when a value is explicitly provided to this property, Connector/J then overrides the server-side default authentication plugin and always tries first the plugin specified with this property."
+  },
+  {
+    "Name": "ldapServerHostname",
+    "Default Value": "-",
+    "Since Version": "8.0.23",
+    "Description": "When using MySQL\u0027s LDAP pluggable authentication with GSSAPI/Kerberos authentication method, allows setting the LDAP service principal hostname as configured in the Kerberos KDC. If this property is not set, Connector/J takes the system property \u0027java.security.krb5.kdc\u0027 and extracts the hostname (short name) from its value and uses it. If neither is set, the connection fails with an exception."
+  },
+  {
+    "Name": "ociConfigFile",
+    "Default Value": "-",
+    "Since Version": "8.0.27",
+    "Description": "The location of the OCI configuration file as required by the OCI SDK for Java. Default value is \"~/.oci/config\" for Unix-like systems and \"%HOMEDRIVE%%HOMEPATH%.oci\\config\" for Windows."
+  },
+  {
+    "Name": "ociConfigProfile",
+    "Default Value": "DEFAULT",
+    "Since Version": "8.0.33",
+    "Description": "The profile in the OCI configuration file specified in \u0027ociConfigFile\u0027, from where the configuration to use in the \u0027authentication_oci_client\u0027 authentication plugin is to be read."
+  },
+  {
+    "Name": "authenticationWebAuthnCallbackHandler",
+    "Default Value": "-",
+    "Since Version": "8.2.0",
+    "Description": "A fully-qualified class name of a class that implements the \u0027com.mysql.cj.callback.MysqlCallbackHandler\u0027 interface. This class will be utilized by the WebAuthn authentication plugin to retrieve the authenticator data and signature required for the WebAuthn authentication process. For more details, refer to the documentation for \u0027com.mysql.cj.callback.WebAuthnAuthenticationCallback."
+  },
+  {
+    "Name": "connectionAttributes",
+    "Default Value": "-",
+    "Since Version": "5.1.25",
+    "Description": "A comma-delimited list of user-defined \"key:value\" pairs, in addition to standard MySQL-defined \"key:value\" pairs, to be passed to MySQL Server for display as connection attributes in the \u0027PERFORMANCE_SCHEMA\u0027 tables \u0027session_account_connect_attrs\u0027 and \u0027session_connect_attrs\u0027. Example usage: \"connectionAttributes\u003dkey1:value1,key2:value2\" This functionality is available for use with MySQL Server version 5.6 or later only. Earlier versions of MySQL Server do not support connection attributes, causing this configuration option to be ignored. Setting \"connectionAttributes\u003dnone\" will cause connection attribute processing to be bypassed for situations where Connection creation/initialization speed is critical."
+  },
+  {
+    "Name": "connectionLifecycleInterceptors",
+    "Default Value": "-",
+    "Since Version": "5.1.4",
+    "Description": "A comma-delimited list of classes that implement \u0027com.mysql.cj.jdbc.interceptors.ConnectionLifecycleInterceptor\u0027 that should be notified of connection lifecycle events (creation, destruction, commit, rollback, setting the current database and changing the autocommit mode) and potentially alter the execution of these commands. \u0027ConnectionLifecycleInterceptors\u0027 are stackable, more than one interceptor may be specified via the configuration property as a comma-delimited list, with the interceptors executed in order from left to right."
+  },
+  {
+    "Name": "useConfigs",
+    "Default Value": "-",
+    "Since Version": "3.1.5",
+    "Description": "Load the comma-delimited list of configuration properties for specifying combinations of options for particular scenarios. These properties are loaded before parsing the URL or applying user-specified properties. Allowed values are \"3-0-Compat\", \"clusterBase\", \"coldFusion\", \"fullDebug\", \"maxPerformance\", \"maxPerformance-8-0\" and \"solarisMaxPerformance\", and they correspond to properties files shipped within the Connector/J jar file, under \"com/mysql/cj/configurations\"."
+  },
+  {
+    "Name": "clientInfoProvider",
+    "Default Value": "com.mysql.cj.jdbc.CommentClientInfoProvider",
+    "Since Version": "5.1.0",
+    "Description": "The name of a class that implements the \u0027com.mysql.cj.jdbc.ClientInfoProvider\u0027 interface in order to support JDBC-4.0\u0027s \u0027Connection.get/setClientInfo()\u0027 methods."
+  },
+  {
+    "Name": "createDatabaseIfNotExist",
+    "Default Value": "false",
+    "Since Version": "3.1.9",
+    "Description": "Creates the database given in the URL if it doesn\u0027t yet exist. Assumes the configured user has permissions to create databases."
+  },
+  {
+    "Name": "databaseTerm",
+    "Default Value": "CATALOG",
+    "Since Version": "8.0.17",
+    "Description": "MySQL uses the term \"schema\" as a synonym of the term \"database,\" while Connector/J historically takes the JDBC term \"catalog\" as synonymous to \"database\". This property sets for Connector/J which of the JDBC terms \"catalog\" and \"schema\" is used in an application to refer to a database. The property takes one of the two values \"CATALOG\" or \"SCHEMA\" and uses it to determine (1) which Connection methods can be used to set/get the current database (e.g. \u0027setCatalog()\u0027 or \u0027setSchema()\u0027?), (2) which arguments can be used within the various \u0027DatabaseMetaData\u0027 methods to filter results (e.g. the catalog or \u0027schemaPattern\u0027 argument of \u0027getColumns()\u0027?), and (3) which fields in the result sets returned by \u0027DatabaseMetaData\u0027 methods contain the database identification information (i.e., the \u0027TABLE_CAT\u0027 or \u0027TABLE_SCHEM\u0027 field in the result set returned by \u0027getTables()\u0027?). If \"databaseTerm\u003dCATALOG\", \u0027schemaPattern\u0027 for searches are ignored and calls of schema methods (like \u0027setSchema()\u0027 or get \u0027Schema()\u0027) become no-ops, and vice versa."
+  },
+  {
+    "Name": "detectCustomCollations",
+    "Default Value": "false",
+    "Since Version": "5.1.29",
+    "Description": "Should the driver detect custom charsets/collations installed on server? If this option set to \"true\" the driver gets actual charsets/collations from the server each time a connection establishes. This could slow down connection initialization significantly."
+  },
+  {
+    "Name": "disconnectOnExpiredPasswords",
+    "Default Value": "true",
+    "Since Version": "5.1.23",
+    "Description": "If \u0027disconnectOnExpiredPasswords\u0027 is set to \"false\" and password is expired then server enters sandbox mode and sends \u0027ERR(08001, ER_MUST_CHANGE_PASSWORD)\u0027 for all commands that are not needed to set a new password until a new password is set."
+  },
+  {
+    "Name": "interactiveClient",
+    "Default Value": "false",
+    "Since Version": "3.1.0",
+    "Description": "Set the \u0027CLIENT_INTERACTIVE\u0027 flag, which tells MySQL to timeout connections based on \u0027interactive_timeout\u0027 instead of \u0027wait_timeout\u0027."
+  },
+  {
+    "Name": "passwordCharacterEncoding",
+    "Default Value": "-",
+    "Since Version": "5.1.7",
+    "Description": "Instructs the server to use the default character set for the specified Java encoding during the authentication phase. If this property is not set, Connector/J falls back to the collation name specified in the property \u0027connectionCollation\u0027 or to the Java encoding specified in the property \u0027characterEncoding\u0027, in that order of priority. The default collation of the character set utf8mb4 is used if none of the properties is set."
+  },
+  {
+    "Name": "propertiesTransform",
+    "Default Value": "-",
+    "Since Version": "3.1.4",
+    "Description": "An implementation of \u0027com.mysql.cj.conf.ConnectionPropertiesTransform\u0027 that the driver will use to modify connection string properties passed to the driver before attempting a connection."
+  },
+  {
+    "Name": "rollbackOnPooledClose",
+    "Default Value": "true",
+    "Since Version": "3.0.15",
+    "Description": "Should the driver issue a \u0027rollback()\u0027 when the logical connection in a pool is closed?"
+  },
+  {
+    "Name": "useAffectedRows",
+    "Default Value": "false",
+    "Since Version": "5.1.7",
+    "Description": "Don\u0027t set the \u0027CLIENT_FOUND_ROWS\u0027 flag when connecting to the server. Note that this is not JDBC-compliant and it will break most applications that rely on \"found\" rows vs. \"affected rows\" for DML statements, but does cause correct update counts from \"INSERT ... ON DUPLICATE KEY UPDATE\" statements to be returned by the server."
+  },
+  {
+    "Name": "sessionVariables",
+    "Default Value": "-",
+    "Since Version": "3.1.8",
+    "Description": "A comma or semicolon separated list of \"name\u003dvalue\" pairs to be sent as \"SET [SESSION] ...\" to the server when the driver connects."
+  },
+  {
+    "Name": "characterEncoding",
+    "Default Value": "-",
+    "Since Version": "1.1g",
+    "Description": "Instructs the server to set session system variables \u0027character_set_client\u0027 and \u0027character_set_connection\u0027 to the default character set supported by MySQL for the specified Java character encoding and set \u0027collation_connection\u0027 to the default collation for this character set. If neither this property nor the property \u0027connectionCollation\u0027 is set: For Connector/J 8.0.25 and earlier, the driver will try to use the server\u0027s default character set; For Connector/J 8.0.26 and later, the driver will use \"utf8mb4\"."
+  },
+  {
+    "Name": "characterSetResults",
+    "Default Value": "-",
+    "Since Version": "3.0.13",
+    "Description": "Instructs the server to return the data encoded with the default character set for the specified Java encoding. If not set or set to \"null\", the server will send data in its original character set and the driver will decode it according to the result metadata."
+  },
+  {
+    "Name": "connectionCollation",
+    "Default Value": "-",
+    "Since Version": "3.0.13",
+    "Description": "Instructs the server to set session system variable \u0027collation_connection\u0027 to the specified collation name and set \u0027character_set_client\u0027 and \u0027character_set_connection\u0027 to a corresponding character set. This property overrides the value of \u0027characterEncoding\u0027 with the default character set this collation belongs to, if and only if \u0027characterEncoding\u0027 is not configured or is configured with a character set that is incompatible with the collation. That means \u0027connectionCollation\u0027 may not always correct a mismatch of character sets. For example, if \u0027connectionCollation\u0027 is set to \"latin1_swedish_ci\", the corresponding character set is \"latin1\" for MySQL, which maps it to the Java character set \"windows-1252\"; so if \u0027characterEncoding\u0027 is not set,\"windows-1252\" is the character set that will be used; but if \u0027characterEncoding\u0027 has been set to, e.g. \"ISO-8859-1\", that is compatible with \"latin1_swedish_ci\", so the character encoding setting is left unchanged; and if client is actually using \"windows-1252\" (which is similar but different from \"ISO-8859-1\"), errors would occur for some characters. If neither this property nor the property \u0027characterEncoding\u0027 is set: For Connector/J 8.0.25 and earlier, the driver will try to use the server\u0027s default character set; For Connector/J 8.0.26 and later, the driver will use utf8mb4\u0027s default collation."
+  },
+  {
+    "Name": "customCharsetMapping",
+    "Default Value": "-",
+    "Since Version": "8.0.26",
+    "Description": "A comma-delimited list of custom \"charset:java encoding\" pairs. In case the MySQL server is configured with custom character sets and \"detectCustomCollations\u003dtrue\", Connector/J needs to know which Java character encoding to use for the data represented by these character sets. Example usage: \"customCharsetMapping\u003dcharset1:UTF-8,charset2:Cp1252\"."
+  },
+  {
+    "Name": "trackSessionState",
+    "Default Value": "false",
+    "Since Version": "8.0.26",
+    "Description": "Receive server session state changes on query results. These changes are accessible via \u0027MysqlConnection.getServerSessionStateController()\u0027."
+  },
+  {
+    "Name": "socksProxyHost",
+    "Default Value": "-",
+    "Since Version": "5.1.34",
+    "Description": "Name or IP address of a SOCKS host to connect through."
+  },
+  {
+    "Name": "socksProxyPort",
+    "Default Value": "1080",
+    "Since Version": "5.1.34",
+    "Description": "Port of the SOCKS server."
+  },
+  {
+    "Name": "socketFactory",
+    "Default Value": "com.mysql.cj.protocol.StandardSocketFactory",
+    "Since Version": "3.0.3",
+    "Description": "The name of the class that the driver should use for creating socket connections to the server. This class must implement the interface \u0027com.mysql.cj.protocol.SocketFactory\u0027 and have a public no-args constructor."
+  },
+  {
+    "Name": "connectTimeout",
+    "Default Value": "0",
+    "Since Version": "3.0.1",
+    "Description": "Timeout for socket connect (in milliseconds), with 0 being no timeout."
+  },
+  {
+    "Name": "socketTimeout",
+    "Default Value": "0",
+    "Since Version": "3.0.1",
+    "Description": "Timeout, specified in milliseconds, on network socket operations. Value \"0\" means no timeout."
+  },
+  {
+    "Name": "dnsSrv",
+    "Default Value": "false",
+    "Since Version": "8.0.19",
+    "Description": "Should the driver use the given host name to lookup for DNS SRV records and use the resulting list of hosts in a multi-host failover connection? Note that a single host name and no port must be provided when this option is enabled."
+  },
+  {
+    "Name": "localSocketAddress",
+    "Default Value": "-",
+    "Since Version": "5.0.5",
+    "Description": "Hostname or IP address given to explicitly configure the interface that the driver will bind the client side of the TCP/IP connection to when connecting."
+  },
+  {
+    "Name": "maxAllowedPacket",
+    "Default Value": "65535",
+    "Since Version": "5.1.8",
+    "Description": "Maximum allowed packet size to send to server. If not set, the value of system variable \u0027max_allowed_packet\u0027 will be used to initialize this upon connecting. This value will not take effect if set larger than the value of \u0027max_allowed_packet\u0027."
+  },
+  {
+    "Name": "socksProxyRemoteDns",
+    "Default Value": "false",
+    "Since Version": "8.0.29",
+    "Description": "When using a SOCKS proxy, whether the DNS lookup for the database host should be performed locally or through the SOCKS proxy."
+  },
+  {
+    "Name": "tcpKeepAlive",
+    "Default Value": "true",
+    "Since Version": "5.0.7",
+    "Description": "If connecting using TCP/IP, should the driver set \u0027SO_KEEPALIVE\u0027?"
+  },
+  {
+    "Name": "tcpNoDelay",
+    "Default Value": "true",
+    "Since Version": "5.0.7",
+    "Description": "If connecting using TCP/IP, should the driver set \u0027SO_TCP_NODELAY\u0027, disabling the Nagle Algorithm?"
+  },
+  {
+    "Name": "tcpRcvBuf",
+    "Default Value": "0",
+    "Since Version": "5.0.7",
+    "Description": "If connecting using TCP/IP, should the driver set \u0027SO_RCV_BUF\u0027 to the given value? The default value of \"0\", means use the platform default value for this property."
+  },
+  {
+    "Name": "tcpSndBuf",
+    "Default Value": "0",
+    "Since Version": "5.0.7",
+    "Description": "If connecting using TCP/IP, should the driver set \u0027SO_SND_BUF\u0027 to the given value? The default value of \"0\", means use the platform default value for this property."
+  },
+  {
+    "Name": "tcpTrafficClass",
+    "Default Value": "0",
+    "Since Version": "5.0.7",
+    "Description": "If connecting using TCP/IP, should the driver set traffic class or type-of-service fields? See the documentation for \u0027java.net.Socket.setTrafficClass()\u0027 for more information."
+  },
+  {
+    "Name": "useCompression",
+    "Default Value": "false",
+    "Since Version": "3.0.17",
+    "Description": "Use zlib compression when communicating with the server?"
+  },
+  {
+    "Name": "useUnbufferedInput",
+    "Default Value": "true",
+    "Since Version": "3.0.11",
+    "Description": "Don\u0027t use \u0027BufferedInputStream\u0027 for reading data from the server."
+  },
+  {
+    "Name": "paranoid",
+    "Default Value": "false",
+    "Since Version": "3.0.1",
+    "Description": "Take measures to prevent exposure sensitive information in error messages and clear data structures holding sensitive data when possible?"
+  },
+  {
+    "Name": "serverRSAPublicKeyFile",
+    "Default Value": "-",
+    "Since Version": "5.1.31",
+    "Description": "File path to the server RSA public key file for \u0027sha256_password\u0027 authentication. If not specified, the public key will be retrieved from the server."
+  },
+  {
+    "Name": "allowPublicKeyRetrieval",
+    "Default Value": "false",
+    "Since Version": "5.1.31",
+    "Description": "Allows special handshake round-trip to get an RSA public key directly from server."
+  },
+  {
+    "Name": "sslMode",
+    "Default Value": "PREFERRED",
+    "Since Version": "8.0.13",
+    "Description": "By default, network connections are SSL encrypted; this property permits secure connections to be turned off, or a different levels of security to be chosen. The following values are allowed: \"DISABLED\" - Establish unencrypted connections; \"PREFERRED\" - Establish encrypted connections if the server enabled them, otherwise fall back to unencrypted connections; \"REQUIRED\" - Establish secure connections if the server enabled them, fail otherwise; \"VERIFY_CA\" - Like \"REQUIRED\" but additionally verify the server TLS certificate against the configured Certificate Authority (CA) certificates; \"VERIFY_IDENTITY\" - Like \"VERIFY_CA\", but additionally verify that the server certificate matches the host to which the connection is attempted. This property replaced the deprecated legacy properties \u0027useSSL\u0027, \u0027requireSSL\u0027, and \u0027verifyServerCertificate\u0027, which are still accepted but translated into a value for \u0027sslMode\u0027 if \u0027sslMode\u0027 is not explicitly set: \"useSSL\u003dfalse\" is translated to \"sslMode\u003dDISABLED\"; {\"useSSL\u003dtrue\", \"requireSSL\u003dfalse\", \"verifyServerCertificate\u003dfalse\"} is translated to \"sslMode\u003dPREFERRED\"; {\"useSSL\u003dtrue\", \"requireSSL\u003dtrue\", \"verifyServerCertificate\u003dfalse\"} is translated to \"sslMode\u003dREQUIRED\"; {\"useSSL\u003dtrue\", \"verifyServerCertificate\u003dtrue\"} is translated to \"sslMode\u003dVERIFY_CA\". There is no equivalent legacy settings for \"sslMode\u003dVERIFY_IDENTITY\". Note that, for all server versions, the default setting of \u0027sslMode\u0027 is \"PREFERRED\", and it is equivalent to the legacy settings of \"useSSL\u003dtrue\", \"requireSSL\u003dfalse\", and \"verifyServerCertificate\u003dfalse\", which are different from their default settings for Connector/J 8.0.12 and earlier in some situations. Applications that continue to use the legacy properties and rely on their old default settings should be reviewed. The legacy properties are ignored if \u0027sslMode\u0027 is set explicitly. If none of \u0027sslMode\u0027 or \u0027useSSL\u0027 is set explicitly, the default setting of \"sslMode\u003dPREFERRED\" applies."
+  },
+  {
+    "Name": "trustCertificateKeyStoreUrl",
+    "Default Value": "-",
+    "Since Version": "5.1.0",
+    "Description": "URL for the trusted root certificates key store. If not specified, the property \u0027fallbackToSystemTrustStore\u0027 determines if system-wide trust store is used."
+  },
+  {
+    "Name": "trustCertificateKeyStoreType",
+    "Default Value": "JKS",
+    "Since Version": "5.1.0",
+    "Description": "Key store type for trusted root certificates. Null or empty means use the default, which is \"JKS\". Standard key store types supported by the JVM are \"JKS\" and \"PKCS12\", your environment may have more available depending on what security providers are installed and available to the JVM."
+  },
+  {
+    "Name": "trustCertificateKeyStorePassword",
+    "Default Value": "-",
+    "Since Version": "5.1.0",
+    "Description": "Password for the trusted root certificates key store."
+  },
+  {
+    "Name": "fallbackToSystemTrustStore",
+    "Default Value": "true",
+    "Since Version": "8.0.22",
+    "Description": "Whether the absence of setting a value for \u0027trustCertificateKeyStoreUrl\u0027 falls back to using the system-wide default trust store or one defined through the system properties \u0027javax.net.ssl.trustStore*\u0027."
+  },
+  {
+    "Name": "clientCertificateKeyStoreUrl",
+    "Default Value": "-",
+    "Since Version": "5.1.0",
+    "Description": "URL for the client certificate KeyStore. If not specified, the property \u0027fallbackToSystemKeyStore\u0027 determines if system-wide key store is used."
+  },
+  {
+    "Name": "clientCertificateKeyStoreType",
+    "Default Value": "JKS",
+    "Since Version": "5.1.0",
+    "Description": "Key store type for client certificates. Null or empty means use the default, which is \"JKS\". Standard key store types supported by the JVM are \"JKS\" and \"PKCS12\", your environment may have more available depending on what security providers are installed and available to the JVM."
+  },
+  {
+    "Name": "clientCertificateKeyStorePassword",
+    "Default Value": "-",
+    "Since Version": "5.1.0",
+    "Description": "Password for the client certificates key store."
+  },
+  {
+    "Name": "fallbackToSystemKeyStore",
+    "Default Value": "true",
+    "Since Version": "8.0.22",
+    "Description": "Whether the absence of setting a value for \u0027clientCertificateKeyStoreUrl\u0027 falls back to using the system-wide key store defined through the system properties \u0027javax.net.ssl.keyStore*\u0027."
+  },
+  {
+    "Name": "tlsCiphersuites",
+    "Default Value": "-",
+    "Since Version": "5.1.35",
+    "Description": "When establishing secure connections, overrides the cipher suites enabled for use on the underlying SSL sockets. This may be required when using external JSSE providers or to specify cipher suites compatible with both MySQL server and used JVM. Prior to version 8.0.28, this property was named \u0027enabledSSLCipherSuites\u0027, which remains as an alias."
+  },
+  {
+    "Name": "tlsVersions",
+    "Default Value": "-",
+    "Since Version": "8.0.8",
+    "Description": "List of TLS protocols to allow when establishing secure connections. Overrides the TLS protocols enabled in the underlying SSL sockets. This can be used to restrict connections to specific TLS versions and, by doing that, avoid TLS negotiation fallback. Allowed and default values are \"TLSv1.2\" and \"TLSv1.3\". Prior to version 8.0.28, this property was named \u0027enabledTLSProtocols\u0027, which remains as an alias."
+  },
+  {
+    "Name": "fipsCompliantJsse",
+    "Default Value": "false",
+    "Since Version": "8.1.0",
+    "Description": "Enables Connector/J to be compatible to JSSE operating in FIPS mode. Should be set to \"true\" if the JSSE is configured to operate in FIPS mode and Connector/J receives the error \"FIPS mode: only SunJSSE TrustManagers may be used\" when creating secure connections. If set to \"true\" then, when establishing secure connections, the driver operates as if the \u0027sslMode\u0027 was set to \"VERIFY_CA\" or \"VERIFY_IDENTITY\", i.e., all secure connections require at least server certificate validation, for which a trust store must be configured or fall back to the system-wide trust store must be enabled."
+  },
+  {
+    "Name": "KeyManagerFactoryProvider",
+    "Default Value": "-",
+    "Since Version": "8.1.0",
+    "Description": "The name of the a Java Security Provider that provides a \u0027javax.net.ssl.KeyManagerFactory\u0027 implementation. If none is specified then the default one is used."
+  },
+  {
+    "Name": "trustManagerFactoryProvider",
+    "Default Value": "-",
+    "Since Version": "8.1.0",
+    "Description": "The name of the a Java Security Provider that provides a \u0027javax.net.ssl.TrustManagerFactory\u0027 implementation. If none is specified then the default one is used."
+  },
+  {
+    "Name": "keyStoreProvider",
+    "Default Value": "-",
+    "Since Version": "8.1.0",
+    "Description": "The name of the a Java Security Provider that provides a \u0027java.security.KeyStore\u0027 implementation that supports the key stores types specified with \u0027clientCertificateKeyStoreType\u0027 and \u0027trustCertificateKeyStoreType\u0027. If none is specified then the default one is used."
+  },
+  {
+    "Name": "sslContextProvider",
+    "Default Value": "-",
+    "Since Version": "8.1.0",
+    "Description": "The name of the a Java Security Provider that provides a \u0027javax.net.ssl.SSLContext\u0027 implementation. If none is specified then the default one is used."
+  },
+  {
+    "Name": "allowLoadLocalInfile",
+    "Default Value": "false",
+    "Since Version": "3.0.3",
+    "Description": "Should the driver allow use of \"LOAD DATA LOCAL INFILE ...\"? Setting to \"true\" overrides whatever path is set in \u0027allowLoadLocalInfileInPath\u0027, allowing uploading files from any location."
+  },
+  {
+    "Name": "allowLoadLocalInfileInPath",
+    "Default Value": "-",
+    "Since Version": "8.0.22",
+    "Description": "Enables \"LOAD DATA LOCAL INFILE ...\" statements, but only allows loading files from the specified path. Files within sub-directories are also allowed, but relative paths or symlinks that fall outside this path are forbidden."
+  },
+  {
+    "Name": "allowMultiQueries",
+    "Default Value": "false",
+    "Since Version": "3.1.1",
+    "Description": "Allow the use of \";\" to delimit multiple queries during one statement. This option does not affect the \u0027addBatch()\u0027 and \u0027executeBatch()\u0027 methods, which rely on \u0027rewriteBatchedStatements\u0027 instead."
+  },
+  {
+    "Name": "allowUrlInLocalInfile",
+    "Default Value": "false",
+    "Since Version": "3.1.4",
+    "Description": "Should the driver allow URLs in \"LOAD DATA LOCAL INFILE ...\" statements?"
+  },
+  {
+    "Name": "requireSSL",
+    "Default Value": "false",
+    "Since Version": "3.1.0",
+    "Description": "DEPRECATED: See \u0027sslMode\u0027 property description for details. For 8.0.12 and earlier: Require server support of SSL connection if \"useSSL\u003dtrue\"."
+  },
+  {
+    "Name": "useSSL",
+    "Default Value": "true",
+    "Since Version": "3.0.2",
+    "Description": "DEPRECATED: See \u0027sslMode\u0027 property description for details. For 8.0.12 and earlier: Use SSL when communicating with the server, default is \"true\" when connecting to MySQL 5.5.45+, 5.6.26+ or 5.7.6+, otherwise default is \"false\". For 8.0.13 and later: Default is \"true\"."
+  },
+  {
+    "Name": "verifyServerCertificate",
+    "Default Value": "false",
+    "Since Version": "5.1.6",
+    "Description": "DEPRECATED: See \u0027sslMode\u0027 property description for details. For 8.0.12 and earlier: If \u0027useSSL\u0027 is set to \"true\", should the driver verify the server\u0027s certificate? When using this feature, the key store parameters should be specified by the \u0027clientCertificateKeyStore*\u0027 properties, rather than system properties. Default is \"false\" when connecting to MySQL 5.5.45+, 5.6.26+ or 5.7.6+ and \u0027useSSL\u0027 was not explicitly set to \"true\". Otherwise default is \"true\". For 8.0.13 and later: Default is \"false\"."
+  },
+  {
+    "Name": "cacheDefaultTimeZone",
+    "Default Value": "true",
+    "Since Version": "8.0.20",
+    "Description": "Caches client\u0027s default time zone. This results in better performance when dealing with time zone conversions in Date and Time data types, however it won\u0027t be aware of time zone changes if they happen at runtime."
+  },
+  {
+    "Name": "continueBatchOnError",
+    "Default Value": "true",
+    "Since Version": "3.0.3",
+    "Description": "Should the driver continue processing batch commands if one statement fails. The JDBC spec allows either way."
+  },
+  {
+    "Name": "dontTrackOpenResources",
+    "Default Value": "false",
+    "Since Version": "3.1.7",
+    "Description": "The JDBC specification requires the driver to automatically track and close resources, however if your application doesn\u0027t do a good job of explicitly calling \u0027close()\u0027 on statements or result sets this can cause memory leakage. Setting this property to \"true\" relaxes this constraint, and can be more memory efficient for some applications. Also the automatic closing of the statement and current result set in \u0027Statement.closeOnCompletion()\u0027 and \u0027Statement.getMoreResults([Statement.CLOSE_CURRENT_RESULT | Statement.CLOSE_ALL_RESULTS])\u0027, respectively, ceases to happen. This property automatically sets \"holdResultsOpenOverStatementClose\u003dtrue\"."
+  },
+  {
+    "Name": "queryInterceptors",
+    "Default Value": "-",
+    "Since Version": "8.0.7",
+    "Description": "A comma-delimited list of classes that implement \u0027com.mysql.cj.interceptors.QueryInterceptor\u0027 that intercept query executions and are able influence the results. Query iterceptors are chainable: the results returned by the current interceptor will be passed on to the next in the chain, from left-to-right in the order specified in this property."
+  },
+  {
+    "Name": "queryTimeoutKillsConnection",
+    "Default Value": "false",
+    "Since Version": "5.1.9",
+    "Description": "If the timeout given in \u0027Statement.setQueryTimeout()\u0027 expires, should the driver forcibly abort the connection instead of attempting to abort the query?"
+  },
+  {
+    "Name": "allowNanAndInf",
+    "Default Value": "false",
+    "Since Version": "3.1.5",
+    "Description": "Should the driver allow NaN or +/- INF values in \u0027PreparedStatement.setDouble()\u0027?"
+  },
+  {
+    "Name": "autoClosePStmtStreams",
+    "Default Value": "false",
+    "Since Version": "3.1.12",
+    "Description": "Should the driver automatically call the method \u0027close()\u0027 on streams/readers passed as arguments via \u0027set*()\u0027 methods?"
+  },
+  {
+    "Name": "compensateOnDuplicateKeyUpdateCounts",
+    "Default Value": "false",
+    "Since Version": "5.1.7",
+    "Description": "Should the driver compensate for the update counts of \"INSERT ... ON DUPLICATE KEY UPDATE\" statements (2 \u003d 1, 0 \u003d 1) when using prepared statements?"
+  },
+  {
+    "Name": "emulateUnsupportedPstmts",
+    "Default Value": "true",
+    "Since Version": "3.1.7",
+    "Description": "Should the driver detect prepared statements that are not supported by the server, and replace them with client-side emulated versions?"
+  },
+  {
+    "Name": "generateSimpleParameterMetadata",
+    "Default Value": "false",
+    "Since Version": "5.0.5",
+    "Description": "Should the driver generate simplified parameter metadata for prepared statements when no metadata is available either because the server couldn\u0027t support preparing the statement, or server-side prepared statements are disabled?"
+  },
+  {
+    "Name": "processEscapeCodesForPrepStmts",
+    "Default Value": "true",
+    "Since Version": "3.1.12",
+    "Description": "Should the driver process escape codes in queries that are prepared? Default escape processing behavior in non-prepared statements must be defined with the property \u0027enableEscapeProcessing\u0027."
+  },
+  {
+    "Name": "useServerPrepStmts",
+    "Default Value": "false",
+    "Since Version": "3.1.0",
+    "Description": "Use server-side prepared statements if the server supports them? The server may limit the number of prepared statements with \u0027max_prepared_stmt_count\u0027 or disable them altogether. In case of not being possible to prepare new server-side prepared statements, it depends on the value of \u0027emulateUnsupportedPstmts\u0027 to whether return an error or fall back to client-side emulated prepared statements."
+  },
+  {
+    "Name": "useStreamLengthsInPrepStmts",
+    "Default Value": "true",
+    "Since Version": "3.0.2",
+    "Description": "Honor stream length parameter in \u0027PreparedStatement/ResultSet.set*Stream()\u0027 method calls?"
+  },
+  {
+    "Name": "clobberStreamingResults",
+    "Default Value": "false",
+    "Since Version": "3.0.9",
+    "Description": "This will cause a streaming result set to be automatically closed, and any outstanding data still streaming from the server to be discarded if another query is executed before all the data has been read from the server."
+  },
+  {
+    "Name": "emptyStringsConvertToZero",
+    "Default Value": "true",
+    "Since Version": "3.1.8",
+    "Description": "Should the driver allow conversions from empty string fields to numeric values of \"0\"?"
+  },
+  {
+    "Name": "holdResultsOpenOverStatementClose",
+    "Default Value": "false",
+    "Since Version": "3.1.7",
+    "Description": "Should the driver close result sets on \u0027Statement.close()\u0027 as required by the JDBC specification?"
+  },
+  {
+    "Name": "jdbcCompliantTruncation",
+    "Default Value": "true",
+    "Since Version": "3.1.2",
+    "Description": "Should the driver throw \u0027java.sql.DataTruncation\u0027 exceptions when data is truncated as is required by the JDBC specification? This property has no effect if the server sql-mode includes \u0027STRICT_TRANS_TABLES\u0027."
+  },
+  {
+    "Name": "maxRows",
+    "Default Value": "-1",
+    "Since Version": "all versions",
+    "Description": "The maximum number of rows to return. The default \"0\" means return all rows."
+  },
+  {
+    "Name": "netTimeoutForStreamingResults",
+    "Default Value": "600",
+    "Since Version": "5.1.0",
+    "Description": "What value should the driver automatically set the server setting \u0027net_write_timeout\u0027 to when the streaming result sets feature is in use? Value has unit of seconds, the value \"0\" means the driver will not try and adjust this value."
+  },
+  {
+    "Name": "padCharsWithSpace",
+    "Default Value": "false",
+    "Since Version": "5.0.6",
+    "Description": "If a result set column has the CHAR type and the value does not fill the amount of characters specified in the DDL for the column, should the driver pad the remaining characters with space (for ANSI compliance)?"
+  },
+  {
+    "Name": "populateInsertRowWithDefaultValues",
+    "Default Value": "false",
+    "Since Version": "5.0.5",
+    "Description": "When using result sets that are \u0027CONCUR_UPDATABLE\u0027, should the driver pre-populate the insert row with default values from the DDL for the table used in the query so those values are immediately available for \u0027ResultSet\u0027 accessors? This functionality requires a call to the database for metadata each time a result set of this type is created. If disabled, the default values will be populated by the an internal call to \u0027refreshRow()\u0027 which pulls back default values and/or values changed by triggers."
+  },
+  {
+    "Name": "scrollTolerantForwardOnly",
+    "Default Value": "false",
+    "Since Version": "8.0.24",
+    "Description": "Should the driver contradict the JDBC API and tolerate and support backward and absolute cursor movement on result sets of type \u0027ResultSet.TYPE_FORWARD_ONLY\u0027? Regardless of this setting, cursor-based and row streaming result sets cannot be navigated in the prohibited directions."
+  },
+  {
+    "Name": "strictUpdates",
+    "Default Value": "true",
+    "Since Version": "3.0.4",
+    "Description": "Should the driver do strict checking, i.e. all primary keys selected, of updatable result sets?"
+  },
+  {
+    "Name": "tinyInt1isBit",
+    "Default Value": "true",
+    "Since Version": "3.0.16",
+    "Description": "Since the MySQL server silently converts BIT to TINYINT(1) when creating tables, should the driver treat the datatype TINYINT(1) as the BIT type?"
+  },
+  {
+    "Name": "transformedBitIsBoolean",
+    "Default Value": "false",
+    "Since Version": "3.1.9",
+    "Description": "If the driver converts TINYINT(1) to a different type, should it use BOOLEAN instead of BIT?"
+  },
+  {
+    "Name": "getProceduresReturnsFunctions",
+    "Default Value": "true",
+    "Since Version": "5.1.26",
+    "Description": "Pre-JDBC4 \u0027DatabaseMetaData\u0027 API has only the \u0027getProcedures()\u0027 and \u0027getProcedureColumns()\u0027 methods, so they return metadata info for both stored procedures and functions. JDBC4 was extended with the \u0027getFunctions()\u0027 and \u0027getFunctionColumns()\u0027 methods and the expected behaviours of previous methods are not well defined. For JDBC4 and higher, default \"true\" value of the option means that calls of \u0027DatabaseMetaData.getProcedures()\u0027 and \u0027DatabaseMetaData.getProcedureColumns()\u0027 return metadata for both procedures and functions as before, keeping backward compatibility. Setting this property to \"false\" decouples Connector/J from its pre-JDBC4 behaviours for \u0027DatabaseMetaData.getProcedures()\u0027 and \u0027DatabaseMetaData.getProcedureColumns()\u0027, forcing them to return metadata for procedures only."
+  },
+  {
+    "Name": "noAccessToProcedureBodies",
+    "Default Value": "false",
+    "Since Version": "5.0.3",
+    "Description": "When determining procedure parameter types for \u0027CallableStatement\u0027, and the connected user can\u0027t access procedure bodies through \"SHOW CREATE PROCEDURE\" should the driver instead create basic metadata, with all parameters reported as INOUT VARCHARs, instead of throwing an exception?"
+  },
+  {
+    "Name": "nullDatabaseMeansCurrent",
+    "Default Value": "false",
+    "Since Version": "3.1.8",
+    "Description": "In \u0027DatabaseMetaData\u0027 methods that take a \u0027catalog\u0027 or \u0027schema\u0027 parameter, does the value \"null\" mean to use the current database? See also the property \u0027databaseTerm\u0027."
+  },
+  {
+    "Name": "useHostsInPrivileges",
+    "Default Value": "true",
+    "Since Version": "3.0.2",
+    "Description": "Add \u0027@hostname\u0027 to users in \u0027DatabaseMetaData.getColumn/TablePrivileges()\u0027."
+  },
+  {
+    "Name": "useInformationSchema",
+    "Default Value": "false",
+    "Since Version": "5.0.0",
+    "Description": "Should the driver use the INFORMATION_SCHEMA to derive information used by \u0027DatabaseMetaData\u0027? Default is \"true\" when connecting to MySQL 8.0.3+, otherwise default is \"false\"."
+  },
+  {
+    "Name": "blobSendChunkSize",
+    "Default Value": "1048576",
+    "Since Version": "3.1.9",
+    "Description": "Chunk size to use sending BLOBs or CLOBs via server-prepared statements. This value must not exceed \u0027maxAllowedPacket\u0027; if it does, it will be adjusted automatically."
+  },
+  {
+    "Name": "blobsAreStrings",
+    "Default Value": "false",
+    "Since Version": "5.0.8",
+    "Description": "Should the driver always treat BLOBs as Strings - specifically to work around dubious metadata returned by the server for GROUP BY clauses?"
+  },
+  {
+    "Name": "clobCharacterEncoding",
+    "Default Value": "-",
+    "Since Version": "5.0.0",
+    "Description": "The character encoding to use for sending and retrieving TEXT, MEDIUMTEXT and LONGTEXT values instead of the configured connection \u0027characterEncoding\u0027."
+  },
+  {
+    "Name": "emulateLocators",
+    "Default Value": "false",
+    "Since Version": "3.1.0",
+    "Description": "Should the driver emulate \u0027java.sql.Blob\u0027 with locators? With this feature enabled, the driver will delay loading the actual Blob data until the one of the retrieval methods (\u0027getInputStream()\u0027, \u0027getBytes()\u0027, and so forth) on the blob data stream has been accessed. For this to work, you must use a column alias with the value of the column to the actual name of the Blob. The feature also has the following restrictions: The SELECT that created the result set must reference only one table, the table must have a primary key; the SELECT must alias the original blob column name, specified as a string, to an alternate name; the SELECT must cover all columns that make up the primary key."
+  },
+  {
+    "Name": "functionsNeverReturnBlobs",
+    "Default Value": "false",
+    "Since Version": "5.0.8",
+    "Description": "Should the driver always treat data from functions returning BLOBs as Strings - specifically to work around dubious metadata returned by the server for \"GROUP BY\" clauses?"
+  },
+  {
+    "Name": "locatorFetchBufferSize",
+    "Default Value": "1048576",
+    "Since Version": "3.2.1",
+    "Description": "If \u0027emulateLocators\u0027 is configured to \"true\", what size buffer should be used when fetching BLOB data for \u0027getBinaryInputStream()\u0027?"
+  },
+  {
+    "Name": "connectionTimeZone",
+    "Default Value": "-",
+    "Since Version": "3.0.2",
+    "Description": "Configures the connection time zone which is used by Connector/J if conversion between the JVM default and a target time zone is needed when preserving instant temporal values. Accepts a geographic time zone name or a time zone offset from Greenwich/UTC, using a syntax \u0027java.time.ZoneId\u0027 is able to parse, or one of the two logical values \"LOCAL\" and \"SERVER\". Default is \"LOCAL\". If set to an explicit time zone then it must be one that either the JVM or both the JVM and MySQL support. If set to \"LOCAL\" then the driver assumes that the connection time zone is the same as the JVM default time zone. If set to \"SERVER\" then the driver attempts to detect the session time zone from the values configured on the MySQL server session variables \u0027time_zone\u0027 or \u0027system_time_zone\u0027. The time zone detection and subsequent mapping to a Java time zone may fail due to several reasons, mostly because of time zone abbreviations being used, in which case an explicit time zone must be set or a different time zone must be configured on the server. This option itself does not set MySQL server session variable \u0027time_zone\u0027 to the given value. To do that the \u0027forceConnectionTimeZoneToSession\u0027 connection option must be set to \"true\". Please note that setting a value to \u0027connectionTimeZone\u0027 in conjunction with \"forceConnectionTimeZoneToSession\u003dfalse\" and \"preserveInstants\u003dfalse\" has no effect since, in this case, neither this option is used to change the session time zone nor used for time zone conversions of time-based data. Former connection option \u0027serverTimezone\u0027 is still valid as an alias of this one but may be deprecated in the future. See also \u0027forceConnectionTimeZoneToSession\u0027 and \u0027preserveInstants\u0027 for more details."
+  },
+  {
+    "Name": "forceConnectionTimeZoneToSession",
+    "Default Value": "false",
+    "Since Version": "8.0.23",
+    "Description": "If enabled, sets the time zone value determined by \u0027connectionTimeZone\u0027 connection property to the current server session \u0027time_zone\u0027 variable. If the time zone value is given as a geographical time zone, then Connector/J sets this value as-is in the server session, in which case the time zone system tables must be populated beforehand (consult the MySQL Server documentation for further details); but, if the value is given as an offset from Greenwich/UTC in any of the supported syntaxes, then the server session time zone is set as a numeric offset from UTC. With that no intermediate conversion between JVM default time zone and connection time zone is needed to store correct milliseconds value of instant Java objects such as \u0027java.sql.Timestamp\u0027 or \u0027java.time.OffsetDateTime\u0027 when stored in TIMESTAMP columns. Note that it also affects the result of MySQL functions such as \u0027NOW()\u0027, \u0027CURTIME()\u0027 or \u0027CURDATE()\u0027. This option has no effect if used in conjunction with \"connectionTimeZone\u003dSERVER\" since, in this case, the session is already set with the required time zone. See also \u0027connectionTimeZone\u0027 and \u0027preserveInstants\u0027 for more details."
+  },
+  {
+    "Name": "noDatetimeStringSync",
+    "Default Value": "false",
+    "Since Version": "3.1.7",
+    "Description": "Don\u0027t ensure that \u0027ResultSet.getTimestamp().toString().equals(ResultSet.getString())\u0027."
+  },
+  {
+    "Name": "preserveInstants",
+    "Default Value": "true",
+    "Since Version": "8.0.23",
+    "Description": "If enabled, Connector/J does its best to preserve the instant point on the time-line for Java instant-based objects such as \u0027java.sql.Timestamp\u0027 or \u0027java.time.OffsetDateTime\u0027 instead of their original visual form. Otherwise, the driver always uses the JVM default time zone for rendering the values it sends to the server and for constructing the Java objects from the fetched data. MySQL uses implied time zone conversion for TIMESTAMP values: they are converted from the session time zone to UTC for storage, and back from UTC to the session time zone for retrieval. So, to store the correct correct UTC value internally, the driver converts the value from the original time zone to the session time zone before sending to the server. On retrieval, Connector/J converts the received value from the session time zone to the JVM default one. When storing, the conversion is performed only if the target \u0027SQLType\u0027, either the explicit one or the default one, is TIMESTAMP. When retrieving, the conversion is performed only if the source column has the TIMESTAMP, DATETIME or character type and the target class is an instant-based one, like \u0027java.sql.Timestamp\u0027 or \u0027java.time.OffsetDateTime\u0027. Note that this option has no effect if used in conjunction with \"connectionTimeZone\u003dLOCAL\" since, in this case, the source and target time zones are the same. Though, in this case, it\u0027s still possible to store a correct instant value if set together with \"forceConnectionTimeZoneToSession\u003dtrue\". See also \u0027connectionTimeZone\u0027 and \u0027forceConnectionTimeZoneToSession\u0027 for more details."
+  },
+  {
+    "Name": "sendFractionalSeconds",
+    "Default Value": "true",
+    "Since Version": "5.1.37",
+    "Description": "If set to \"false\", the fractional seconds will always be truncated before sending any data to the server. This option applies only to prepared statements, callable statements or updatable result sets."
+  },
+  {
+    "Name": "sendFractionalSecondsForTime",
+    "Default Value": "true",
+    "Since Version": "8.0.23",
+    "Description": "If set to \"false\", the fractional seconds of \u0027java.sql.Time\u0027 will be ignored as required by JDBC specification. If set to \"true\", its value is rendered with fractional seconds allowing to store milliseconds into MySQL TIME column. This option applies only to prepared statements, callable statements or updatable result sets. It has no effect if \"sendFractionalSeconds\u003dfalse\"."
+  },
+  {
+    "Name": "treatMysqlDatetimeAsTimestamp",
+    "Default Value": "false",
+    "Since Version": "8.2.0",
+    "Description": "Should the driver treat the MySQL DATETIME type as TIMESTAMP in \u0027ResultSet.getObject()\u0027? Enabling this option changes the default MySQL data type to Java type mapping for DATETIME from \u0027java.time.LocalDateTime\u0027 to \u0027java.sql.Timestamp\u0027. Given the nature of the DATETIME type and its inability to represent instant values, it is not advisable to enable this option unless the driver is used with a framework or API that expects exclusively objects following the default MySQL data types to Java types mapping, which is the case of, for example, \u0027javax.sql.rowset.CachedRowSet\u0027."
+  },
+  {
+    "Name": "treatUtilDateAsTimestamp",
+    "Default Value": "true",
+    "Since Version": "5.0.5",
+    "Description": "Should the driver treat \u0027java.util.Date\u0027 as a TIMESTAMP in \u0027PreparedStatement.setObject()\u0027?"
+  },
+  {
+    "Name": "yearIsDateType",
+    "Default Value": "true",
+    "Since Version": "3.1.9",
+    "Description": "Should the JDBC driver treat the MySQL type YEAR as a \u0027java.sql.Date\u0027, or as a SHORT?"
+  },
+  {
+    "Name": "zeroDateTimeBehavior",
+    "Default Value": "EXCEPTION",
+    "Since Version": "3.1.4",
+    "Description": "What should happen when the driver encounters DATETIME values that are composed entirely of zeros - used by MySQL to represent invalid dates? Valid values are \"EXCEPTION\", \"ROUND\" and \"CONVERT_TO_NULL\"."
+  },
+  {
+    "Name": "autoReconnect",
+    "Default Value": "false",
+    "Since Version": "1.1",
+    "Description": "Should the driver try to re-establish stale and/or dead connections? If enabled the driver will throw an exception for queries issued on a stale or dead connection, which belong to the current transaction, but will attempt reconnect before the next query issued on the connection in a new transaction. The use of this feature is not recommended, because it has side effects related to session state and data consistency when applications don\u0027t handle SQLExceptions properly, and is only designed to be used when you are unable to configure your application to handle SQLExceptions resulting from dead and stale connections properly. Alternatively, as a last option, investigate setting the MySQL server variable \u0027wait_timeout\u0027 to a high value, rather than the default of 8 hours."
+  },
+  {
+    "Name": "autoReconnectForPools",
+    "Default Value": "false",
+    "Since Version": "3.1.3",
+    "Description": "Use a reconnection strategy appropriate for connection pools?"
+  },
+  {
+    "Name": "failOverReadOnly",
+    "Default Value": "true",
+    "Since Version": "3.0.12",
+    "Description": "When failing over in \u0027autoReconnect\u0027 mode, should the connection be set to \u0027read-only\u0027?"
+  },
+  {
+    "Name": "maxReconnects",
+    "Default Value": "3",
+    "Since Version": "1.1",
+    "Description": "Maximum number of reconnects to attempt if \u0027autoReconnect\u0027 is \"true\"."
+  },
+  {
+    "Name": "reconnectAtTxEnd",
+    "Default Value": "false",
+    "Since Version": "3.0.10",
+    "Description": "If \u0027autoReconnect\u0027 is set to \"true\", should the driver attempt reconnections at the end of every transaction?"
+  },
+  {
+    "Name": "retriesAllDown",
+    "Default Value": "120",
+    "Since Version": "5.1.6",
+    "Description": "When using load balancing or failover, the number of times the driver should cycle through available hosts, attempting to connect. Between cycles, the driver will pause for 250 ms if no servers are available."
+  },
+  {
+    "Name": "initialTimeout",
+    "Default Value": "2",
+    "Since Version": "1.1",
+    "Description": "If \u0027autoReconnect\u0027 is enabled, the initial time to wait between re-connect attempts (in seconds, defaults to \"2\")."
+  },
+  {
+    "Name": "queriesBeforeRetrySource",
+    "Default Value": "50",
+    "Since Version": "3.0.2",
+    "Description": "When using multi-host failover, the number of queries to issue before falling back to the primary host when failed over. Whichever condition is met first, \u0027queriesBeforeRetrySource\u0027 or \u0027secondsBeforeRetrySource\u0027 will cause an attempt to be made to reconnect to the primary host. Setting both properties to \"0\" disables the automatic fall back to the primary host at transaction boundaries."
+  },
+  {
+    "Name": "secondsBeforeRetrySource",
+    "Default Value": "30",
+    "Since Version": "3.0.2",
+    "Description": "How long, in seconds, should the driver wait when failed over, before attempting to reconnect to the primary host? Whichever condition is met first, \u0027queriesBeforeRetrySource\u0027 or \u0027secondsBeforeRetrySource\u0027 will cause an attempt to be made to reconnect to the source host. Setting both properties to \"0\" disables the automatic fall back to the primary host at transaction boundaries."
+  },
+  {
+    "Name": "allowReplicaDownConnections",
+    "Default Value": "false",
+    "Since Version": "6.0.2",
+    "Description": "By default, a replication-aware connection will fail to connect when configured replica hosts are all unavailable at initial connection. Setting this property to \"true\" allows to establish the initial connection. It won\u0027t prevent failures when switching to replicas i.e. by setting the replication connection to read-only state. The property \u0027readFromSourceWhenNoReplicas\u0027 should be used for this purpose."
+  },
+  {
+    "Name": "allowSourceDownConnections",
+    "Default Value": "false",
+    "Since Version": "5.1.27",
+    "Description": "By default, a replication-aware connection will fail to connect when configured source hosts are all unavailable at initial connection. Setting this property to \"true\" allows to establish the initial connection, by failing over to the replica servers, in read-only state. It won\u0027t prevent subsequent failures when switching back to the source hosts i.e. by setting the replication connection to read/write state."
+  },
+  {
+    "Name": "ha.enableJMX",
+    "Default Value": "false",
+    "Since Version": "5.1.27",
+    "Description": "Enables JMX-based management of load-balanced connection groups, including live addition/removal of hosts from load-balancing pool. Enables JMX-based management of replication connection groups, including live replica promotion, addition of new replicas and removal of source or replica hosts from load-balanced source and replica connection pools."
+  },
+  {
+    "Name": "loadBalanceHostRemovalGracePeriod",
+    "Default Value": "15000",
+    "Since Version": "6.0.3",
+    "Description": "Sets the grace period to wait for a host being removed from a load-balanced connection, to be released when it is currently the active host."
+  },
+  {
+    "Name": "readFromSourceWhenNoReplicas",
+    "Default Value": "false",
+    "Since Version": "6.0.2",
+    "Description": "Replication-aware connections distribute load by using the source hosts when in read/write state and by using the replica hosts when in read-only state. If, when setting the connection to read-only state, none of the replica hosts are available, an \u0027SQLException\u0027 is thrown back. Setting this property to \"true\" allows to fail over to the source hosts, while setting the connection state to read-only, when no replica hosts are available at switch instant."
+  },
+  {
+    "Name": "selfDestructOnPingMaxOperations",
+    "Default Value": "0",
+    "Since Version": "5.1.6",
+    "Description": "If set to a non-zero value, the driver will report close the connection and report failure when \u0027com.mysql.cj.jdbc.JdbcConnection.ping()\u0027 or \u0027java.sql.Connection.isValid(int)\u0027 is called if the connection\u0027s count of commands sent to the server exceeds this value."
+  },
+  {
+    "Name": "selfDestructOnPingSecondsLifetime",
+    "Default Value": "0",
+    "Since Version": "5.1.6",
+    "Description": "If set to a non-zero value, the driver will close the connection and report failure when \u0027com.mysql.cj.jdbc.JdbcConnection.ping()\u0027 or \u0027java.sql.Connection.isValid(int)\u0027 is called if the connection\u0027s lifetime exceeds this value, specified in milliseconds."
+  },
+  {
+    "Name": "ha.loadBalanceStrategy",
+    "Default Value": "random",
+    "Since Version": "5.0.6",
+    "Description": "If using a load-balanced connection to connect to MySQL servers in a MySQL Cluster configuration (using the URL prefix \"jdbc:mysql:loadbalance://\"), which load balancing algorithm should the driver use? (1) \"random\" - The driver picks a random host for each request. This generally works better than sequential, as the randomness helps distribute the load more evenly, especially when requests vary in response time. Sequential load balancing can sometimes lead to overloaded nodes if response times are inconsistent. (2) \"sequential\" - The driver selects the first host at random, then cycles through the remaining hosts in the order they appear in the connection URL. Each new request is sent to the next host in sequence, wrapping around to the beginning after reaching the end of the list. This method assumes relatively consistent server performance and network conditions but may lead to imbalanced load distribution if there are significant differences in server responsiveness. (3) \"bestResponseTime\" - The driver routes each request to the host that had the best response time for the previous transaction. This strategy dynamically adapts to server performance and may help avoid slower nodes. (4) \"serverAffinity\" - The driver tries to maintain affinity to a preferred server (or servers), as specified in the \u0027serverAffinityOrder\u0027 property, while still leveraging the load balancer\u0027s fault tolerance. If none of the preferred servers are available, the driver falls back to the \"random\" strategy to continue processing requests."
+  },
+  {
+    "Name": "loadBalanceAutoCommitStatementRegex",
+    "Default Value": "-",
+    "Since Version": "5.1.15",
+    "Description": "When load-balancing is enabled for auto-commit statements (via \u0027loadBalanceAutoCommitStatementThreshold\u0027), the statement counter will only increment when the SQL matches the regular expression. By default, every statement issued matches."
+  },
+  {
+    "Name": "loadBalanceAutoCommitStatementThreshold",
+    "Default Value": "0",
+    "Since Version": "5.1.15",
+    "Description": "When auto-commit is enabled, the number of statements which should be executed before triggering load-balancing to rebalance. Default value of \"0\" causes load-balanced connections to only rebalance when exceptions are encountered, or auto-commit is disabled and transactions are explicitly committed or rolled back."
+  },
+  {
+    "Name": "loadBalanceBlocklistTimeout",
+    "Default Value": "0",
+    "Since Version": "5.1.0",
+    "Description": "Time in milliseconds between checks of servers which are unavailable, by controlling how long a server lives in the global blocklist."
+  },
+  {
+    "Name": "loadBalanceConnectionGroup",
+    "Default Value": "-",
+    "Since Version": "5.1.13",
+    "Description": "Logical group of load-balanced connections within a class loader, used to manage different groups independently. If not specified, live management of load-balanced connections is disabled. This option cannot be set on a replication-aware connection."
+  },
+  {
+    "Name": "loadBalanceExceptionChecker",
+    "Default Value": "com.mysql.cj.jdbc.ha.StandardLoadBalanceExceptionChecker",
+    "Since Version": "5.1.13",
+    "Description": "Fully-qualified class name of custom exception checker. The class must implement \u0027com.mysql.cj.jdbc.ha.LoadBalanceExceptionChecker\u0027 interface, and is used to inspect \u0027SQLException\u0027 exceptions and determine whether they should trigger fail-over to another host in a load-balanced deployment."
+  },
+  {
+    "Name": "loadBalancePingTimeout",
+    "Default Value": "0",
+    "Since Version": "5.1.13",
+    "Description": "Time in milliseconds to wait for ping responses from each of load-balanced physical connections when using a load-balanced connection."
+  },
+  {
+    "Name": "loadBalanceSQLExceptionSubclassFailover",
+    "Default Value": "-",
+    "Since Version": "5.1.13",
+    "Description": "Comma-delimited list of classes/interfaces used by default load-balanced exception checker to determine whether a given \u0027SQLException\u0027 should trigger a failover. The comparison is done using \u0027Class.isInstance(SQLException)\u0027 using the \u0027SQLException\u0027 thrown."
+  },
+  {
+    "Name": "loadBalanceSQLStateFailover",
+    "Default Value": "-",
+    "Since Version": "5.1.13",
+    "Description": "Comma-delimited list of \u0027SQLState\u0027 codes used by the default load-balanced exception checker to determine whether a given \u0027SQLException\u0027 should trigger a failover. The \u0027SQLState\u0027 of a given \u0027SQLException\u0027 is evaluated to determine whether it begins with any of the values specified in the comma-delimited list."
+  },
+  {
+    "Name": "loadBalanceValidateConnectionOnSwapServer",
+    "Default Value": "false",
+    "Since Version": "5.1.13",
+    "Description": "Should the load-balanced connection explicitly check whether the connection is live when swapping to a new physical connection at commit/rollback?"
+  },
+  {
+    "Name": "pinGlobalTxToPhysicalConnection",
+    "Default Value": "false",
+    "Since Version": "5.0.1",
+    "Description": "When using XA connections, should the driver ensure that operations on a given XID are always routed to the same physical connection? This allows the \u0027XAConnection\u0027 to support \"XA START ... JOIN\" after \"XA END\" has been called."
+  },
+  {
+    "Name": "replicationConnectionGroup",
+    "Default Value": "-",
+    "Since Version": "8.0.7",
+    "Description": "Logical group of replication connections within a class loader, used to manage different groups independently. If not specified, live management of replication connections is disabled."
+  },
+  {
+    "Name": "resourceId",
+    "Default Value": "-",
+    "Since Version": "5.0.1",
+    "Description": "A globally unique name that identifies the resource that this data source or connection is connected to, used for \u0027XAResource.isSameRM()\u0027 when the driver can\u0027t determine this value based on hostnames used in the URL."
+  },
+  {
+    "Name": "serverAffinityOrder",
+    "Default Value": "-",
+    "Since Version": "8.0.8",
+    "Description": "A comma separated list containing the host/port pairs that are to be used in load-balancing \"serverAffinity\" strategy. Only the sub-set of the hosts enumerated in the main hosts section in this URL will be used and they must be identical in case and type, i.e., can\u0027t use an IP address in one place and the corresponding host name in the other."
+  },
+  {
+    "Name": "callableStmtCacheSize",
+    "Default Value": "100",
+    "Since Version": "3.1.2",
+    "Description": "If \u0027cacheCallableStmts\u0027 is enabled, how many callable statements should be cached?"
+  },
+  {
+    "Name": "metadataCacheSize",
+    "Default Value": "50",
+    "Since Version": "3.1.1",
+    "Description": "The number of queries to cache \u0027ResultSetMetadata\u0027 for if \u0027cacheResultSetMetaData\u0027 is set to \"true\"."
+  },
+  {
+    "Name": "useLocalSessionState",
+    "Default Value": "false",
+    "Since Version": "3.1.7",
+    "Description": "Should the driver refer to the internal values of auto-commit and transaction isolation that are set by \u0027Connection.setAutoCommit()\u0027 and \u0027Connection.setTransactionIsolation()\u0027 and transaction state as maintained by the protocol, rather than querying the database or blindly sending commands to the database for \u0027commit()\u0027 or \u0027rollback()\u0027 method calls?"
+  },
+  {
+    "Name": "useLocalTransactionState",
+    "Default Value": "false",
+    "Since Version": "5.1.7",
+    "Description": "Should the driver use the in-transaction state provided by the MySQL protocol to determine if a \u0027commit()\u0027 or \u0027rollback()\u0027 should actually be sent to the database?"
+  },
+  {
+    "Name": "prepStmtCacheSize",
+    "Default Value": "25",
+    "Since Version": "3.0.10",
+    "Description": "If prepared statement caching is enabled, how many prepared statements should be cached?"
+  },
+  {
+    "Name": "prepStmtCacheSqlLimit",
+    "Default Value": "256",
+    "Since Version": "3.0.10",
+    "Description": "If prepared statement caching is enabled, what\u0027s the largest SQL the driver will cache the parsing for?"
+  },
+  {
+    "Name": "queryInfoCacheFactory",
+    "Default Value": "com.mysql.cj.PerConnectionLRUFactory",
+    "Since Version": "5.1.1",
+    "Description": "Name of a class implementing \u0027com.mysql.cj.CacheAdapterFactory\u0027, which will be used to create caches for the parsed representation of prepared statements. Prior to version 8.0.29, this property was named \u0027parseInfoCacheFactory\u0027, which remains as an alias."
+  },
+  {
+    "Name": "serverConfigCacheFactory",
+    "Default Value": "com.mysql.cj.util.PerVmServerConfigCacheFactory",
+    "Since Version": "5.1.1",
+    "Description": "Name of a class implementing \u0027com.mysql.cj.CacheAdapterFactory\u0027, which will be used to create caches for MySQL server configuration values."
+  },
+  {
+    "Name": "alwaysSendSetIsolation",
+    "Default Value": "true",
+    "Since Version": "3.1.7",
+    "Description": "Should the driver always communicate with the database when \u0027Connection.setTransactionIsolation()\u0027 is called? If set to \"false\", the driver will only communicate with the database when the requested transaction isolation is different than the whichever is newer, the last value that was set via \u0027Connection.setTransactionIsolation()\u0027, or the value that was read from the server when the connection was established. Note that \"useLocalSessionState\u003dtrue\" will force the same behavior as \"alwaysSendSetIsolation\u003dfalse\", regardless of how \u0027alwaysSendSetIsolation\u0027 is set."
+  },
+  {
+    "Name": "maintainTimeStats",
+    "Default Value": "true",
+    "Since Version": "3.1.9",
+    "Description": "Should the driver maintain various internal timers to enable idle time calculations as well as more verbose error messages when the connection to the server fails? Setting this property to false removes at least two calls to \u0027System.getCurrentTimeMillis()\u0027 per query."
+  },
+  {
+    "Name": "useCursorFetch",
+    "Default Value": "false",
+    "Since Version": "5.0.0",
+    "Description": "Should the driver use cursor-based fetching to retrieve rows? If set to \"true\" and \u0027defaultFetchSize\u0027 is set to a value higher than zero or \u0027setFetchSize()\u0027 with a value higher than zero is called on a statement, then the cursor-based result set will be used. Please note that \u0027useServerPrepStmts\u0027 is automatically set to \"true\" in this case because cursor functionality is available only for server-side prepared statements."
+  },
+  {
+    "Name": "cacheCallableStmts",
+    "Default Value": "false",
+    "Since Version": "3.1.2",
+    "Description": "Should the driver cache the parsing stage of CallableStatements?"
+  },
+  {
+    "Name": "cachePrepStmts",
+    "Default Value": "false",
+    "Since Version": "3.0.10",
+    "Description": "Should the driver cache the parsing stage of PreparedStatements of client-side prepared statements, the \"check\" for suitability of server-side prepared and server-side prepared statements themselves?"
+  },
+  {
+    "Name": "cacheResultSetMetadata",
+    "Default Value": "false",
+    "Since Version": "3.1.1",
+    "Description": "Should the driver cache \u0027ResultSetMetaData\u0027 for statements and prepared statements?"
+  },
+  {
+    "Name": "cacheServerConfiguration",
+    "Default Value": "false",
+    "Since Version": "3.1.5",
+    "Description": "Should the driver cache the results of \"SHOW VARIABLES\" and \"SHOW COLLATION\" on a per-URL basis?"
+  },
+  {
+    "Name": "defaultFetchSize",
+    "Default Value": "0",
+    "Since Version": "3.1.9",
+    "Description": "The driver will call \u0027setFetchSize(n)\u0027 with this value on all newly-created statements."
+  },
+  {
+    "Name": "dontCheckOnDuplicateKeyUpdateInSQL",
+    "Default Value": "false",
+    "Since Version": "5.1.32",
+    "Description": "Stops checking if every INSERT statement contains the \"ON DUPLICATE KEY UPDATE\" clause. As a side effect, obtaining the statement\u0027s generated keys information will return a list where normally it would not. Also be aware that, in this case, the list of generated keys returned may not be accurate. The effect of this property is canceled if set simultaneously with \"rewriteBatchedStatements\u003dtrue\"."
+  },
+  {
+    "Name": "elideSetAutoCommits",
+    "Default Value": "false",
+    "Since Version": "3.1.3",
+    "Description": "Should the driver only issue \u0027set autocommit\u003dn\u0027 queries when the server\u0027s state doesn\u0027t match the requested state by \u0027Connection.setAutoCommit(boolean)\u0027?"
+  },
+  {
+    "Name": "enableEscapeProcessing",
+    "Default Value": "true",
+    "Since Version": "6.0.1",
+    "Description": "Sets the default escape processing behavior for Statement objects. The method \u0027Statement.setEscapeProcessing()\u0027 can be used to specify the escape processing behavior for an individual statement object. Default escape processing behavior in prepared statements must be defined with the property \u0027processEscapeCodesForPrepStmts\u0027."
+  },
+  {
+    "Name": "enableQueryTimeouts",
+    "Default Value": "true",
+    "Since Version": "5.0.6",
+    "Description": "When enabled, query timeouts set via \u0027Statement.setQueryTimeout()\u0027 use a shared \u0027java.util.Timer\u0027 instance for scheduling. Even if the timeout doesn\u0027t expire before the query is processed, there will be memory used by the \u0027TimerTask\u0027 for the given timeout which won\u0027t be reclaimed until the time the timeout would have expired if it hadn\u0027t been cancelled by the driver. High-load environments might want to consider disabling this functionality."
+  },
+  {
+    "Name": "largeRowSizeThreshold",
+    "Default Value": "2048",
+    "Since Version": "5.1.1",
+    "Description": "What size result set row should the JDBC driver consider large, and thus use a more memory-efficient way of representing the row internally?"
+  },
+  {
+    "Name": "readOnlyPropagatesToServer",
+    "Default Value": "true",
+    "Since Version": "5.1.35",
+    "Description": "Should the driver issue appropriate statements to implicitly set the transaction access mode on server side when \u0027Connection.setReadOnly()\u0027 is called? Setting this property to \"true\" enables InnoDB read-only potential optimizations but also requires an extra roundtrip to set the right transaction state. Even if this property is set to \"false\", the driver will do its best effort to prevent the execution of database-state-changing queries."
+  },
+  {
+    "Name": "rewriteBatchedStatements",
+    "Default Value": "false",
+    "Since Version": "3.1.13",
+    "Description": "Should the driver use multi-queries, regardless of the setting of \u0027allowMultiQueries\u0027, as well as rewriting of prepared statements for INSERT and REPLACE queries into multi-values clause statements when \u0027executeBatch()\u0027 is called? Notice that this might allow SQL injection when using plain statements and the provided input is not properly sanitized. Also notice that for prepared statements, if the stream length is not specified when using \u0027PreparedStatement.set*Stream()\u0027, the driver would not be able to determine the optimum number of parameters per batch and might return an error saying that the resultant packet is too large. \u0027Statement.getGeneratedKeys()\u0027, for statements that are rewritten only works when the entire batch consists of INSERT or REPLACE statements. Be aware that when using \"rewriteBatchedStatements\u003dtrue\" with \"INSERT ... ON DUPLICATE KEY UPDATE\" for rewritten statements, the server returns only one value for all affected (or found) rows in the batch, and it is not possible to map it correctly to the initial statements; in this case the driver returns \"0\" as the result for each batch statement if total count was zero, and \u0027Statement.SUCCESS_NO_INFO\u0027 if total count was above zero."
+  },
+  {
+    "Name": "useReadAheadInput",
+    "Default Value": "true",
+    "Since Version": "3.1.5",
+    "Description": "Use optimized non-blocking buffered input stream when reading from the server?"
+  },
+  {
+    "Name": "logger",
+    "Default Value": "com.mysql.cj.log.StandardLogger",
+    "Since Version": "3.1.1",
+    "Description": "The name of a class that implements \u0027com.mysql.cj.log.Log\u0027 that will be used to log messages to. (default is \u0027com.mysql.cj.log.StandardLogger\u0027, which logs to STDERR)."
+  },
+  {
+    "Name": "profilerEventHandler",
+    "Default Value": "com.mysql.cj.log.LoggingProfilerEventHandler",
+    "Since Version": "5.1.6",
+    "Description": "Name of a class that implements the interface \u0027com.mysql.cj.log.ProfilerEventHandler\u0027 that will be used to handle profiling/tracing events."
+  },
+  {
+    "Name": "useNanosForElapsedTime",
+    "Default Value": "false",
+    "Since Version": "5.0.7",
+    "Description": "For profiling/debugging functionality that measures elapsed time, should the driver try to use nanoseconds resolution?"
+  },
+  {
+    "Name": "maxQuerySizeToLog",
+    "Default Value": "2048",
+    "Since Version": "3.1.3",
+    "Description": "Controls the maximum length of the part of a query that will get logged when profiling or tracing."
+  },
+  {
+    "Name": "maxByteArrayAsHex",
+    "Default Value": "1024",
+    "Since Version": "8.0.31",
+    "Description": "Maximum size for a byte array parameter in a prepared statement that is converted to a hexadecimal literal when interpolated by \u0027JdbcPreparedStatement.toString()\u0027. Any byte arrays larger than this value are interpolated generically as \"** BYTE ARRAY DATA **\"."
+  },
+  {
+    "Name": "profileSQL",
+    "Default Value": "false",
+    "Since Version": "3.1.0",
+    "Description": "Trace queries and their execution/fetch times to the configured \u0027profilerEventHandler\u0027."
+  },
+  {
+    "Name": "logSlowQueries",
+    "Default Value": "false",
+    "Since Version": "3.1.2",
+    "Description": "Should queries that take longer than \u0027slowQueryThresholdMillis\u0027 or detected by the \u0027autoSlowLog\u0027 monitoring be reported to the registered \u0027profilerEventHandler\u0027?"
+  },
+  {
+    "Name": "slowQueryThresholdMillis",
+    "Default Value": "2000",
+    "Since Version": "3.1.2",
+    "Description": "If \u0027logSlowQueries\u0027 is enabled, how long, in milliseconds, should a query take before it is logged as slow?"
+  },
+  {
+    "Name": "slowQueryThresholdNanos",
+    "Default Value": "0",
+    "Since Version": "5.0.7",
+    "Description": "If \u0027logSlowQueries\u0027 is enabled, \u0027useNanosForElapsedTime\u0027 is set to \"true\", and this property is set to a non-zero value, the driver will use this threshold, in nanosecond units, to determine if a query was slow."
+  },
+  {
+    "Name": "autoSlowLog",
+    "Default Value": "true",
+    "Since Version": "5.1.4",
+    "Description": "Instead of using \u0027slowQueryThreshold*\u0027 to determine if a query is slow enough to be logged, maintain statistics that allow the driver to determine queries that are outside the 99th percentile?"
+  },
+  {
+    "Name": "explainSlowQueries",
+    "Default Value": "false",
+    "Since Version": "3.1.2",
+    "Description": "If \u0027logSlowQueries\u0027 is enabled, should the driver automatically issue an \u0027EXPLAIN\u0027 on the server and send the results to the configured logger at a WARN level?"
+  },
+  {
+    "Name": "gatherPerfMetrics",
+    "Default Value": "false",
+    "Since Version": "3.1.2",
+    "Description": "Should the driver gather performance metrics, and report them via the configured logger every \u0027reportMetricsIntervalMillis\u0027 milliseconds?"
+  },
+  {
+    "Name": "reportMetricsIntervalMillis",
+    "Default Value": "30000",
+    "Since Version": "3.1.2",
+    "Description": "If \u0027gatherPerfMetrics\u0027 is enabled, how often should they be logged (in milliseconds)?"
+  },
+  {
+    "Name": "logXaCommands",
+    "Default Value": "false",
+    "Since Version": "5.0.5",
+    "Description": "Should the driver log XA commands sent by \u0027MysqlXaConnection\u0027 to the server, at the DEBUG level of logging?"
+  },
+  {
+    "Name": "traceProtocol",
+    "Default Value": "false",
+    "Since Version": "3.1.2",
+    "Description": "Should the network protocol be logged at the TRACE level?"
+  },
+  {
+    "Name": "enablePacketDebug",
+    "Default Value": "false",
+    "Since Version": "3.1.3",
+    "Description": "When enabled, a ring-buffer of \u0027packetDebugBufferSize\u0027 packets will be kept, and dumped when exceptions are thrown in key areas in the driver\u0027s code."
+  },
+  {
+    "Name": "packetDebugBufferSize",
+    "Default Value": "20",
+    "Since Version": "3.1.3",
+    "Description": "The maximum number of packets to retain when \u0027enablePacketDebug\u0027 is \"true\"."
+  },
+  {
+    "Name": "useUsageAdvisor",
+    "Default Value": "false",
+    "Since Version": "3.1.1",
+    "Description": "Should the driver issue usage warnings advising proper and efficient usage of JDBC and MySQL Connector/J to the \u0027profilerEventHandler\u0027?"
+  },
+  {
+    "Name": "resultSetSizeThreshold",
+    "Default Value": "100",
+    "Since Version": "5.0.5",
+    "Description": "If \u0027useUsageAdvisor\u0027 is \"true\", how many rows should a result set contain before the driver warns that it is suspiciously large?"
+  },
+  {
+    "Name": "autoGenerateTestcaseScript",
+    "Default Value": "false",
+    "Since Version": "3.1.9",
+    "Description": "Should the driver dump the SQL it is executing, including server-side prepared statements to STDERR?"
+  },
+  {
+    "Name": "openTelemetry",
+    "Default Value": "PREFERRED",
+    "Since Version": "8.4.0",
+    "Description": "Should the driver generate OpenTelemetry traces and handle context propagation to the MySQL Server? This option accepts the values \"REQUIRED\", \"PREFERRED\", and \"DISABLED\". If set to \"REQUIRED\", an OpenTelemetry library must be available at run time, or connections to the MySQL Server will fail. Setting it to \"DISABLED\" turns off generating OpenTelemetry instrumentation by Connector/J. Setting it to \"PREFERRED\" enables generating OpenTelemetry instrumentation provided that an OpenTelemetry library is available at run time, and a warning is issued otherwise. Not setting a value for the property is equivalent to setting it as \"PREFERRED\", but no warning is issued when no OpenTelmetry library is available at run time. Connector/J relies entirely on the OpenTelemetry exporters configured in the calling application and does not provide any means of configuring its own exporters."
+  },
+  {
+    "Name": "dumpQueriesOnException",
+    "Default Value": "false",
+    "Since Version": "3.1.3",
+    "Description": "Should the driver dump the contents of the query sent to the server in the message for SQLExceptions?"
+  },
+  {
+    "Name": "exceptionInterceptors",
+    "Default Value": "-",
+    "Since Version": "5.1.8",
+    "Description": "Comma-delimited list of classes that implement the interface \u0027com.mysql.cj.exceptions.ExceptionInterceptor\u0027. These classes will be instantiated one per \u0027Connection\u0027 instance, and all \u0027SQLException\u0027 exceptions thrown by the driver will be allowed to be intercepted by these interceptors, in a chained fashion, with the first class listed as the head of the chain."
+  },
+  {
+    "Name": "ignoreNonTxTables",
+    "Default Value": "false",
+    "Since Version": "3.0.9",
+    "Description": "Ignore non-transactional table warning for rollback?"
+  },
+  {
+    "Name": "includeInnodbStatusInDeadlockExceptions",
+    "Default Value": "false",
+    "Since Version": "5.0.7",
+    "Description": "Include the output of \"SHOW ENGINE INNODB STATUS\" in exception messages when deadlock exceptions are detected?"
+  },
+  {
+    "Name": "includeThreadDumpInDeadlockExceptions",
+    "Default Value": "false",
+    "Since Version": "5.1.15",
+    "Description": "Include current Java thread dump in exception messages when deadlock exceptions are detected?"
+  },
+  {
+    "Name": "includeThreadNamesAsStatementComment",
+    "Default Value": "false",
+    "Since Version": "5.1.15",
+    "Description": "Include the name of the current thread as a comment visible in \"SHOW PROCESSLIST\", or in Innodb deadlock dumps, useful in correlation with \"includeInnodbStatusInDeadlockExceptions\u003dtrue\" and \"includeThreadDumpInDeadlockExceptions\u003dtrue\"."
+  },
+  {
+    "Name": "useOnlyServerErrorMessages",
+    "Default Value": "true",
+    "Since Version": "3.0.15",
+    "Description": "Don\u0027t prepend standard \u0027SQLState\u0027 error messages to error messages returned by the server."
+  },
+  {
+    "Name": "overrideSupportsIntegrityEnhancementFacility",
+    "Default Value": "false",
+    "Since Version": "3.1.12",
+    "Description": "Should the driver return \"true\" for \u0027DatabaseMetaData.supportsIntegrityEnhancementFacility()\u0027 even if the database doesn\u0027t support it to workaround applications that require this method to return \"true\" to signal support of foreign keys, even though the SQL specification states that this facility contains much more than just foreign key support (one such application being OpenOffice)?"
+  },
+  {
+    "Name": "ultraDevHack",
+    "Default Value": "false",
+    "Since Version": "2.0.3",
+    "Description": "Create prepared statements for \u0027prepareCall()\u0027 when required, because UltraDev is broken and issues a \u0027prepareCall()\u0027 for all statements?"
+  },
+  {
+    "Name": "useColumnNamesInFindColumn",
+    "Default Value": "false",
+    "Since Version": "5.1.7",
+    "Description": "Prior to JDBC-4.0, the JDBC specification had a bug related to what could be given as a column name to result set methods like \u0027findColumn()\u0027, or getters that took a String property. JDBC-4.0 clarified \"column name\" to mean the label, as given in an \"AS\" clause and returned by \u0027ResultSetMetaData.getColumnLabel()\u0027, and if no \"AS\" clause is specified, the column name. Setting this property to \"true\" will result in a behavior that is congruent to JDBC-3.0 and earlier versions of the JDBC specification, but which could have unexpected results. This property is preferred over \u0027useOldAliasMetadataBehavior\u0027 unless in need of the specific behavior that it provides with respect to \u0027ResultSetMetadata\u0027."
+  },
+  {
+    "Name": "pedantic",
+    "Default Value": "false",
+    "Since Version": "3.0.0",
+    "Description": "Follow the JDBC specification to the letter."
+  },
+  {
+    "Name": "useOldAliasMetadataBehavior",
+    "Default Value": "false",
+    "Since Version": "5.0.4",
+    "Description": "Should the driver use the legacy behavior for \"AS\" clauses on columns and tables, and only return aliases ,if any, for \u0027ResultSetMetaData.getColumnName()\u0027 or \u0027ResultSetMetaData.getTableName()\u0027 rather than the original column/table name?"
+  },
+  {
+    "Name": "xdevapi.auth",
+    "Default Value": "PLAIN",
+    "Since Version": "8.0.8",
+    "Description": "Authentication mechanism to use with the X Protocol. Allowed values are \"SHA256_MEMORY\", \"MYSQL41\", \"PLAIN\", and \"EXTERNAL\". Value is case insensitive. If the property is not set, the mechanism is chosen depending on the connection type: \"PLAIN\" is used for TLS connections and \"SHA256_MEMORY\" or \"MYSQL41\" is used for unencrypted connections."
+  },
+  {
+    "Name": "xdevapi.compression",
+    "Default Value": "PREFERRED",
+    "Since Version": "8.0.20",
+    "Description": "X DevAPI-specific network traffic compression. This option accepts one of the three values: \"PREFERRED\", \"REQUIRED\", and \"DISABLED\". Setting this option to \"PREFERRED\" or \"REQUIRED\" enables compression algorithm negotiation between Connector and Server, and turns on compression of large X Protocol packets, as long as a consensus is reached between client and server regarding the compression algorithm to use. If a consensus cannot be reached, connection fails if the option is set to \"REQUIRED\" and continues without compression if the option is set to \"PREFERRED\". Setting this option as \"DISABLED\" skips the compression negotiation phase and forbids the interchange of compressed messages between client and server."
+  },
+  {
+    "Name": "xdevapi.compression-algorithms",
+    "Default Value": "zstd_stream,lz4_message,deflate_stream",
+    "Since Version": "8.0.22",
+    "Description": "A comma-delimited list of compression algorithms, each one identified by its name and operating mode, (e.g. \"lz4_message\"; consult the description for the MySQL global variable \u0027mysqlx_compression_algorithms\u0027 for a list of supported and enabled algorithms), that defines the order and which algorithms will be attempted when negotiating connection compression with the server. The compression algorithm \u0027deflate_stream\u0027 is supported natively. Additional compression algorithms require using third-party libraries and enabling them with the connection property \u0027xdevapi.compression-extensions\u0027. This option is meaningful only when network traffic compression is enabled using the connection property \u0027xdevapi.compression\u0027. As an alternative to the default algorithm names, that contain a reference to the compression operation mode, the aliases \"zstd\", \"lz4\", and \"deflate\" can be used instead of \"zstd_stream\", \"lz4_message\", and \"deflate_stream\"."
+  },
+  {
+    "Name": "xdevapi.compression-extensions",
+    "Default Value": "-",
+    "Since Version": "8.0.22",
+    "Description": "A comma-delimited list of triplets, with their elements delimited by colon, that enables the support for additional compression algorithms. Each triplet must contain: first, an algorithm name and operating mode (e.g. \"lz4_message\"; consult the description for the MySQL global variable \u0027mysqlx_compression_algorithms\u0027 for a list of supported and enabled algorithms); second, a fully-qualified class name of a class implementing the interface \u0027java.io.InputStream\u0027 that will be used to inflate data compressed with the named algorithm; third, a fully-qualified class name of a class implementing the interface \u0027java.io.OutputStream\u0027 that will be used to deflate data using the named algorithm. Along with this setting, the library containing implementations of the designated classes must be available in the application\u0027s class path. Any number of triplets defining compression algorithms and their inflater and deflater implementations can be provided but only the ones supported and enabled on the MySQL Server can be used. The compression algorithm \u0027deflate_stream\u0027 is supported natively. Additional compression algorithms require using third-party libraries. This option is meaningful only when network traffic compression is enabled using the connection property \u0027xdevapi.compression\u0027. As an alternative to the default algorithm names, that contain a reference to the compression operation mode, the aliases \"zstd\", \"lz4\", and \"deflate\" can be used instead of \"zstd_stream\", \"lz4_message\", and \"deflate_stream\"."
+  },
+  {
+    "Name": "xdevapi.connect-timeout",
+    "Default Value": "10000",
+    "Since Version": "8.0.13",
+    "Description": "X DevAPI-specific timeout, in milliseconds, for socket connect, with \"0\" being no timeout. If \u0027xdevapi.connect-timeout\u0027 is not set explicitly and \u0027connectTimeout\u0027 is, \u0027xdevapi.connect-timeout\u0027 takes up the value of \u0027connectTimeout\u0027."
+  },
+  {
+    "Name": "xdevapi.connection-attributes",
+    "Default Value": "-",
+    "Since Version": "8.0.16",
+    "Description": "An X DevAPI-specific comma-delimited list of user-defined \"key\u003dvalue\" pairs, in addition to standard X Protocol-defined \"key\u003dvalue\" pairs, to be passed to MySQL Server for display as connection attributes in the \u0027PERFORMANCE_SCHEMA\u0027 tables \u0027session_account_connect_attrs\u0027 and \u0027session_connect_attrs\u0027. Example usage: \"xdevapi.connection-attributes\u003dkey1\u003dvalue1,key2\u003dvalue2\" or \"xdevapi.connection-attributes\u003d[key1\u003dvalue1,key2\u003dvalue2]\". This functionality is available for use with MySQL Server version 8.0.16 or later only. Earlier versions of X Protocol do not support connection attributes, causing this configuration option to be ignored. For situations where Session creation/initialization speed is critical, setting \"xdevapi.connection-attributes\u003dfalse\" will cause connection attribute processing to be bypassed."
+  },
+  {
+    "Name": "xdevapi.dns-srv",
+    "Default Value": "false",
+    "Since Version": "8.0.19",
+    "Description": "X DevAPI-specific option for instructing the driver use the given host name to lookup for DNS SRV records and use the resulting list of hosts in a multi-host failover connection. Note that a single host name and no port must be provided when this option is enabled."
+  },
+  {
+    "Name": "xdevapi.fallback-to-system-keystore",
+    "Default Value": "true",
+    "Since Version": "8.0.22",
+    "Description": "X DevAPI-specific switch to specify whether in the absence of a set value for \u0027xdevapi.ssl-keystore\u0027 (or \u0027clientCertificateKeyStoreUrl\u0027), Connector/J falls back to using the system-wide key store defined through the system properties \u0027javax.net.ssl.keyStore*\u0027. If not specified, the value of \u0027fallbackToSystemKeyStore\u0027 is used."
+  },
+  {
+    "Name": "xdevapi.fallback-to-system-truststore",
+    "Default Value": "true",
+    "Since Version": "8.0.22",
+    "Description": "X DevAPI-specific switch to specify whether in the absence of a set value for \u0027xdevapi.ssl-truststore\u0027 (or \u0027trustCertificateKeyStoreUrl\u0027), Connector/J falls back to using the system-wide default trust store or one defined through the system properties \u0027javax.net.ssl.trustStore*\u0027. If not specified, the value of \u0027fallbackToSystemTrustStore\u0027 is used."
+  },
+  {
+    "Name": "xdevapi.ssl-keystore",
+    "Default Value": "-",
+    "Since Version": "8.0.22",
+    "Description": "X DevAPI-specific URL for the client certificate key store. If not specified, use \u0027clientCertificateKeyStoreUrl\u0027 value."
+  },
+  {
+    "Name": "xdevapi.ssl-keystore-password",
+    "Default Value": "-",
+    "Since Version": "8.0.22",
+    "Description": "X DevAPI-specific password for the client certificate key store. If not specified, use \u0027clientCertificateKeyStorePassword\u0027 value."
+  },
+  {
+    "Name": "xdevapi.ssl-keystore-type",
+    "Default Value": "JKS",
+    "Since Version": "8.0.22",
+    "Description": "X DevAPI-specific type of the client certificate key store. If not specified, use \u0027clientCertificateKeyStoreType\u0027 value."
+  },
+  {
+    "Name": "xdevapi.ssl-mode",
+    "Default Value": "REQUIRED",
+    "Since Version": "8.0.7",
+    "Description": "X DevAPI-specific SSL mode setting. If not specified, use \u0027sslMode\u0027. Because the \"PREFERRED\" mode is not applicable to X Protocol, if \u0027xdevapi.ssl-mode\u0027 is not set and \u0027sslMode\u0027 is set to \"PREFERRED\", \u0027xdevapi.ssl-mode\u0027 is set to \"REQUIRED\"."
+  },
+  {
+    "Name": "xdevapi.ssl-truststore",
+    "Default Value": "-",
+    "Since Version": "6.0.6",
+    "Description": "X DevAPI-specific URL for the trusted CA certificates key store. If not specified, use \u0027trustCertificateKeyStoreUrl\u0027 value."
+  },
+  {
+    "Name": "xdevapi.ssl-truststore-password",
+    "Default Value": "-",
+    "Since Version": "6.0.6",
+    "Description": "X DevAPI-specific password for the trusted CA certificates key store. If not specified, use \u0027trustCertificateKeyStorePassword\u0027 value."
+  },
+  {
+    "Name": "xdevapi.ssl-truststore-type",
+    "Default Value": "JKS",
+    "Since Version": "6.0.6",
+    "Description": "X DevAPI-specific type of the trusted CA certificates key store. If not specified, use \u0027trustCertificateKeyStoreType\u0027 value."
+  },
+  {
+    "Name": "xdevapi.tls-ciphersuites",
+    "Default Value": "-",
+    "Since Version": "8.0.19",
+    "Description": "X DevAPI-specific property overriding the cipher suites enabled for use on the underlying SSL sockets. If not specified, the value of \u0027enabledSSLCipherSuites\u0027 is used."
+  },
+  {
+    "Name": "xdevapi.tls-versions",
+    "Default Value": "-",
+    "Since Version": "8.0.19",
+    "Description": "X DevAPI-specific property that takes a list of TLS protocols to allow when creating secure sessions. Overrides the TLS protocols enabled in the underlying SSL socket. If not specified, then the value of \u0027tlsVersions\u0027 is used instead. Allowed and default values are \"TLSv1.2\" and \"TLSv1.3\"."
+  }
+]

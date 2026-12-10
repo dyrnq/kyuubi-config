@@ -201,6 +201,18 @@ for kv in "3.3" "3.7" "stable"; do
   atomic_write debezium/$kv/debezium-postgresql.conf                java -jar target/kyuubi-config.jar debezium -ver $kv --format conf              -t postgresql $PROXY_ARGS $PROXY_TYPE_ARGS
 done
 
+# MySQL publishes a single Connector/J documentation tree, there is no
+# versioned tree for older releases. For a concrete release the properties of
+# the current guide are filtered with its "Since Version" column, which holds
+# the release that introduced each property.
+for kv in "8.0.33" "8.4.0" "9.7" "26.10" "current"; do
+  echo "version=$kv";
+  mkdir -p mysql/$kv;
+  atomic_write mysql/$kv/mysql-connector-j-config.json              java -jar target/kyuubi-config.jar mysql -ver $kv --format json $PROXY_ARGS $PROXY_TYPE_ARGS
+  atomic_write mysql/$kv/mysql-connector-j-config-no-section.json   java -jar target/kyuubi-config.jar mysql -ver $kv --format json --no-section $PROXY_ARGS $PROXY_TYPE_ARGS
+  atomic_write mysql/$kv/mysql-connector-j-config.conf              java -jar target/kyuubi-config.jar mysql -ver $kv --format conf $PROXY_ARGS $PROXY_TYPE_ARGS
+done
+
 # VS Code's default settings come from VS Code's own configurationRegistry at
 # runtime; they are not published as a static JSON file on the web. We launch
 # the local `code` binary with a tiny dev extension (scripts/vscode-defaults-dumper/)
