@@ -148,6 +148,14 @@
     "Default": "100"
   },
   {
+    "Key": "enable_ann_index_empty_array",
+    "Default": "false"
+  },
+  {
+    "Key": "ann_index_build_min_segment_rows",
+    "Default": "0"
+  },
+  {
     "Key": "ignore_not_found_file_in_external_table",
     "Default": "true"
   },

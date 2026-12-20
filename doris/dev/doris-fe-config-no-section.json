@@ -8,6 +8,10 @@
     "Default": "5000 （ms）"
   },
   {
+    "Key": "datasource_sensitive_property_pattern",
+    "Default": ""
+  },
+  {
     "Key": "enable_bdbje_debug_mode",
     "Default": "false"
   },
@@ -126,6 +130,10 @@
   {
     "Key": "enable_cooldown_replica_affinity",
     "Default": "true"
+  },
+  {
+    "Key": "arrow_flight_deferred_query_idle_timeout_second",
+    "Default": "3600 (seconds)"
   },
   {
     "Key": "query_port",
@@ -324,10 +332,6 @@
     "Default": "300 (s)"
   },
   {
-    "Key": "enable_concurrent_update",
-    "Default": "false"
-  },
-  {
     "Key": "lower_case_table_names",
     "Default": "0"
   },
@@ -414,6 +418,14 @@
   {
     "Key": "rewrite_count_distinct_to_bitmap_hll",
     "Default": "true"
+  },
+  {
+    "Key": "streaming_cdc_fetch_splits_batch_size",
+    "Default": "16 (100 before 4.1.5)"
+  },
+  {
+    "Key": "max_export_history_job_num",
+    "Default": "1000"
   },
   {
     "Key": "enable_pipeline_load",
@@ -608,6 +620,26 @@
     "Default": "5 （s）"
   },
   {
+    "Key": "s3_load_endpoint_white_list",
+    "Default": "empty"
+  },
+  {
+    "Key": "resource_group_load_success_quorum",
+    "Default": "empty"
+  },
+  {
+    "Key": "enable_adaptive_random_bucket_load",
+    "Default": "true"
+  },
+  {
+    "Key": "enable_forward_group_commit_stream_load_to_follower",
+    "Default": "false"
+  },
+  {
+    "Key": "streaming_job_snapshot_offset_persist_interval_sec",
+    "Default": "300 (s)"
+  },
+  {
     "Key": "label_keep_max_second",
     "Default": "3 * 24 * 3600 (3 day)"
   },
@@ -740,8 +772,8 @@
     "Default": "false"
   },
   {
-    "Key": "nereids_trace_log_dir",
-    "Default": "DorisFE.DORIS_HOME_DIR + \"/log/nereids_trace\""
+    "Key": "inverted_index_storage_format",
+    "Default": "V3"
   },
   {
     "Key": "min_replication_num_per_tablet",
@@ -957,11 +989,19 @@
   },
   {
     "Key": "autobucket_min_buckets",
-    "Default": "3 (was 1 before 4.0.8)"
+    "Default": "3 (was 1 before 4.0.8 / 4.1.4)"
   },
   {
     "Key": "autobucket_max_buckets",
     "Default": "128"
+  },
+  {
+    "Key": "jdbc_driver_url_white_list",
+    "Default": "empty"
+  },
+  {
+    "Key": "force_sqlserver_jdbc_encrypt_false",
+    "Default": "false"
   },
   {
     "Key": "file_scan_node_split_num",
@@ -1002,6 +1042,10 @@
   {
     "Key": "es_state_sync_interval_second",
     "Default": "10"
+  },
+  {
+    "Key": "ai_resource_allowed_user",
+    "Default": "*"
   },
   {
     "Key": "dpp_hadoop_client_path",
@@ -1180,6 +1224,30 @@
     "Default": "1"
   },
   {
+    "Key": "cloud_edit_log_roll_interval_second",
+    "Default": "3600 (seconds)"
+  },
+  {
+    "Key": "cloud_version_syncer_interval_second",
+    "Default": "60 (seconds, 20 before 4.1.5)"
+  },
+  {
+    "Key": "cloud_get_version_task_batch_size",
+    "Default": "200 (2000 before 4.1.5)"
+  },
+  {
+    "Key": "cloud_version_syncer_get_version_retry_times",
+    "Default": "3"
+  },
+  {
+    "Key": "cloud_warm_up_job_scheduler_interval_millisecond",
+    "Default": "1000 (milliseconds)"
+  },
+  {
+    "Key": "max_active_cloud_warm_up_job",
+    "Default": "10"
+  },
+  {
     "Key": "cluster_id",
     "Default": "-1"
   },
@@ -1194,5 +1262,41 @@
   {
     "Key": "enable_group_commit_streamload_be_forward",
     "Default": "false"
+  },
+  {
+    "Key": "default_get_version_from_ms_timeout_second",
+    "Default": "30 (s)"
+  },
+  {
+    "Key": "enable_cloud_replica_stale_route_clean",
+    "Default": "true"
+  },
+  {
+    "Key": "enable_cloud_colocate_consistent_hash",
+    "Default": "true"
+  },
+  {
+    "Key": "meta_service_rpc_rate_limit_enabled",
+    "Default": "true (false before 4.1.5)"
+  },
+  {
+    "Key": "meta_service_rpc_rate_limit_dry_run",
+    "Default": "true"
+  },
+  {
+    "Key": "meta_service_rpc_rate_limit_default_qps_per_core",
+    "Default": "50"
+  },
+  {
+    "Key": "meta_service_rpc_rate_limit_qps_per_core_config",
+    "Default": "getPartitionVersion:500;getTableVersion:500;getTabletStats:50;beginTxn:50"
+  },
+  {
+    "Key": "meta_service_rpc_rate_limit_burst_seconds",
+    "Default": "2 (s)"
+  },
+  {
+    "Key": "meta_service_rpc_rate_limit_wait_timeout_ms",
+    "Default": "1000 (ms)"
   }
 ]

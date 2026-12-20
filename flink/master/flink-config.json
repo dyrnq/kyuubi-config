@@ -243,7 +243,7 @@
     "Key": "execution.checkpointing.during-recovery.enabled",
     "Default": "false",
     "Type": "Boolean",
-    "Description": "Whether to enable checkpointing during recovery from an unaligned checkpoint. When enabled, the job can take checkpoints while still recovering channel state (inflight data) from a previous unaligned checkpoint. This avoids the need to wait for full recovery before the first checkpoint can be triggered, which reduces the window of vulnerability to failures during recovery. This option requires execution.checkpointing.unaligned.recover-output-on-downstream.enabled to be enabled. It does not require unaligned checkpoints to be currently enabled, because a job may restore from an unaligned checkpoint while having unaligned checkpoints disabled for the new execution."
+    "Description": "Whether to enable checkpointing during recovery from an unaligned checkpoint. When enabled, the job can take checkpoints while still recovering channel state (inflight data) from a previous unaligned checkpoint. This avoids the need to wait for full recovery before the first checkpoint can be triggered, which reduces the window of vulnerability to failures during recovery. This option requires execution.checkpointing.unaligned.recover-output-on-downstream.enabled to be enabled. It does not require unaligned checkpoints to be currently enabled, because a job may restore from an unaligned checkpoint while having unaligned checkpoints disabled for the new execution. Checkpointing during recovery is currently not supported when execution.checkpointing.aligned-checkpoint-timeout is greater than 0, and will be disabled in this case."
   },
   {
     "Key": "execution.checkpointing.incremental",
@@ -505,7 +505,7 @@
   },
   {
     "Key": "security.ssl.algorithms",
-    "Default": "\"TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384\"",
+    "Default": "\"TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256,TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384,TLS_AES_128_GCM_SHA256,TLS_AES_256_GCM_SHA384\"",
     "Type": "String",
     "Description": "The comma separated list of standard SSL algorithms to be supported. Read more here"
   },
@@ -565,9 +565,9 @@
   },
   {
     "Key": "security.ssl.protocol",
-    "Default": "\"TLSv1.2\"",
+    "Default": "\"TLSv1.2,TLSv1.3\"",
     "Type": "String",
-    "Description": "The SSL protocol version to be supported for the ssl transport. Note that it doesn’t support comma separated list."
+    "Description": "The comma separated list of SSL protocol versions to be supported for the ssl transport, e.g. TLSv1.2,TLSv1.3. The highest protocol version supported by both communication endpoints and for which a matching cipher suite is available (see security.ssl.algorithms) is negotiated; the connection fails only if none of the listed protocols has a matching cipher suite."
   },
   {
     "Key": "security.ssl.rest.authentication-enabled",
@@ -2358,6 +2358,12 @@
     "Description": "Forces Flink to register avro classes in kryo serializer. Important: Make sure to include the flink-avro module. Otherwise, nothing will be registered. For backward compatibility, the default value is empty to conform to the behavior of the older version. That is, always register avro with kryo, and if flink-avro is not in the class path, register a dummy serializer. In Flink-2.0, we will set the default value to true."
   },
   {
+    "Key": "pipeline.forward-edge.parallelism-mismatch-mode",
+    "Default": "REBALANCE",
+    "Type": "Enum",
+    "Description": "Determines how the runtime handles a FORWARD (pointwise) edge whose producer and consumer parallelism no longer match, which can happen when the parallelism of connected operators is changed independently (for example via the AdaptiveScheduler or pipeline.jobvertex-parallelism-overrides). A FORWARD edge is only valid at equal parallelism; on a mismatch one of the following strategies is applied: REBALANCE: replace the forward partitioner with a rebalance (round-robin) partitioner. This preserves throughput but reorders records, which is safe for append-only streams but corrupts order-sensitive (changelog) streams. FAIL: fail the job with an exception instead of silently changing the data distribution. KEEP_FORWARD: keep the forward partitioner. Record order is preserved but the records are funneled to a single consumer subtask, so the remaining consumer subtasks stay idle. Possible values: \"REBALANCE\" \"FAIL\" \"KEEP_FORWARD\""
+  },
+  {
     "Key": "pipeline.generic-types",
     "Default": "true",
     "Type": "Boolean",
@@ -2460,6 +2466,12 @@
     "Description": "Option whether to discard a checkpoint\u0027s states in parallel using the ExecutorService passed into the cleaner"
   },
   {
+    "Key": "execution.checkpointing.create-directories-on-job-start",
+    "Default": "true",
+    "Type": "Boolean",
+    "Description": "Whether to create the directories of the checkpoint storage (for example the \u0027shared\u0027 and \u0027taskowned\u0027 directories) when the job starts. If set to false, they are created when the first checkpoint is triggered instead, which avoids blocking job startup on file systems where creating directories is a slow remote call, such as object stores. WARNING: If set to false, an unusable checkpoint location is no longer detected when the job starts. It surfaces as checkpoint failures, and fails the job once the tolerable number of checkpoint failures is exceeded."
+  },
+  {
     "Key": "execution.checkpointing.create-subdir",
     "Default": "true",
     "Type": "Boolean",
@@ -2481,7 +2493,7 @@
     "Key": "execution.checkpointing.during-recovery.enabled",
     "Default": "false",
     "Type": "Boolean",
-    "Description": "Whether to enable checkpointing during recovery from an unaligned checkpoint. When enabled, the job can take checkpoints while still recovering channel state (inflight data) from a previous unaligned checkpoint. This avoids the need to wait for full recovery before the first checkpoint can be triggered, which reduces the window of vulnerability to failures during recovery. This option requires execution.checkpointing.unaligned.recover-output-on-downstream.enabled to be enabled. It does not require unaligned checkpoints to be currently enabled, because a job may restore from an unaligned checkpoint while having unaligned checkpoints disabled for the new execution."
+    "Description": "Whether to enable checkpointing during recovery from an unaligned checkpoint. When enabled, the job can take checkpoints while still recovering channel state (inflight data) from a previous unaligned checkpoint. This avoids the need to wait for full recovery before the first checkpoint can be triggered, which reduces the window of vulnerability to failures during recovery. This option requires execution.checkpointing.unaligned.recover-output-on-downstream.enabled to be enabled. It does not require unaligned checkpoints to be currently enabled, because a job may restore from an unaligned checkpoint while having unaligned checkpoints disabled for the new execution. Checkpointing during recovery is currently not supported when execution.checkpointing.aligned-checkpoint-timeout is greater than 0, and will be disabled in this case."
   },
   {
     "Key": "execution.checkpointing.externalized-checkpoint-retention",
@@ -2716,6 +2728,12 @@
     "Default": "(none)",
     "Type": "String",
     "Description": "The port range for the JMX server to start the registry. The port config can be a single port: \"9123\", a range of ports: \"50100-50200\", or a list of ranges and ports: \"50100-50200,50300-50400,51234\". This option overrides metrics.reporter.*.port option."
+  },
+  {
+    "Key": "execution.checkpointing.create-directories-on-job-start",
+    "Default": "true",
+    "Type": "Boolean",
+    "Description": "Whether to create the directories of the checkpoint storage (for example the \u0027shared\u0027 and \u0027taskowned\u0027 directories) when the job starts. If set to false, they are created when the first checkpoint is triggered instead, which avoids blocking job startup on file systems where creating directories is a slow remote call, such as object stores. WARNING: If set to false, an unusable checkpoint location is no longer detected when the job starts. It surfaces as checkpoint failures, and fails the job once the tolerable number of checkpoint failures is exceeded."
   },
   {
     "Key": "execution.checkpointing.create-subdir",
@@ -4102,6 +4120,12 @@
     "Default": "(none)",
     "Type": "String",
     "Description": "Directory for JobManager to store the archives of completed jobs."
+  },
+  {
+    "Key": "jobmanager.archive.only-failed-jobs",
+    "Default": "false",
+    "Type": "Boolean",
+    "Description": "Whether to only archive jobs that reached the FAILED terminal state to jobmanager.archive.fs.dir. When enabled, jobs that finished or were canceled are not archived to the history server, reducing the number of files written for large clusters running many short-lived batch jobs. This option has no effect unless jobmanager.archive.fs.dir is configured."
   },
   {
     "Key": "jobmanager.bind-host",

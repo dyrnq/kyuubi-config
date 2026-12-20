@@ -343,14 +343,14 @@
   },
   {
     "Property Name": "spark.redaction.regex",
-    "Default": "(?i)secret|password|token|access[.]?key",
+    "Default": "(?i)secret|password|token|access[.]?key|credential",
     "Meaning": "Regex to decide which Spark configuration properties and environment variables in driver and executor environments contain sensitive information. When this regex matches a property key or value, the value is redacted from the environment UI and various logs like YARN and event logs.",
     "Since Version": "2.1.2"
   },
   {
     "Property Name": "spark.redaction.string.regex",
     "Default": "(none)",
-    "Meaning": "Regex to decide which parts of strings produced by Spark contain sensitive information. When this regex matches a string part, that string part is replaced by a dummy value. This is currently used to redact the output of SQL explain commands.",
+    "Meaning": "Regex to decide which parts of strings produced by Spark contain sensitive information. When this regex matches a string part, that string part is replaced by a dummy value. This is currently used to redact the output of SQL explain commands and the exit exception annotation on Kubernetes.",
     "Since Version": "2.2.0"
   },
   {
@@ -828,6 +828,12 @@
     "Since Version": "1.0.0"
   },
   {
+    "Property Name": "spark.ui.actionsViaGetEnabled",
+    "Default": "true on YARN, false otherwise",
+    "Meaning": "Whether the job/stage kill endpoints of the web UI accept HTTP GET requests in addition to POST. Left unset, this follows the cluster manager: GET is accepted when spark.master is yarn, because the YARN ResourceManager/AM proxy does not forward POST requests, and refused everywhere else. Either way the state-changing endpoints require the random per-UI CSRF token embedded in the forms the UI renders, and reject prefetch requests (identified by the Purpose, Sec-Purpose, or X-Moz headers) and HEAD requests, so forged cross-site requests and incidental fetches cannot trigger them. Scripted clients can read the token from the jobs page before calling the endpoint. The kill controls on the jobs and stages pages are the same forms in both modes; only their method follows this setting. In GET mode the browser submits the token in the URL\u0027s query string, so it can be recorded in browser history and server or proxy access logs; it is random per UI instance and grants nothing beyond the UI\u0027s own state-changing endpoints. Prefetch rejection relies on the prefetcher identifying itself via those headers; one that sends none of them is not detected.",
+    "Since Version": "4.3.0"
+  },
+  {
     "Property Name": "spark.ui.threadDumpsEnabled",
     "Default": "true",
     "Meaning": "Whether to show a link for executor thread dumps in Stages and Executor pages.",
@@ -1040,7 +1046,7 @@
   {
     "Property Name": "spark.io.compression.zstd.bufferSize",
     "Default": "32k",
-    "Meaning": "Buffer size in bytes used in Zstd compression, in the case when Zstd compression codec is used. Lowering this size will lower the shuffle memory usage when Zstd is used, but it might increase the compression cost because of excessive JNI call overhead. This configuration only applies to spark.io.compression.codec.",
+    "Meaning": "Buffer size in bytes used in Zstd compression, in the case when Zstd compression codec is used. Lowering this size will lower the shuffle memory usage when Zstd is used, but it might increase the compression cost because of excessive JNI call overhead. This configuration only applies to spark.io.compression.codec. The value must be positive and less than or equal to 2147483632 bytes.",
     "Since Version": "2.3.0"
   },
   {
@@ -1111,7 +1117,7 @@
   },
   {
     "Property Name": "spark.rdd.compress",
-    "Default": "false",
+    "Default": "true",
     "Meaning": "Whether to compress serialized RDD partitions (e.g. for StorageLevel.MEMORY_ONLY_SER in Java and Scala or StorageLevel.MEMORY_ONLY in Python). Can save substantial space at the cost of some extra CPU time. Compression will use spark.io.compression.codec.",
     "Since Version": "0.6.0"
   },
@@ -1178,7 +1184,7 @@
   {
     "Property Name": "spark.cleaner.periodicGC.interval",
     "Default": "30min",
-    "Meaning": "Controls how often to trigger a garbage collection. This context cleaner triggers cleanups only when weak references are garbage collected. In long-running applications with large driver JVMs, where there is little memory pressure on the driver, this may happen very occasionally or not at all. Not cleaning at all may lead to executors running out of disk space after a while.",
+    "Meaning": "Controls how often to trigger a garbage collection. Setting this to 0 or a negative value disables the periodic garbage collection. This context cleaner triggers cleanups only when weak references are garbage collected. In long-running applications with large driver JVMs, where there is little memory pressure on the driver, this may happen very occasionally or not at all. Not cleaning at all may lead to executors running out of disk space after a while.",
     "Since Version": "1.6.0"
   },
   {
@@ -1602,6 +1608,12 @@
     "Since Version": "3.1.0"
   },
   {
+    "Property Name": "spark.standalone.submit.filterEnvironment",
+    "Default": "true",
+    "Meaning": "In standalone cluster mode, controls whether the client forwards only Spark-related environment variables to the driver, i.e. variables whose name starts with SPARK_, excluding SPARK_ENV_LOADED, SPARK_HOME, SPARK_CONF_DIR, SPARK_LOCAL_IP, and SPARK_LOCAL_HOSTNAME, matching the REST submission gateway. If set to false, the full environment of the submitting process is forwarded to the driver, except SPARK_LOCAL_IP and SPARK_LOCAL_HOSTNAME, which are never forwarded since they describe the submitting host rather than the worker the driver runs on. This governs the RPC submission gateway, which is what spark-submit uses unless spark.master.rest.enabled is set to true; REST submissions filter regardless of this setting.",
+    "Since Version": "4.3.0"
+  },
+  {
     "Property Name": "spark.excludeOnFailure.enabled",
     "Default": "false",
     "Meaning": "If set to \"true\", prevent Spark from scheduling tasks on executors that have been excluded due to too many task failures. The algorithm used to exclude executors and nodes can be further controlled by the other \"spark.excludeOnFailure\" configuration options. This config will be overridden by \"spark.excludeOnFailure.application.enabled\" and \"spark.excludeOnFailure.taskAndStage.enabled\" to specify exclusion enablement on individual levels.",
@@ -1706,7 +1718,7 @@
   {
     "Property Name": "spark.speculation.task.duration.threshold",
     "Default": "None",
-    "Meaning": "Task duration after which scheduler would try to speculative run the task. If provided, tasks would be speculatively run if current stage contains less tasks than or equal to the number of slots on a single executor and the task is taking longer time than the threshold. This config helps speculate stage with very few tasks. Regular speculation configs may also apply if the executor slots are large enough. E.g. tasks might be re-launched if there are enough successful runs even though the threshold hasn\u0027t been reached. The number of slots is computed based on the conf values of spark.executor.cores and spark.task.cpus minimum 1. Default unit is bytes, unless otherwise specified.",
+    "Meaning": "Task duration after which scheduler would try to speculative run the task. If provided, tasks would be speculatively run if current stage contains less tasks than or equal to the number of slots on a single executor and the task is taking longer time than the threshold. This config helps speculate stage with very few tasks. Regular speculation configs may also apply if the executor slots are large enough. E.g. tasks might be re-launched if there are enough successful runs even though the threshold hasn\u0027t been reached. The number of slots is the maximum number of concurrent tasks per executor for the stage\u0027s resource profile, computed from the executor cores and the task cpus amount (which may be fractional), or 1 when the executor cores are not known. Default unit is milliseconds, unless otherwise specified.",
     "Since Version": "3.0.0"
   },
   {
@@ -1730,7 +1742,7 @@
   {
     "Property Name": "spark.task.cpus",
     "Default": "1",
-    "Meaning": "Number of cores to allocate for each task.",
+    "Meaning": "Number of cores to allocate for each task. This can also be set to a fractional value, either below 1 (e.g. 0.2) to allow multiple tasks to share a CPU core, or above 1 (e.g. 1.5). In either case the number of tasks that can run concurrently on an executor is floor(executor cores / spark.task.cpus).",
     "Since Version": "0.5.0"
   },
   {
@@ -1910,7 +1922,7 @@
   {
     "Property Name": "spark.connect.grpc.interceptor.classes",
     "Default": "(none)",
-    "Meaning": "Comma separated list of class names that must implement the io.grpc.ServerInterceptor interface",
+    "Meaning": "Comma separated list of class names that must implement the io.grpc.ServerInterceptor interface. When authentication is enabled these interceptors run after it, so they only see calls that have already been authenticated and cannot supply the Authorization header themselves.",
     "Since Version": "3.4.0"
   },
   {
@@ -1924,6 +1936,24 @@
     "Default": "134217728",
     "Meaning": "Sets the maximum inbound message size for the gRPC requests. Requests with a larger payload will fail.",
     "Since Version": "3.4.0"
+  },
+  {
+    "Property Name": "spark.connect.grpc.keepAlive.enabled",
+    "Default": "true",
+    "Meaning": "Whether the server sends gRPC/HTTP2 keepalive PINGs to detect and terminate silently-dead client connections. Can be turned off as an escape hatch, e.g. if it interacts badly with a particular network path, or a server environment is prone to stalls (long GC pauses, etc.) long enough to trip false-positive disconnects.",
+    "Since Version": "4.3.0"
+  },
+  {
+    "Property Name": "spark.connect.grpc.keepAlive.time",
+    "Default": "60s",
+    "Meaning": "Sets the time the server waits for the connection to be idle before sending a gRPC/HTTP2 keepalive PING, to detect and terminate a silently-dead connection (e.g. after a NAT gateway or load balancer drops an idle connection mapping without closing the socket). The server separately tolerates client-sent keepalive PINGs no more often than every 10s regardless of this setting; a client configured with grpc_keepalive_time_ms below that floor will have its connection torn down as \"too_many_pings\".",
+    "Since Version": "4.3.0"
+  },
+  {
+    "Property Name": "spark.connect.grpc.keepAlive.timeout",
+    "Default": "20s",
+    "Meaning": "Sets how long the server waits for a keepalive PING ack before considering the connection dead.",
+    "Since Version": "4.3.0"
   },
   {
     "Property Name": "spark.connect.extensions.relation.classes",
@@ -2016,6 +2046,12 @@
     "Since Version": "3.0.0"
   },
   {
+    "Property Name": "spark.sql.adaptive.coalescePartitions.maxReducerPartitionsPerTask",
+    "Default": "2147483647",
+    "Meaning": "The maximum number of contiguous reducer partitions that may be coalesced into a single task. This puts a hard limit on the reducer-partition fan-in of a coalesced shuffle task, independent of the advisory partition size.",
+    "Since Version": "4.3.0"
+  },
+  {
     "Property Name": "spark.sql.adaptive.coalescePartitions.minPartitionSize",
     "Default": "1MB",
     "Meaning": "The minimum size of shuffle partitions after coalescing. This is useful when the adaptively calculated target size is too small during partition coalescing.",
@@ -2026,6 +2062,30 @@
     "Default": "true",
     "Meaning": "When true, Spark does not respect the target size specified by \u0027spark.sql.adaptive.advisoryPartitionSizeInBytes\u0027 (default 64MB) when coalescing contiguous shuffle partitions, but adaptively calculate the target size according to the default parallelism of the Spark cluster. The calculated size is usually smaller than the configured target size. This is to maximize the parallelism and avoid performance regressions when enabling adaptive query execution. It\u0027s recommended to set this config to false on a busy cluster to make resource utilization more efficient (not many small tasks).",
     "Since Version": "3.2.0"
+  },
+  {
+    "Property Name": "spark.sql.adaptive.convertSortMergeJoinToShuffledHashJoin.enabled",
+    "Default": "true",
+    "Meaning": "When true, Spark converts a sort merge join to a shuffled hash join during adaptive execution when the build side\u0027s materialized per-partition sizes are all within spark.sql.adaptive.maxShuffledHashJoinLocalMapThreshold (which additionally requires spark.sql.adaptive.advisoryPartitionSizeInBytes to not be larger than it). This is the master switch for the conversion. By default it only looks through the join\u0027s own required sort to reach a direct input shuffle; set spark.sql.adaptive.convertSortMergeJoinToShuffledHashJoin.lookThroughOperators.enabled to true to also look through non-shuffle operators (aggregate, project, filter, window, etc.) sitting between the join and its input shuffle.",
+    "Since Version": "4.3.0"
+  },
+  {
+    "Property Name": "spark.sql.adaptive.convertSortMergeJoinToShuffledHashJoin.lookThroughOperators.enabled",
+    "Default": "false",
+    "Meaning": "When true, the sort merge join to shuffled hash join conversion (see spark.sql.adaptive.convertSortMergeJoinToShuffledHashJoin.enabled) additionally looks through non-shuffle operators (aggregate, project, filter, window, etc.) sitting between the join and its input shuffle, instead of only the join\u0027s own required sort. Has no effect unless spark.sql.adaptive.convertSortMergeJoinToShuffledHashJoin.enabled is true.",
+    "Since Version": "4.3.0"
+  },
+  {
+    "Property Name": "spark.sql.adaptive.convertSortMergeJoinToShuffledHashJoin.minWideningFactor",
+    "Default": "1.0",
+    "Meaning": "The lower bound applied to the row-widening factor used when the sort-merge-join to shuffled-hash-join conversion bounds a build side\u0027s shuffled hash map size. The factor scales the input shuffle bytes by the estimated per-row size growth of the operators between the join and its shuffle; a larger lower bound is more conservative and makes the conversion less likely when statistics may under-estimate the build size. Must be positive.",
+    "Since Version": "4.3.0"
+  },
+  {
+    "Property Name": "spark.sql.adaptive.costEvaluator.countLocalSort.enabled",
+    "Default": "(value of spark.sql.adaptive.convertSortMergeJoinToShuffledHashJoin.lookThroughOperators.enabled)",
+    "Meaning": "When true, the default AQE cost evaluator also counts the number of local sorts as a lower-priority tiebreaker below the number of shuffles. This lets adaptive execution prefer a plan with fewer local sorts among plans with the same number of shuffles, for example a shuffled hash join that spark.sql.adaptive.convertSortMergeJoinToShuffledHashJoin.enabled produced from a sort merge join when the conversion does not push extra sorts elsewhere. Defaults to spark.sql.adaptive.convertSortMergeJoinToShuffledHashJoin.lookThroughOperators.enabled so that it is enabled together with the look-through conversion.",
+    "Since Version": "4.3.0"
   },
   {
     "Property Name": "spark.sql.adaptive.customCostEvaluatorClass",
@@ -2274,6 +2334,12 @@
     "Since Version": "4.1.0"
   },
   {
+    "Property Name": "spark.sql.connect.streaming.foreachBatch.useClonedSession",
+    "Default": "true",
+    "Meaning": "When true, the DataFrame passed to a Python foreachBatch function under Spark Connect is bound to the streaming query\u0027s own session, which is a clone of the session that started the query, matching classic foreachBatch. This runs the batch under the configuration the streaming engine pins on the clone rather than the root session\u0027s. Set to false to restore the previous behavior, where the batch DataFrame is bound to the root session: this lets it be combined with the root session inside the function, but the batch no longer runs under the stream session\u0027s configuration.",
+    "Since Version": "4.3.0"
+  },
+  {
     "Property Name": "spark.sql.csv.filterPushdown.enabled",
     "Default": "true",
     "Meaning": "When true, enable filter pushdown to CSV datasource.",
@@ -2320,6 +2386,12 @@
     "Default": "PRETTY",
     "Meaning": "When PRETTY, the error message consists of textual representation of error class, message and query context. Stack traces are only shown for internal errors (SQLSTATE XX***). When DEBUG, the output is the same as PRETTY but stack traces are always included. The MINIMAL and STANDARD formats are pretty JSON formats where STANDARD includes an additional JSON field message. This configuration property influences on error messages of Thrift Server and SQL CLI while running queries.",
     "Since Version": "3.4.0"
+  },
+  {
+    "Property Name": "spark.sql.execution.arrow.cache.prefetch.enabled",
+    "Default": "false",
+    "Meaning": "When true, Arrow cache read path prefetches and decompresses the next batch in a background thread while the current batch is being consumed. This can significantly improve read performance for compressed Arrow caches (e.g., ZSTD) by overlapping decompression with consumption. Increases memory usage by up to one additional batch worth of Arrow vectors.",
+    "Since Version": "4.3.0"
   },
   {
     "Property Name": "spark.sql.execution.arrow.compression.codec",
@@ -2406,6 +2478,12 @@
     "Since Version": "3.5.0"
   },
   {
+    "Property Name": "spark.sql.execution.bypassPartialAggregation",
+    "Default": "false",
+    "Meaning": "When true, skips the pre-shuffle partial aggregation and runs a single Complete-mode aggregation after the shuffle. Bypassing partial aggregation can improve performance when group cardinality is high and the pre-shuffle reduction ratio is low. When false (default), uses a two-phase Partial+Final aggregation across a shuffle. This setting has no effect on queries containing DISTINCT aggregate functions, where the partial aggregation phases are required for correctness and are always applied.",
+    "Since Version": "4.3.0"
+  },
+  {
     "Property Name": "spark.sql.execution.interruptOnCancel",
     "Default": "true",
     "Meaning": "When true, all running tasks will be interrupted if one cancels a query.",
@@ -2478,6 +2556,12 @@
     "Since Version": "4.1.0"
   },
   {
+    "Property Name": "spark.sql.execution.pyspark.udf.tracebackWithLocals.enabled",
+    "Default": "false",
+    "Meaning": "When true, include the local variables in the traceback from Python UDFs. Note that this config will print the value of every local variable in the call stack, including sensitive data like passwords or API keys. Please use this config with caution.",
+    "Since Version": "4.3.0"
+  },
+  {
     "Property Name": "spark.sql.execution.python.udf.buffer.size",
     "Default": "(value of spark.buffer.size)",
     "Meaning": "Same as spark.buffer.size but only applies to Python UDF executions. If it is not set, the fallback is spark.buffer.size.",
@@ -2526,6 +2610,24 @@
     "Since Version": "2.4.0"
   },
   {
+    "Property Name": "spark.sql.execution.udf.unified.execution.enabled",
+    "Default": "false",
+    "Meaning": "When true, UDFs that support the language-agnostic UDF worker protocol are executed via the unified, external UDF worker framework instead of the language-specific runners. Experimental.",
+    "Since Version": "4.3.0"
+  },
+  {
+    "Property Name": "spark.sql.experimental.optimizer.pyTranspilers",
+    "Default": "catalyst",
+    "Meaning": "Comma-separated list of Python transpilers to attempt, in order. The first transpiler that successfully produces a Catalyst expression is used. Default: catalyst.",
+    "Since Version": "4.3.0"
+  },
+  {
+    "Property Name": "spark.sql.experimental.optimizer.transpilePyUDFs",
+    "Default": "false",
+    "Meaning": "When true, attempt to transpile Python UDFs to Catalyst expressions. Transpilation also requires ANSI mode (spark.sql.ansi.enabled\u003dtrue) -- the rewritten expressions target ANSI semantics, so with ANSI off the transpiler falls back to interpreted Python and a warning is logged at UDF construction. Transpiled UDFS attempt to match the Python functionality but may not be 100% equivalent. Some known differences include: overflows from input types (you can precast to decimal to avoid), type coercion on comparison, and implicit returns. This initial version only works with non-Connect Spark; Spark Connect support is to follow. This is an experimental feature.",
+    "Since Version": "4.3.0"
+  },
+  {
     "Property Name": "spark.sql.extendedExplainProviders",
     "Default": "(none)",
     "Meaning": "A comma-separated list of classes that implement the org.apache.spark.sql.ExtendedExplainGenerator trait. If provided, Spark will print extended plan information from the providers in explain plan and in the UI",
@@ -2536,6 +2638,12 @@
     "Default": "false",
     "Meaning": "When true, Spark enforces NOT NULL constraints when inserting data into file-based data source tables (e.g., Parquet, ORC, JSON), consistent with the behavior for other data sources and V2 catalog tables. When false (default), null values are silently accepted into NOT NULL columns.",
     "Since Version": "4.2.0"
+  },
+  {
+    "Property Name": "spark.sql.files.archive.reader.enabled",
+    "Default": "false",
+    "Meaning": "When true, supported file-based data sources can read archive files, reading each archive\u0027s entries as if they were separate files, during both scan and schema inference.",
+    "Since Version": "4.3.0"
   },
   {
     "Property Name": "spark.sql.files.ignoreCorruptFiles",
@@ -2554,6 +2662,12 @@
     "Default": "false",
     "Meaning": "Whether to ignore missing files. If true, the Spark jobs will continue to run when encountering missing files and the contents that have been read will still be returned. This configuration is effective only when using file-based sources such as Parquet, JSON and ORC.",
     "Since Version": "2.3.0"
+  },
+  {
+    "Property Name": "spark.sql.files.ignoredPathSegmentRegex",
+    "Default": "^[._]",
+    "Meaning": "Java regular expression matched (with find semantics) against each directory and file name during file listing; matching names are skipped from listing, partition discovery, and reads. The default \u0027^[.]\u0027 skips names starting with \u0027\u0027 or \u0027.\u0027 (hidden files). Regardless of the regex, names starting with \u0027_metadata\u0027 or \u0027common_metadata\u0027 are always listed, names ending in \u0027.COPYING\u0027 are always skipped, and \u0027\u0027-prefixed names containing \u0027\u003d\u0027 (partition directories) are always kept. This configuration is effective only when using file-based sources such as Parquet, JSON and ORC. It can be overridden per read by the \u0027ignoredPathSegmentRegex\u0027 data source option. An empty string disables generic hidden-file filtering (an empty regex matches nothing); note that directories it surfaces also participate in partition discovery, so a hidden directory next to partition directories causes a conflicting directory structures error unless \u0027spark.sql.files.ignoreInvalidPartitionPaths\u0027 is enabled.",
+    "Since Version": "4.3.0"
   },
   {
     "Property Name": "spark.sql.files.maxPartitionBytes",
@@ -2596,6 +2710,12 @@
     "Default": "false",
     "Meaning": "When true, the from_protobuf and to_protobuf operators will support proto2 extensions when a binary file descriptor set is provided. This property will have no effect for the overloads taking a Java class name instead of a file descriptor set.",
     "Since Version": "4.2.0"
+  },
+  {
+    "Property Name": "spark.sql.generatedColumn.allowNullableIngest.enabled",
+    "Default": "true",
+    "Meaning": "When true, writing to a table with generated columns allows omitting nullable non-generated columns from the input. Missing nullable columns are filled with null. When false, all non-generated columns must be provided.",
+    "Since Version": "4.3.0"
   },
   {
     "Property Name": "spark.sql.groupByAliases",
@@ -2670,6 +2790,12 @@
     "Since Version": "2.1.1"
   },
   {
+    "Property Name": "spark.sql.hive.initializeMetastoreFormatClasses",
+    "Default": "true",
+    "Meaning": "When true, an InputFormat/OutputFormat class name stored in the Hive metastore is resolved with its static initializer run at resolution time. When false, the class is still loaded, so a missing class still fails here, but its static initializer is not run. Only the class name is needed when converting metastore metadata, so setting this to false avoids running a format class\u0027s static initializer during a metadata operation. Note that the conversion also runs when planning a scan or write and when inferring the schema of a Hive serde table, so with false a format class whose static initializer fails no longer fails fast at resolution time. It fails when the format is instantiated instead, which for a Hive serde scan is on the driver when the input splits are computed, and for a Hive serde write is on an executor. A table read through the built-in Parquet/ORC reader never instantiates the format, so there the initializer never runs. Keep this true (the default) to preserve the fail-fast behavior.",
+    "Since Version": "4.3.0"
+  },
+  {
     "Property Name": "spark.sql.hive.manageFilesourcePartitions",
     "Default": "true",
     "Meaning": "When true, enable metastore partition management for file source tables as well. This includes both datasource and converted Hive tables. When partition management is enabled, datasource tables store partition in the Hive metastore, and use the metastore to prune partitions during query planning when spark.sql.hive.metastorePartitionPruning is set to true.",
@@ -2692,6 +2818,12 @@
     "Default": "false",
     "Meaning": "When this config is enabled, if the predicates are not supported by Hive or Spark does fallback due to encountering MetaException from the metastore, Spark will instead prune partitions by getting the partition names first and then evaluating the filter expressions on the client side. Note that the predicates with TimeZoneAwareExpression is not supported.",
     "Since Version": "3.3.0"
+  },
+  {
+    "Property Name": "spark.sql.hive.showCreateTableAsSerde",
+    "Default": "false",
+    "Meaning": "Whether to render the SHOW CREATE TABLE (without AS SERDE) statement of Hive table in the Hive DDL format. This is only for display purpose and does not affect how Spark reads or writes Hive tables.",
+    "Since Version": "4.3.0"
   },
   {
     "Property Name": "spark.sql.hive.thriftServer.async",
@@ -2862,6 +2994,12 @@
     "Since Version": "2.4.0"
   },
   {
+    "Property Name": "spark.sql.optimizer.mergeSubplans.filterPropagation.dsv2SymmetricFilterPropagation.enabled",
+    "Default": "false",
+    "Meaning": "When true, two DataSource V2 scan subplans that pushed the same strict filters but carry different best-effort (post-scan) filters can merge into one scan even when spark.sql.optimizer.mergeSubplans.filterPropagation.symmetricFilterPropagation.enabled is false. The strict filters are equal (re-enforced on the rebuilt scan) and the differing filters are pushed only as best-effort row-group/partition pruning (OR-widened), with the enclosing Filter re-checking exactness above the scan. Unlike the general symmetric case, OR-widening cannot change the strict (enforced) row set. Has no effect when spark.sql.optimizer.mergeSubplans.filterPropagation.enabled is false.",
+    "Since Version": "4.3.0"
+  },
+  {
     "Property Name": "spark.sql.optimizer.mergeSubplans.filterPropagation.enabled",
     "Default": "true",
     "Meaning": "When set to true, subquery plans that differ only in their filter conditions can be merged by propagating filters up to enclosing non-grouping aggregates.",
@@ -2882,7 +3020,7 @@
   {
     "Property Name": "spark.sql.optimizer.pushDownJoinThroughUnion.enabled",
     "Default": "false",
-    "Meaning": "When true, pushes down Join through Union when the right side is small enough to broadcast. This can improve performance by allowing each Union branch to directly perform a broadcast join, avoiding materializing the entire Union result.",
+    "Meaning": "When true, pushes down Join through Union when every Union branch would broadcast the right side of the join. This can improve performance by allowing each Union branch to directly perform a broadcast join, avoiding materializing the entire Union result.",
     "Since Version": "4.2.0"
   },
   {
@@ -2894,13 +3032,13 @@
   {
     "Property Name": "spark.sql.optimizer.runtime.bloomFilter.creationSideThreshold",
     "Default": "10MB",
-    "Meaning": "Size threshold of the bloom filter creation side plan. Estimated size needs to be under this value to try to inject bloom filter.",
+    "Meaning": "Size threshold of the bloom filter creation side plan. Estimated size needs to be under this value to try to inject a bloom filter, unless the creation side is fully materialized and has accurate statistics.",
     "Since Version": "3.3.0"
   },
   {
     "Property Name": "spark.sql.optimizer.runtime.bloomFilter.enabled",
     "Default": "true",
-    "Meaning": "When true and if one side of a shuffle join has a selective predicate, we attempt to insert a bloom filter in the other side to reduce the amount of shuffle data.",
+    "Meaning": "When true and if one side of a shuffle join has a selective predicate, or is a fully materialized, repeatable cache with evidence that pruning is beneficial, we attempt to insert a bloom filter in the other side to reduce shuffle data.",
     "Since Version": "3.3.0"
   },
   {
@@ -2908,6 +3046,12 @@
     "Default": "1000000",
     "Meaning": "The default number of expected items for the runtime bloomfilter",
     "Since Version": "3.3.0"
+  },
+  {
+    "Property Name": "spark.sql.optimizer.runtime.bloomFilter.materializedCreationSideThreshold",
+    "Default": "100MB",
+    "Meaning": "Size threshold of a fully materialized, repeatable bloom filter creation side with accurate statistics. This replaces the general creation-side threshold because scanning materialized output does not recompute its original plan.",
+    "Since Version": "4.3.0"
   },
   {
     "Property Name": "spark.sql.optimizer.runtime.bloomFilter.maxNumBits",
@@ -2938,6 +3082,12 @@
     "Default": "10",
     "Meaning": "The total number of injected runtime filters (non-DPP) for a single query. This is to prevent driver OOMs with too many Bloom filters.",
     "Since Version": "3.3.0"
+  },
+  {
+    "Property Name": "spark.sql.optimizer.singleTaskExecution.enabled",
+    "Default": "false",
+    "Meaning": "When true, eligible query fragments that read a small single-partition scan can run in a single task, skipping the shuffle that would otherwise be inserted before an operator such as a sort or aggregation. This avoids the scheduling overhead of an unnecessary shuffle for small, low-latency queries.",
+    "Since Version": "4.3.0"
   },
   {
     "Property Name": "spark.sql.orc.aggregatePushdown",
@@ -3270,6 +3420,12 @@
     "Since Version": "1.1.0"
   },
   {
+    "Property Name": "spark.sql.shuffle.spreadNullJoinKeys.enabled",
+    "Default": "false",
+    "Meaning": "When true, Spark may spread rows with NULL equi-join keys across shuffle partitions for shuffled LEFT, RIGHT, and FULL OUTER equi-joins and LEFT ANTI equi-joins on nullable keys to reduce shuffle skew. Null-aware join output partitioning does not satisfy a strict ClusteredDistribution, so downstream grouping, windowing, or equi-joins may require an extra shuffle. If one input is already hash partitioned, only the other input may be reshuffled into the null-aware layout, so the pre-shuffled input can keep its NULL skew.",
+    "Since Version": "4.3.0"
+  },
+  {
     "Property Name": "spark.sql.shuffleDependency.fileCleanup.enabled",
     "Default": "false",
     "Meaning": "(Deprecated since Spark 4.1, please set \u0027spark.sql.connect.shuffleDependency.fileCleanup.enabled\u0027.)",
@@ -3330,15 +3486,21 @@
     "Since Version": "2.3.0"
   },
   {
+    "Property Name": "spark.sql.sources.structPredicateDecompose.enabled",
+    "Default": "true",
+    "Meaning": "When true, struct equality predicates (\u003d and \u003c\u003d\u003e) are decomposed into field-level equality predicates for filter pushdown to data sources. The decomposed predicates are pushed as additional hints for data skipping (e.g. Parquet row-group filtering). The original struct predicate is always retained as a post-scan filter for correctness.",
+    "Since Version": "4.3.0"
+  },
+  {
     "Property Name": "spark.sql.sources.v2.bucketing.allowCompatibleTransforms.enabled",
     "Default": "false",
     "Meaning": "Whether to allow storage-partition join in the case where the partition transforms are compatible but not identical. This config requires both spark.sql.sources.v2.bucketing.enabled and spark.sql.sources.v2.bucketing.pushPartValues.enabled to be enabled and spark.sql.sources.v2.bucketing.partiallyClusteredDistribution.enabled to be disabled.",
     "Since Version": "4.0.0"
   },
   {
-    "Property Name": "spark.sql.sources.v2.bucketing.allowJoinKeysSubsetOfPartitionKeys.enabled",
+    "Property Name": "spark.sql.sources.v2.bucketing.allowKeysSubsetOfPartitionKeys.enabled",
     "Default": "false",
-    "Meaning": "Whether to allow storage-partition join in the case where join keys are a subset of the partition keys of the source tables. At planning time, Spark will group the partitions by only those keys that are in the join keys. This is currently enabled only if spark.sql.requireAllClusterKeysForDistribution is false.",
+    "Meaning": "Whether to allow storage-partitioned operations (joins, aggregates, and windows) in the case where the operation\u0027s keys are a subset of the partition keys of the source tables. At planning time, Spark will group the partitions by only those keys that are in the operation\u0027s keys. That is currently enabled only if spark.sql.requireAllClusterKeysForDistribution is false. This config also gates grouping a partitioning whose keys collapsed, that is, where a projection or a reduction mapped keys that were distinct in the source onto the same key, so that grouping them would produce a partition larger than any the source declared. That applies regardless of spark.sql.requireAllClusterKeysForDistribution. It does not apply to duplicate keys the source itself reported, which are grouped without this config.",
     "Since Version": "4.0.0"
   },
   {
@@ -3362,13 +3524,13 @@
   {
     "Property Name": "spark.sql.sources.v2.bucketing.partitionKeyOrdering.enabled",
     "Default": "false",
-    "Meaning": "When enabled, Spark derives output ordering from the partition key expressions of a V2 data source that reports a KeyedPartitioning but does not report explicit ordering via SupportsReportOrdering. Within a single partition all rows share the same key value, so the data is trivially sorted by those expressions. Requires spark.sql.sources.v2.bucketing.enabled to be enabled.",
+    "Meaning": "When enabled, Spark derives output ordering from the partition key expressions of a V2 data source that reports a KeyedPartitioning but does not report explicit ordering via SupportsReportOrdering. Within a single partition all rows share the same key value, so the data is trivially sorted by those expressions. Partition transforms such as days(ts) or bucket(8, id) are left out of the ordering. Requires spark.sql.sources.v2.bucketing.enabled to be enabled.",
     "Since Version": "4.2.0"
   },
   {
     "Property Name": "spark.sql.sources.v2.bucketing.preserveKeyOrderingOnCoalesce.enabled",
     "Default": "false",
-    "Meaning": "When enabled, Spark preserves sort orders over partition key expressions when GroupPartitionsExec coalesces multiple input partitions into one output partition. Because all merged partitions share the same partition key value, sort orders over those key expressions remain valid after the merge. This applies to both key-derived ordering (from SupportsReportOrdering) and ordering derived from spark.sql.sources.v2.bucketing.partitionKeyOrdering.enabled. Requires spark.sql.sources.v2.bucketing.enabled to be enabled.",
+    "Meaning": "When enabled, Spark preserves sort orders over partition key expressions when GroupPartitionsExec coalesces multiple input partitions into one output partition. Because all merged partitions share the same partition key value, sort orders over those key expressions remain valid after the merge. This applies to both the ordering reported via SupportsReportOrdering and the ordering derived from spark.sql.sources.v2.bucketing.partitionKeyOrdering.enabled. Sort orders over partition transforms such as days(ts) or bucket(8, id) are left out. Requires spark.sql.sources.v2.bucketing.enabled to be enabled.",
     "Since Version": "4.2.0"
   },
   {
@@ -3468,6 +3630,12 @@
     "Since Version": "2.0.2"
   },
   {
+    "Property Name": "spark.sql.streaming.minBatchesToRetain",
+    "Default": "100",
+    "Meaning": "The minimum number of batches that must be retained and made recoverable. This also controls the lifecycle of checkpoint files: state, offset and commit log files older than this many batches are eligible for cleanup. Must be positive.",
+    "Since Version": "2.1.1"
+  },
+  {
     "Property Name": "spark.sql.streaming.multipleWatermarkPolicy",
     "Default": "min",
     "Meaning": "Policy to calculate the global watermark value when there are multiple watermark operators in a streaming query. The default value is \u0027min\u0027 which chooses the minimum watermark reported across multiple operators. Other alternative value is \u0027max\u0027 which chooses the maximum across multiple operators. Note: This configuration cannot be changed between query restarts from the same checkpoint location.",
@@ -3546,6 +3714,12 @@
     "Since Version": "4.2.0"
   },
   {
+    "Property Name": "spark.sql.thriftServer.catalogMetadata.enabled",
+    "Default": "false",
+    "Meaning": "When true, JDBC metadata operations (getCatalogs, getSchemas, getTables, getColumns) are DataSource V2 catalog-aware: getCatalogs returns all loaded catalogs, and TABLE_CAT is populated with the real catalog name. When false, the legacy behavior is preserved (empty TABLE_CAT and getCatalogs returns no rows). Known limitation: when the current catalog is a DSv2 catalog and this conf is enabled, getSchemas lists the DSv2 catalog\u0027s namespaces while getTables/getColumns still enumerate session catalog (spark_catalog) objects until DSv2 routing for those operations lands in a follow-up.",
+    "Since Version": "4.3.0"
+  },
+  {
     "Property Name": "spark.sql.thriftServer.interruptOnCancel",
     "Default": "(value of spark.sql.execution.interruptOnCancel)",
     "Meaning": "When true, all running tasks will be interrupted if one cancels a query. When false, all running tasks will remain until finished.",
@@ -3580,6 +3754,12 @@
     "Default": "200",
     "Meaning": "The number of SQL statements kept in the JDBC/ODBC web UI history.",
     "Since Version": "1.4.0"
+  },
+  {
+    "Property Name": "spark.sql.timeTravel.atSyntax.enabled",
+    "Default": "true",
+    "Meaning": "When true, a table name in a query or in table-reading APIs can carry a time travel suffix: \u0027name@v123\u0027 reads version 123 of the table, and \u0027name@20240101000000000\u0027 (format yyyyMMddHHmmssSSS, interpreted in the session time zone) reads the table as of that timestamp, to millisecond precision (use TIMESTAMP AS OF for finer granularity). When false, \u0027@\u0027 in table names fails at parse time.",
+    "Since Version": "4.3.0"
   },
   {
     "Property Name": "spark.sql.timeTravelTimestampKey",
@@ -3656,7 +3836,7 @@
   {
     "Property Name": "spark.sql.cache.serializer",
     "Default": "org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer",
-    "Meaning": "The name of a class that implements org.apache.spark.sql.columnar.CachedBatchSerializer. It will be used to translate SQL data into a format that can more efficiently be cached. The underlying API is subject to change so use with caution. Multiple classes cannot be specified. The class must have a no-arg constructor.",
+    "Meaning": "The name of a class that implements org.apache.spark.sql.columnar.CachedBatchSerializer. It will be used to translate SQL data into a format that can more efficiently be cached. The underlying API is subject to change so use with caution. Multiple classes cannot be specified. The class must have a no-arg constructor. Available implementations include: org.apache.spark.sql.execution.columnar.DefaultCachedBatchSerializer (default) and org.apache.spark.sql.execution.columnar.ArrowCachedBatchSerializer (Arrow format with zero-copy columnar reads and better Arrow ecosystem interoperability).",
     "Since Version": "3.1.0"
   },
   {
@@ -3736,6 +3916,12 @@
     "Default": "(none)",
     "Meaning": "List of class names implementing QueryExecutionListener that will be automatically added to newly created sessions. The classes should have either a no-arg constructor, or a constructor that expects a SparkConf argument.",
     "Since Version": "2.3.0"
+  },
+  {
+    "Property Name": "spark.sql.reflect.allowList",
+    "Default": "",
+    "Meaning": "A comma-separated allow list of regular expressions matched against the canonical static method name (in the form class.method, e.g. java.util.UUID.randomUUID) that the reflect and java_method SQL functions are allowed to invoke. A method is allowed when its class.method name fully matches at least one of the patterns. When the list is empty (the default), all such invocations are allowed.",
+    "Since Version": "4.3.0"
   },
   {
     "Property Name": "spark.sql.sources.disabledJdbcConnProviderList",
@@ -3992,7 +4178,7 @@
   {
     "Property Name": "spark.authenticate.secret",
     "Default": "None",
-    "Meaning": "The secret key used authentication. See above for when this configuration should be set.",
+    "Meaning": "The secret key used for authentication. See above for when this configuration should be set.",
     "Since Version": "1.0.0"
   },
   {
@@ -4082,8 +4268,14 @@
   {
     "Property Name": "spark.ui.allowFramingFrom",
     "Default": "SAMEORIGIN",
-    "Meaning": "Allow framing for a specific named URI via X-Frame-Options. By default, allow only from the same origin.",
+    "Meaning": "Allow framing for a specific named URI via CSP frame-ancestors directive. By default, allow only from the same origin. Requires spark.ui.contentSecurityPolicy.enabled\u003dtrue to take effect. When CSP is disabled, X-Frame-Options: SAMEORIGIN is used regardless of this setting.",
     "Since Version": "1.6.0"
+  },
+  {
+    "Property Name": "spark.ui.contentSecurityPolicy.frameAncestors.enabled",
+    "Default": "true",
+    "Meaning": "Whether to include the frame-ancestors directive in the CSP header when spark.ui.contentSecurityPolicy.enabled\u003dtrue. When enabled, the frame-ancestors directive enforces the spark.ui.allowFramingFrom setting. This setting is ignored when CSP is disabled.",
+    "Since Version": "4.3.0"
   },
   {
     "Property Name": "spark.ui.filters",
@@ -4267,8 +4459,8 @@
   },
   {
     "Property Name": "spark.ui.xXssProtection",
-    "Default": "1; mode\u003dblock",
-    "Meaning": "Value for HTTP X-XSS-Protection response header. You can choose appropriate value from below: 0 (Disables XSS filtering) 1 (Enables XSS filtering. If a cross-site scripting attack is detected, the browser will sanitize the page.) 1; mode\u003dblock (Enables XSS filtering. The browser will prevent rendering of the page if an attack is detected.)",
+    "Default": "0",
+    "Meaning": "Value for HTTP X-XSS-Protection response header. The default is 0 which disables the browser\u0027s XSS Auditor. The XSS Auditor has been removed from Chrome and Edge, and was never implemented in Firefox. In browsers that still support it (Safari), it can introduce side-channel vulnerabilities. Use Content-Security-Policy instead. 0 (Disables XSS filtering. Recommended.) 1 (Enables XSS filtering. If a cross-site scripting attack is detected, the browser will sanitize the page.) 1; mode\u003dblock (Enables XSS filtering. The browser will prevent rendering of the page if an attack is detected.)",
     "Since Version": "2.3.0"
   },
   {
@@ -4285,7 +4477,7 @@
   },
   {
     "Property Name": "spark.ui.contentSecurityPolicy.enabled",
-    "Default": "false",
+    "Default": "true",
     "Meaning": "When enabled, the Content-Security-Policy (CSP) HTTP response header is set for the Spark UI, restricting the sources from which the browser is allowed to load resources as a defense-in-depth measure against cross-site scripting (XSS).",
     "Since Version": "4.2.0"
   },
@@ -4294,6 +4486,12 @@
     "Default": "true",
     "Meaning": "Controls whether to obtain credentials for services when security is enabled. By default, credentials for all supported services are retrieved when those services are configured, but it\u0027s possible to disable that behavior if it somehow conflicts with the application being run.",
     "Since Version": "2.3.0"
+  },
+  {
+    "Property Name": "spark.security.directCredentialProviders.enabled",
+    "Default": "false",
+    "Meaning": "When true, enables credential collection and renewal without Kerberos. Providers registered via HadoopDelegationTokenProvider are called directly (without doLogin/doAs) and participate in the same renewal and distribution lifecycle as Kerberos delegation token providers. Providers that require Kerberos self-gate via their delegationTokensRequired method. Requires RPC channel encryption: either spark.ssl.rpc.enabled\u003dtrue, or spark.authenticate\u003dtrue together with spark.network.crypto.enabled or spark.authenticate.enableSaslEncryption. Supported on YARN, Kubernetes, and local mode. Not supported on standalone clusters.",
+    "Since Version": "4.3.0"
   },
   {
     "Property Name": "spark.kerberos.access.hadoopFileSystems",
@@ -4464,6 +4662,12 @@
     "Since Version": "3.0.0"
   },
   {
+    "Property Name": "spark.history.fs.eventLog.maxLineLength",
+    "Default": "256m",
+    "Meaning": "Maximum UTF-8 byte length of a single event log line during replay, excluding the line ending. Longer lines are skipped with a warning, which bounds the memory replay can use when an event log is corrupt or unexpectedly large. Buffer growth, UTF-16 storage and JSON parsing can require several times this limit in heap space. Buffer capacity grows in steps: reducing 256m to 200m or 150m may not reduce the retained buffer; use 128m to reach a smaller capacity. Values at or below 0, or above 536870912, use the maximum supported limit of 536870912 bytes (512 MiB). This cap avoids JVM array-size limits but does not guarantee sufficient heap space. If a longer line is in the event log files to compact, compaction of the rolling event log files of that application is skipped until the limit is increased and a new event log file is rolled. Introduced in 4.3.0; also available in 3.5.10, 4.0.5, 4.1.4 and 4.2.1; and in all versions after 4.3.0.",
+    "Since Version": "4.3.0"
+  },
+  {
     "Property Name": "spark.history.fs.eventLog.rolling.maxFilesToRetain",
     "Default": "Int.MaxValue",
     "Meaning": "The maximum number of event log files which will be retained as non-compacted. By default, all event log files will be retained. The lowest value is 1 for technical reason. Please read the section of \"Applying compaction of old event log files\" for more details. When multiple log directories are configured, this setting applies independently to each directory.",
@@ -4474,6 +4678,12 @@
     "Default": "true",
     "Meaning": "Whether to look up rolling event log locations on demand manner before listing files.",
     "Since Version": "4.1.0"
+  },
+  {
+    "Property Name": "spark.history.fs.eventLog.onDemandLoadEnabled",
+    "Default": "true",
+    "Meaning": "Whether to look up single event log locations on demand manner before listing files.",
+    "Since Version": "4.3.0"
   },
   {
     "Property Name": "spark.history.store.hybridStore.enabled",
@@ -4728,6 +4938,12 @@
     "Since Version": "1.4.0"
   },
   {
+    "Property Name": "spark.yarn.executor.oomKill.enabled",
+    "Default": "true",
+    "Meaning": "Whether to add `-XX:OnOutOfMemoryError\u003d\u0027kill %p\u0027` (or its counterpart on Windows) to executor JVM options.",
+    "Since Version": "4.3.0"
+  },
+  {
     "Property Name": "spark.yarn.tags",
     "Default": "(none)",
     "Meaning": "Comma-separated list of strings to pass through as YARN application tags appearing in YARN ApplicationReports, which can be used for filtering when querying YARN apps.",
@@ -4934,7 +5150,7 @@
   {
     "Property Name": "spark.kubernetes.allocation.recoveryMode.enabled",
     "Default": "(none)",
-    "Meaning": "When Spark driver detects an executor termination due to OOM, Spark starts to allocate the recovery-mode executors which accept only a single task per executor JVM. In other words, the recovery-mode executors replace the OOM-terminated executors to survive from the resource-hungry tasks for the remaining tasks and stages. If set to false, Spark will not use the recovery-mode executors.",
+    "Meaning": "When Spark driver detects an executor termination due to OOM, Spark starts to allocate the recovery-mode executors which accept only a single task per executor JVM. In other words, the recovery-mode executors replace the OOM-terminated executors to survive from the resource-hungry tasks for the remaining tasks and stages. If set to false, Spark will not use the recovery-mode executors. Recovery-mode executors always derive their announced cores from the global spark.task.cpus, not from stage-level resource profiles. Note that when spark.task.cpus is 0.5 or less, a recovery-mode executor announces a single CPU core and therefore accepts floor(1 / spark.task.cpus) concurrent tasks instead of only one.",
     "Since Version": "4.2.0"
   },
   {
@@ -5030,7 +5246,7 @@
   {
     "Property Name": "spark.kubernetes.authenticate.driver.serviceAccountName",
     "Default": "default",
-    "Meaning": "Service account that is used when running the driver pod. The driver pod uses this service account when requesting executor pods from the API server. Note that this cannot be specified alongside a CA cert file, client key file, client cert file, and/or OAuth token. In client mode, use spark.kubernetes.authenticate.serviceAccountName instead.",
+    "Meaning": "Service account that is used when running the driver pod. The driver pod uses this service account when requesting executor pods from the API server. Note that this cannot be specified alongside a submitted CA cert file, client key file, client cert file, and/or OAuth token: Spark mounts those as a secret and they take precedence, so the driver pod is left with the service account its spec already names, or the namespace\u0027s default. Spark logs a warning when the account is dropped. To have Spark apply this configuration anyway, put the credentials inside the driver pod and point the spark.kubernetes.authenticate.driver.mounted.* configurations at them instead, which does not mount a secret. In client mode, use spark.kubernetes.authenticate.serviceAccountName instead.",
     "Since Version": "2.3.0"
   },
   {
@@ -5474,7 +5690,7 @@
   {
     "Property Name": "spark.kubernetes.driver.annotateExitException",
     "Default": "false",
-    "Meaning": "If set to true, Spark will store the exit exception failed applications in the Kubernetes API server using the spark.exit-exception annotation.",
+    "Meaning": "If set to true, Spark will store the exit exception failed applications in the Kubernetes API server using the spark.exit-exception annotation. Note that the annotation is visible to anyone who can get the driver pod. The parts of the exit exception matching spark.redaction.string.regex are redacted.",
     "Since Version": "4.1.0"
   },
   {
@@ -5490,8 +5706,32 @@
     "Since Version": "3.4.0"
   },
   {
-    "Property Name": "spark.kubernetes.executor.useDriverPodIP",
+    "Property Name": "spark.kubernetes.driver.service.publishNotReadyAddresses",
     "Default": "false",
+    "Meaning": "If true, the driver service publishes DNS records for the driver pod even while the pod is not ready, so executors can resolve the driver service during startup when a readiness probe is configured on the driver pod. When enabled, the driver pod readiness wait before executor allocation is skipped as well.",
+    "Since Version": "4.3.0"
+  },
+  {
+    "Property Name": "spark.kubernetes.securityContext.allowPrivilegeEscalation",
+    "Default": "false",
+    "Meaning": "Sets the allowPrivilegeEscalation field of the driver and executor containers\u0027 security context. When false (default), a container cannot gain more privileges than its parent process. Set to true to opt out of this restriction. Driver and executor can be configured individually via the container type-specific config below.",
+    "Since Version": "4.3.0"
+  },
+  {
+    "Property Name": "spark.kubernetes.driver.securityContext.allowPrivilegeEscalation",
+    "Default": "(value of spark.kubernetes.securityContext.allowPrivilegeEscalation)",
+    "Meaning": "Sets the allowPrivilegeEscalation field of the driver container\u0027s security context. Falls back to spark.kubernetes.securityContext.allowPrivilegeEscalation if not set.",
+    "Since Version": "4.3.0"
+  },
+  {
+    "Property Name": "spark.kubernetes.executor.securityContext.allowPrivilegeEscalation",
+    "Default": "(value of spark.kubernetes.securityContext.allowPrivilegeEscalation)",
+    "Meaning": "Sets the allowPrivilegeEscalation field of the executor container\u0027s security context. Falls back to spark.kubernetes.securityContext.allowPrivilegeEscalation if not set.",
+    "Since Version": "4.3.0"
+  },
+  {
+    "Property Name": "spark.kubernetes.executor.useDriverPodIP",
+    "Default": "true",
     "Meaning": "If true, executor pods use Driver pod IP directly instead of Driver Service.",
     "Since Version": "4.1.0"
   },
@@ -5600,25 +5840,25 @@
   {
     "Property Name": "spark.kubernetes.executor.rollPolicy",
     "Default": "OUTLIER",
-    "Meaning": "Executor roll policy: Valid values are ID, ADD_TIME, TOTAL_GC_TIME, TOTAL_DURATION, FAILED_TASKS, and OUTLIER (default). When executor roll happens, Spark uses this policy to choose an executor and decommission it. The built-in policies are based on executor summary and newly started executors are protected by spark.kubernetes.executor.minTasksPerExecutorBeforeRolling. ID policy chooses an executor with the smallest executor ID. ADD_TIME policy chooses an executor with the smallest add-time. TOTAL_GC_TIME policy chooses an executor with the biggest total task GC time. TOTAL_DURATION policy chooses an executor with the biggest total task time. AVERAGE_DURATION policy chooses an executor with the biggest average task time. FAILED_TASKS policy chooses an executor with the most number of failed tasks. OUTLIER policy chooses an executor with outstanding statistics which is bigger than at least two standard deviation from the mean in average task time, total task time, total task GC time, and the number of failed tasks if exists. If there is no outlier, it works like TOTAL_DURATION policy.",
+    "Meaning": "Executor roll policy: Valid values are ID, ADD_TIME, TOTAL_GC_TIME, TOTAL_DURATION, AVERAGE_DURATION, FAILED_TASKS, PEAK_JVM_ONHEAP_MEMORY, PEAK_JVM_OFFHEAP_MEMORY, TOTAL_SHUFFLE_WRITE, DISK_USED, OUTLIER (default), and OUTLIER_NO_FALLBACK. When executor roll happens, Spark uses this policy to choose an executor and decommission it. The built-in policies are based on executor summary and newly started executors are protected by spark.kubernetes.executor.minTasksPerExecutorBeforeRolling. ID policy chooses an executor with the smallest executor ID. ADD_TIME policy chooses an executor with the smallest add-time. TOTAL_GC_TIME policy chooses an executor with the biggest total task GC time. TOTAL_DURATION policy chooses an executor with the biggest total task time. AVERAGE_DURATION policy chooses an executor with the biggest average task time. FAILED_TASKS policy chooses an executor with the most number of failed tasks. PEAK_JVM_ONHEAP_MEMORY policy chooses an executor with the biggest peak JVM on-heap memory. PEAK_JVM_OFFHEAP_MEMORY policy chooses an executor with the biggest peak JVM off-heap memory. TOTAL_SHUFFLE_WRITE policy chooses an executor with the biggest total shuffle write. DISK_USED policy chooses an executor with the biggest disk size used by its stored blocks (e.g., disk-persisted RDD blocks). OUTLIER policy chooses an executor with outstanding statistics which is bigger than at least two standard deviation from the mean in average task time, total task time, total task GC time, the number of failed tasks, peak JVM on-heap memory, peak JVM off-heap memory, total shuffle write, and disk used if exists. The dimensions are checked in this order and the first outlier found is chosen. If there is no outlier, it works like TOTAL_DURATION policy. OUTLIER_NO_FALLBACK policy picks an outlier using the OUTLIER policy above. If there is no outlier then no executor will be rolled.",
     "Since Version": "3.3.0"
   },
   {
     "Property Name": "spark.kubernetes.executor.resizeInterval",
-    "Default": "0s",
-    "Meaning": "Interval between executor resize operations. To disable, set 0 (default). Takes effect only when org.apache.spark.scheduler.cluster.k8s.ExecutorResizePlugin is registered via spark.plugins.",
+    "Default": "1min",
+    "Meaning": "Interval between executor resize operations. To disable, set 0. Takes effect only when org.apache.spark.scheduler.cluster.k8s.ExecutorResizePlugin is registered via spark.plugins.",
     "Since Version": "4.2.0"
   },
   {
     "Property Name": "spark.kubernetes.executor.resizeThreshold",
     "Default": "0.9",
-    "Meaning": "The threshold to resize. Takes effect only when org.apache.spark.scheduler.cluster.k8s.ExecutorResizePlugin is registered via spark.plugins.",
+    "Meaning": "The threshold to resize. It should be in (0, 1). Takes effect only when org.apache.spark.scheduler.cluster.k8s.ExecutorResizePlugin is registered via spark.plugins.",
     "Since Version": "4.2.0"
   },
   {
     "Property Name": "spark.kubernetes.executor.resizeFactor",
     "Default": "0.1",
-    "Meaning": "The factor to resize. Takes effect only when org.apache.spark.scheduler.cluster.k8s.ExecutorResizePlugin is registered via spark.plugins.",
+    "Meaning": "The factor to resize. It should be in (0, 1]. Takes effect only when org.apache.spark.scheduler.cluster.k8s.ExecutorResizePlugin is registered via spark.plugins.",
     "Since Version": "4.2.0"
   },
   {
@@ -5850,6 +6090,12 @@
     "Default": "false"
   },
   {
+    "Property Name": "spark.standalone.submit.filterEnvironment",
+    "Meaning": "In standalone cluster mode, controls whether the client forwards only Spark-related environment variables to the driver, i.e. variables whose name starts with SPARK_, excluding SPARK_ENV_LOADED, SPARK_HOME, SPARK_CONF_DIR, SPARK_LOCAL_IP, and SPARK_LOCAL_HOSTNAME, matching the REST submission gateway. If set to false, the full environment of the submitting process is forwarded to the driver, except SPARK_LOCAL_IP and SPARK_LOCAL_HOSTNAME, which are never forwarded since they describe the submitting host rather than the worker the driver runs on. This governs the RPC submission gateway, which is what spark-submit uses unless spark.master.rest.enabled is set to true; REST submissions filter regardless of this setting.",
+    "Since Version": "4.3.0",
+    "Default": "true"
+  },
+  {
     "Meaning": "The recovery mode setting to recover submitted Spark jobs with cluster mode when it failed and relaunches. Set to FILESYSTEM to enable file-system-based single-node recovery mode, ROCKSDB to enable RocksDB-based single-node recovery mode, ZOOKEEPER to use Zookeeper-based recovery mode, and CUSTOM to provide a customer provider class via additional `spark.deploy.recoveryMode.factory` configuration. NONE is the default value which disables this recovery mode.",
     "Since Version": "0.8.1",
     "Property Name": "spark.deploy.recoveryMode",
@@ -5890,5 +6136,11 @@
     "Since Version": "0.8.1",
     "Property Name": "spark.deploy.zookeeper.dir",
     "Default": "None"
+  },
+  {
+    "Meaning": "Serialization filter pattern applied when the master reads back recovery state that the built-in JavaSerializer wrote, currently for the ZOOKEEPER recovery mode. The default allows only JDK, Scala and Spark classes, which covers everything the master persists; znodes containing any other class are skipped, without being deleted, during recovery instead of being instantiated in the newly elected master. This only hardens deserialization and is not a replacement for ZooKeeper ACLs, which remain the access control for the recovery state. The filter is applied in addition to any JVM-wide jdk.serialFilter; znodes rejected only by jdk.serialFilter are deleted like other unreadable znodes. Skipped znodes are never cleaned up by the master and are logged on every failover, so operators should inspect and remove them manually. Set to * to disable filtering.",
+    "Since Version": "4.3.0",
+    "Property Name": "spark.deploy.recoverySerializationFilter",
+    "Default": "java.**;scala.**;org.apache.spark.**;!*"
   }
 ]

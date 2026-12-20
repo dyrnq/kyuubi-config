@@ -4,6 +4,10 @@
     "Default": "\"\""
   },
   {
+    "Key": "bvar_max_dump_multi_dimension_metric_num",
+    "Default": "5000"
+  },
+  {
     "Key": "be_port",
     "Default": "9060"
   },
@@ -142,6 +146,22 @@
   {
     "Key": "small_column_size_buffer",
     "Default": "100"
+  },
+  {
+    "Key": "enable_ann_index_empty_array",
+    "Default": "false"
+  },
+  {
+    "Key": "ann_index_build_min_segment_rows",
+    "Default": "0"
+  },
+  {
+    "Key": "ignore_not_found_file_in_external_table",
+    "Default": "true"
+  },
+  {
+    "Key": "parquet_metadata_size_limit",
+    "Default": "268435456 (256 MiB)"
   },
   {
     "Key": "fragment_mgr_asynic_work_pool_queue_size",
@@ -340,6 +360,22 @@
     "Default": "false (was true before 4.0.8)"
   },
   {
+    "Key": "request_cdc_client_timeout_ms",
+    "Default": "120000 (60000 before 4.1.5)"
+  },
+  {
+    "Key": "enable_table_memtable_flush_backpressure",
+    "Default": "true"
+  },
+  {
+    "Key": "table_memtable_flush_pending_count_limit",
+    "Default": "10"
+  },
+  {
+    "Key": "group_commit_max_wal_num_per_table",
+    "Default": "10"
+  },
+  {
     "Key": "enable_stream_load_record",
     "Default": "false"
   },
@@ -425,7 +461,7 @@
   },
   {
     "Key": "streaming_load_max_mb",
-    "Default": "10240 (MB)"
+    "Default": "102400 (MB)"
   },
   {
     "Key": "streaming_load_json_max_mb",
@@ -574,6 +610,14 @@
   {
     "Key": "scan_context_gc_interval_min",
     "Default": "5"
+  },
+  {
+    "Key": "enable_kuromoji_analyzer",
+    "Default": "false"
+  },
+  {
+    "Key": "inverted_index_skip_norms_for_variant",
+    "Default": "false"
   },
   {
     "Key": "default_num_rows_per_column_file_block",
@@ -756,6 +800,10 @@
     "Default": "empty"
   },
   {
+    "Key": "enable_arrow_input_validation",
+    "Default": "true"
+  },
+  {
     "Key": "report_tablet_interval_seconds",
     "Default": "60 (s)"
   },
@@ -841,11 +889,155 @@
   },
   {
     "Key": "enable_file_cache",
-    "Default": "true for cloud mode, false for non-cloud mode."
+    "Default": "true (enabled by default since version 4.1.5; previously false; always on in compute-storage decoupled mode)."
+  },
+  {
+    "Key": "enable_ms_rpc_host_level_rate_limit_dry_run",
+    "Default": "true"
+  },
+  {
+    "Key": "enable_ms_backpressure_handling_dry_run",
+    "Default": "true"
+  },
+  {
+    "Key": "cache_peer_read_failure_threshold",
+    "Default": "3"
+  },
+  {
+    "Key": "cache_peer_read_circuit_open_seconds",
+    "Default": "30"
+  },
+  {
+    "Key": "delete_bitmap_store_v2_max_bytes_in_fdb",
+    "Default": "89000 (1024 before 4.1.5)"
+  },
+  {
+    "Key": "enable_remove_agg_pre_rowsets_delete_bitmap_by_keys",
+    "Default": "true"
+  },
+  {
+    "Key": "enable_remove_pre_rowsets_delete_bitmap_by_keys",
+    "Default": "true"
   },
   {
     "Key": "file_cache_path",
     "Default": "[{\"path\":\"${DORIS_HOME}/file_cache\"}]"
+  },
+  {
+    "Key": "enable_async_file_cache_write",
+    "Default": "false"
+  },
+  {
+    "Key": "async_file_cache_write_workers_per_disk",
+    "Default": "16"
+  },
+  {
+    "Key": "async_file_cache_write_max_pending_bytes",
+    "Default": "-1"
+  },
+  {
+    "Key": "enable_file_cache_write_from_s3_file_writer",
+    "Default": "true"
+  },
+  {
+    "Key": "enable_file_cache_write_index_file_only",
+    "Default": "false"
+  },
+  {
+    "Key": "enable_cache_read_from_peer",
+    "Default": "false (enable explicitly when needed)"
+  },
+  {
+    "Key": "enable_peer_s3_race",
+    "Default": "true"
+  },
+  {
+    "Key": "peer_race_hedge_delay_ms",
+    "Default": "20"
+  },
+  {
+    "Key": "max_concurrent_peer_races",
+    "Default": "64"
+  },
+  {
+    "Key": "peer_cache_fill_compute_group_id",
+    "Default": "\"\""
+  },
+  {
+    "Key": "enable_peer_server_cache_fill",
+    "Default": "true"
+  },
+  {
+    "Key": "peer_server_cache_fill_timeout_ms",
+    "Default": "6000"
+  },
+  {
+    "Key": "max_concurrent_peer_server_fills",
+    "Default": "32"
+  },
+  {
+    "Key": "peer_rpc_failure_eviction_threshold",
+    "Default": "3"
+  },
+  {
+    "Key": "peer_all_miss_cooldown_threshold",
+    "Default": "5"
+  },
+  {
+    "Key": "peer_all_miss_cooldown_duration_s",
+    "Default": "300"
+  },
+  {
+    "Key": "peer_candidate_expiry_s",
+    "Default": "3600"
+  },
+  {
+    "Key": "peer_candidate_cleanup_interval_s",
+    "Default": "3600"
+  },
+  {
+    "Key": "peer_fetch_queue_timeout_ms",
+    "Default": "100"
+  },
+  {
+    "Key": "brpc_peer_fetch_pool_threads",
+    "Default": "-1"
+  },
+  {
+    "Key": "brpc_peer_fetch_pool_max_queue_size",
+    "Default": "-1"
+  },
+  {
+    "Key": "min_peer_race_s3_thread_num / max_peer_race_s3_thread_num",
+    "Default": "0 / 32"
+  },
+  {
+    "Key": "s3_get_requests_per_second_per_core / s3_put_requests_per_second_per_core",
+    "Default": "-1"
+  },
+  {
+    "Key": "s3_get_requests_per_second_max / s3_put_requests_per_second_max",
+    "Default": "0"
+  },
+  {
+    "Key": "s3_get_bytes_per_second_per_core / s3_put_bytes_per_second_per_core",
+    "Default": "-1"
+  },
+  {
+    "Key": "s3_get_bytes_per_second_max / s3_put_bytes_per_second_max",
+    "Default": "0"
+  },
+  {
+    "Key": "s3_rate_limiter_cpu_cores_override",
+    "Default": "0"
+  },
+  {
+    "Key": "s3_rate_limiter_log_interval",
+    "Default": "1000"
+  },
+  {
+    "Key": "file_cache_mem_storage_shard_num",
+    "Default": "1024"
   },
   {
     "Key": "time_series_max_tablet_version_num",

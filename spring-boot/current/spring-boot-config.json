@@ -3,34 +3,9 @@
     "name": "Actuator Properties",
     "list": [
       {
-        "Name": "management.appoptics.metrics.export.api-token",
-        "Description": "AppOptics API token.",
-        "Default Value": ""
-      },
-      {
-        "Name": "management.appoptics.metrics.export.batch-size",
-        "Description": "Number of measurements per request to use for this backend. If more measurements are found, then multiple requests will be made.",
-        "Default Value": "500"
-      },
-      {
-        "Name": "management.appoptics.metrics.export.connect-timeout",
-        "Description": "Connection timeout for requests to this backend.",
-        "Default Value": "5s"
-      },
-      {
         "Name": "management.appoptics.metrics.export.enabled",
         "Description": "Whether exporting of metrics to this backend is enabled.",
         "Default Value": "true"
-      },
-      {
-        "Name": "management.appoptics.metrics.export.floor-times",
-        "Description": "Whether to ship a floored time, useful when sending measurements from multiple hosts to align them on a given time boundary.",
-        "Default Value": "false"
-      },
-      {
-        "Name": "management.appoptics.metrics.export.host-tag",
-        "Description": "Tag that will be mapped to \"@host\" when shipping metrics to AppOptics.",
-        "Default Value": "instance"
       },
       {
         "Name": "management.appoptics.metrics.export.read-timeout",
@@ -41,11 +16,6 @@
         "Name": "management.appoptics.metrics.export.step",
         "Description": "Step size (i.e. reporting frequency) to use.",
         "Default Value": "1m"
-      },
-      {
-        "Name": "management.appoptics.metrics.export.uri",
-        "Description": "URI to ship metrics to.",
-        "Default Value": "https://api.appoptics.com/v1/measurements"
       },
       {
         "Name": "management.atlas.metrics.export.batch-size",
@@ -156,6 +126,11 @@
         "Name": "management.datadog.metrics.export.batch-size",
         "Description": "Number of measurements per request to use for this backend. If more measurements are found, then multiple requests will be made.",
         "Default Value": "10000"
+      },
+      {
+        "Name": "management.datadog.metrics.export.compress",
+        "Description": "Whether payload should be compressed.",
+        "Default Value": "true"
       },
       {
         "Name": "management.datadog.metrics.export.connect-timeout",
@@ -853,6 +828,11 @@
         "Default Value": "[]"
       },
       {
+        "Name": "management.health.amqprabbit.enabled",
+        "Description": "Whether to enable AMQP 1.0 RabbitMQ health check.",
+        "Default Value": "true"
+      },
+      {
         "Name": "management.health.cassandra.enabled",
         "Description": "Whether to enable Cassandra health check.",
         "Default Value": "true"
@@ -898,9 +878,19 @@
         "Default Value": "true"
       },
       {
+        "Name": "management.health.hazelcast.enabled",
+        "Description": "Whether to enable Hazelcast health check.",
+        "Default Value": "true"
+      },
+      {
         "Name": "management.health.jms.enabled",
         "Description": "Whether to enable JMS health check.",
         "Default Value": "true"
+      },
+      {
+        "Name": "management.health.jms.start-timeout",
+        "Description": "Timeout to use when starting a connection for the health check.",
+        "Default Value": ""
       },
       {
         "Name": "management.health.ldap.enabled",
@@ -930,6 +920,11 @@
       {
         "Name": "management.health.ping.enabled",
         "Description": "Whether to enable ping health check.",
+        "Default Value": "true"
+      },
+      {
+        "Name": "management.health.r2dbc.enabled",
+        "Description": "Whether to enable R2DBC health check.",
         "Default Value": "true"
       },
       {
@@ -1288,9 +1283,9 @@
         "Default Value": "true"
       },
       {
-        "Name": "management.metrics.observations.ignored-meters",
-        "Description": "Meters that should be ignored when recoding observations.",
-        "Default Value": ""
+        "Name": "management.metrics.observations.include-active-long-task-timer",
+        "Description": "Whether to create the active observation LongTaskTimer.",
+        "Default Value": "false"
       },
       {
         "Name": "management.metrics.system.diskspace.paths",
@@ -1376,6 +1371,11 @@
         "Name": "management.observations.annotations.enabled",
         "Description": "Whether auto-configuration of Micrometer annotations is enabled.",
         "Default Value": "false"
+      },
+      {
+        "Name": "management.observations.conventions",
+        "Description": "Semantic conventions to use when configuring observations and metrics.",
+        "Default Value": "micrometer"
       },
       {
         "Name": "management.observations.enable.*",
@@ -1476,6 +1476,21 @@
         "Name": "management.opentelemetry.map-environment-variables",
         "Description": "Whether to map OpenTelemetry SDK environment variables to Spring Boot configuration properties.",
         "Default Value": "true"
+      },
+      {
+        "Name": "management.opentelemetry.otlp.compression",
+        "Description": "Method used to compress the payload.",
+        "Default Value": ""
+      },
+      {
+        "Name": "management.opentelemetry.otlp.endpoint",
+        "Description": "OTLP endpoint to connect to.",
+        "Default Value": ""
+      },
+      {
+        "Name": "management.opentelemetry.otlp.headers.*",
+        "Description": "Additional headers to be passed with every request.",
+        "Default Value": ""
       },
       {
         "Name": "management.opentelemetry.resource-attributes.*",
@@ -2058,6 +2073,16 @@
         "Default Value": "10s"
       },
       {
+        "Name": "management.tracing.mdc.span-id-key",
+        "Description": "Key under which the span ID is added to the {@code org.slf4j.MDC}.",
+        "Default Value": "spanId"
+      },
+      {
+        "Name": "management.tracing.mdc.trace-id-key",
+        "Description": "Key under which the trace ID is added to the {@code org.slf4j.MDC}.",
+        "Default Value": "traceId"
+      },
+      {
         "Name": "management.tracing.propagation.consume",
         "Description": "Tracing context propagation types consumed by the application.",
         "Default Value": "[W3C, B3, B3_MULTI]"
@@ -2086,6 +2111,11 @@
         "Name": "spring.cache.cache-names",
         "Description": "List of cache names to create if supported by the underlying cache manager. Usually, this disables the ability to create additional caches on-the-fly.",
         "Default Value": ""
+      },
+      {
+        "Name": "spring.cache.caffeine.cache-mode",
+        "Description": "Mode to use for configured cache names or caches created on demand.",
+        "Default Value": "native"
       },
       {
         "Name": "spring.cache.caffeine.spec",
@@ -2686,6 +2716,11 @@
         "Name": "spring.profiles.validate",
         "Description": "Whether profiles should be validated to ensure sensible names are used.",
         "Default Value": "true"
+      },
+      {
+        "Name": "spring.properties.migrator.fail",
+        "Description": "When the application should fail to start because of configuration keys that need to be migrated.",
+        "Default Value": "never"
       },
       {
         "Name": "spring.quartz.auto-startup",
@@ -3928,6 +3963,11 @@
         "Default Value": ""
       },
       {
+        "Name": "spring.data.redis.ssl.verify-hostname",
+        "Description": "Whether to perform hostname verification.",
+        "Default Value": "true"
+      },
+      {
         "Name": "spring.data.redis.timeout",
         "Description": "Read timeout.",
         "Default Value": ""
@@ -4088,7 +4128,7 @@
         "Default Value": ""
       },
       {
-        "Name": "spring.datasource.oracleucp.abandoned-connection-timeout spring.datasource.oracleucp.commit-on-connection-return spring.datasource.oracleucp.connection-affinity-callback spring.datasource.oracleucp.connection-creation-consumer spring.datasource.oracleucp.connection-factory-class-name spring.datasource.oracleucp.connection-factory-properties spring.datasource.oracleucp.connection-harvest-max-count spring.datasource.oracleucp.connection-harvest-trigger-count spring.datasource.oracleucp.connection-initialization-callback spring.datasource.oracleucp.connection-labeling-callback spring.datasource.oracleucp.connection-labeling-high-cost spring.datasource.oracleucp.connection-pool-name spring.datasource.oracleucp.connection-properties spring.datasource.oracleucp.connection-repurpose-threshold spring.datasource.oracleucp.connection-validation-timeout spring.datasource.oracleucp.connection-wait-duration spring.datasource.oracleucp.connection-wait-timeout-while-service-down spring.datasource.oracleucp.create-connection-in-borrow-thread spring.datasource.oracleucp.data-source-name spring.datasource.oracleucp.database-name spring.datasource.oracleucp.description spring.datasource.oracleucp.fast-connection-failover-enabled spring.datasource.oracleucp.high-cost-connection-reuse-threshold spring.datasource.oracleucp.inactive-connection-timeout spring.datasource.oracleucp.initial-pool-size spring.datasource.oracleucp.login-timeout spring.datasource.oracleucp.max-connection-reuse-count spring.datasource.oracleucp.max-connection-reuse-time spring.datasource.oracleucp.max-connections-per-shard spring.datasource.oracleucp.max-idle-time spring.datasource.oracleucp.max-pool-size spring.datasource.oracleucp.max-statements spring.datasource.oracleucp.min-idle spring.datasource.oracleucp.min-pool-size spring.datasource.oracleucp.network-protocol spring.datasource.oracleucp.o-n-s-configuration spring.datasource.oracleucp.password spring.datasource.oracleucp.pdb-roles spring.datasource.oracleucp.port-number spring.datasource.oracleucp.property-cycle spring.datasource.oracleucp.query-timeout spring.datasource.oracleucp.read-only-instance-allowed spring.datasource.oracleucp.s-q-l-for-validate-connection spring.datasource.oracleucp.seconds-to-trust-idle-connection spring.datasource.oracleucp.server-name spring.datasource.oracleucp.sharding-mode spring.datasource.oracleucp.time-to-live-connection-timeout spring.datasource.oracleucp.timeout-check-interval spring.datasource.oracleucp.u-r-l spring.datasource.oracleucp.user spring.datasource.oracleucp.validate-connection-on-borrow",
+        "Name": "spring.datasource.oracleucp.abandoned-connection-timeout spring.datasource.oracleucp.background-validation-interval spring.datasource.oracleucp.commit-on-connection-return spring.datasource.oracleucp.connection-affinity-callback spring.datasource.oracleucp.connection-creation-consumer spring.datasource.oracleucp.connection-factory-class-name spring.datasource.oracleucp.connection-factory-properties spring.datasource.oracleucp.connection-harvest-max-count spring.datasource.oracleucp.connection-harvest-trigger-count spring.datasource.oracleucp.connection-initialization-callback spring.datasource.oracleucp.connection-labeling-callback spring.datasource.oracleucp.connection-labeling-high-cost spring.datasource.oracleucp.connection-pool-name spring.datasource.oracleucp.connection-properties spring.datasource.oracleucp.connection-repurpose-threshold spring.datasource.oracleucp.connection-validation-timeout spring.datasource.oracleucp.connection-wait-duration spring.datasource.oracleucp.connection-wait-timeout-while-service-down spring.datasource.oracleucp.create-connection-in-borrow-thread spring.datasource.oracleucp.data-source-name spring.datasource.oracleucp.database-name spring.datasource.oracleucp.description spring.datasource.oracleucp.fast-connection-failover-enabled spring.datasource.oracleucp.high-cost-connection-reuse-threshold spring.datasource.oracleucp.inactive-connection-timeout spring.datasource.oracleucp.initial-pool-size spring.datasource.oracleucp.login-timeout spring.datasource.oracleucp.max-connection-reuse-count spring.datasource.oracleucp.max-connection-reuse-time spring.datasource.oracleucp.max-connections-per-shard spring.datasource.oracleucp.max-idle spring.datasource.oracleucp.max-idle-time spring.datasource.oracleucp.max-pool-size spring.datasource.oracleucp.max-statements spring.datasource.oracleucp.min-idle spring.datasource.oracleucp.min-pool-size spring.datasource.oracleucp.network-protocol spring.datasource.oracleucp.o-n-s-configuration spring.datasource.oracleucp.password spring.datasource.oracleucp.pdb-roles spring.datasource.oracleucp.port-number spring.datasource.oracleucp.property-cycle spring.datasource.oracleucp.query-timeout spring.datasource.oracleucp.read-only-instance-allowed spring.datasource.oracleucp.s-q-l-for-validate-connection spring.datasource.oracleucp.seconds-to-trust-idle-connection spring.datasource.oracleucp.server-name spring.datasource.oracleucp.sharding-mode spring.datasource.oracleucp.time-to-live-connection-timeout spring.datasource.oracleucp.timeout-check-interval spring.datasource.oracleucp.u-r-l spring.datasource.oracleucp.user spring.datasource.oracleucp.validate-connection-on-borrow",
         "Description": "Oracle UCP specific settings bound to an instance of Oracle UCP\u0027s PoolDataSource",
         "Default Value": ""
       },
@@ -4338,6 +4378,11 @@
         "Default Value": ""
       },
       {
+        "Name": "spring.ldap.embedded.authentication-required-operation-types",
+        "Description": "LDAP operation types that require authentication.",
+        "Default Value": ""
+      },
+      {
         "Name": "spring.ldap.embedded.base-dn",
         "Description": "List of base DNs.",
         "Default Value": ""
@@ -4369,7 +4414,7 @@
       },
       {
         "Name": "spring.ldap.embedded.ssl.enabled",
-        "Description": "Whether to enable SSL support. Enabled automatically if \"bundle\" is provided unless specified otherwise.",
+        "Description": "Whether to enable SSL support. Enabled automatically if \"bundle\" is provided unless specified otherwise. A \"bundle\" is required when enabled.",
         "Default Value": ""
       },
       {
@@ -4390,6 +4435,16 @@
       {
         "Name": "spring.ldap.referral",
         "Description": "Specify how referrals encountered by the service provider are to be processed. If not specified, the default is determined by the provider.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.ldap.ssl.bundle",
+        "Description": "SSL bundle name.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.ldap.ssl.enabled",
+        "Description": "Whether to enable SSL support. Enabled automatically if \"bundle\" is provided unless specified otherwise.",
         "Default Value": ""
       },
       {
@@ -4835,6 +4890,211 @@
     ]
   },
   {
+    "name": "gRPC Properties",
+    "list": [
+      {
+        "Name": "spring.grpc.client.channel.*",
+        "Description": "Map of channels configured by name.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.grpc.client.channelfactory.enabled",
+        "Description": "Whether to enable gRPC channel factory bean auto-configuration.",
+        "Default Value": "true"
+      },
+      {
+        "Name": "spring.grpc.client.enabled",
+        "Description": "Whether to enable gRPC client auto-configuration.",
+        "Default Value": "true"
+      },
+      {
+        "Name": "spring.grpc.client.inprocess.enabled",
+        "Description": "Whether to configure the in-process channel factory.",
+        "Default Value": "true"
+      },
+      {
+        "Name": "spring.grpc.client.observation.enabled",
+        "Description": "Whether to enable Observations on the client.",
+        "Default Value": "true"
+      },
+      {
+        "Name": "spring.grpc.server.address",
+        "Description": "Network address to which the gRPC server should bind.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.grpc.server.enabled",
+        "Description": "Whether to enable gRPC server auto-configuration.",
+        "Default Value": "true"
+      },
+      {
+        "Name": "spring.grpc.server.factory.enabled",
+        "Description": "Whether to enable gRPC server factory bean auto-configuration.",
+        "Default Value": "true"
+      },
+      {
+        "Name": "spring.grpc.server.health.enabled",
+        "Description": "Whether to auto-configure the Health feature on the gRPC server.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.grpc.server.health.include-overall-health",
+        "Description": "Whether to include the overall server health.",
+        "Default Value": "true"
+      },
+      {
+        "Name": "spring.grpc.server.health.schedule.delay",
+        "Description": "Initial delay before updating the health status the very first time. If a duration suffix is not specified, seconds will be used.",
+        "Default Value": "5s"
+      },
+      {
+        "Name": "spring.grpc.server.health.schedule.enabled",
+        "Description": "Whether to schedule updates to gRPC server health based on application health.",
+        "Default Value": "true"
+      },
+      {
+        "Name": "spring.grpc.server.health.schedule.period",
+        "Description": "How often to update the health status. If a duration suffix is not specified, seconds will be used.",
+        "Default Value": "5s"
+      },
+      {
+        "Name": "spring.grpc.server.health.service.*",
+        "Description": "Service-specific health reporting.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.grpc.server.health.services.validate-membership",
+        "Description": "Whether to validate health membership for services on startup. Validation fails if a service includes or excludes a health contributor that does not exist.",
+        "Default Value": "true"
+      },
+      {
+        "Name": "spring.grpc.server.health.status.mapping.*",
+        "Description": "Mapping of health statuses to gRPC service status. By default, registered health statuses map to sensible defaults (for example, UP maps to SERVING).",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.grpc.server.health.status.order",
+        "Description": "List of health statuses in order of severity.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.grpc.server.inbound.message.max-size",
+        "Description": "Maximum message size allowed to be received by the server. If a data size suffix is not specified, bytes will be used.",
+        "Default Value": "4194304B"
+      },
+      {
+        "Name": "spring.grpc.server.inbound.metadata.max-size",
+        "Description": "Maximum metadata size allowed to be received by the server. If a data size suffix is not specified, bytes will be used.",
+        "Default Value": "8192B"
+      },
+      {
+        "Name": "spring.grpc.server.inprocess.name",
+        "Description": "Name of the in-process server or null to not start the in-process server.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.grpc.server.keepalive.connection.grace-period",
+        "Description": "Maximum time for graceful connection termination. If a duration suffix is not specified, seconds will be used.",
+        "Default Value": "30s"
+      },
+      {
+        "Name": "spring.grpc.server.keepalive.connection.max-age",
+        "Description": "Maximum time a connection may exist before being gracefully terminated (infinite if not specified). If a duration suffix is not specified, seconds will be used.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.grpc.server.keepalive.connection.max-idle-time",
+        "Description": "Maximum time a connection can remain idle before being gracefully terminated (infinite if not specified). If a duration suffix is not specified, seconds will be used.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.grpc.server.keepalive.permit.time",
+        "Description": "Maximum keep-alive time clients are permitted to configure. If a duration suffix is not specified, seconds will be used.",
+        "Default Value": "5m"
+      },
+      {
+        "Name": "spring.grpc.server.keepalive.permit.without-calls",
+        "Description": "Whether clients are permitted to send keep alive pings when there are no outstanding RPCs on the connection.",
+        "Default Value": "false"
+      },
+      {
+        "Name": "spring.grpc.server.keepalive.time",
+        "Description": "Duration without read activity before sending a keep alive ping. If a duration suffix is not specified, seconds will be used.",
+        "Default Value": "2h"
+      },
+      {
+        "Name": "spring.grpc.server.keepalive.timeout",
+        "Description": "Maximum time to wait for read activity after sending a keep alive ping. If the sender does not receive an acknowledgment within this time, it will close the connection. If a duration suffix is not specified, seconds will be used.",
+        "Default Value": "20s"
+      },
+      {
+        "Name": "spring.grpc.server.netty.domain-socket-path",
+        "Description": "Path of the domain socket that should be used.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.grpc.server.netty.transport",
+        "Description": "Transport mechanism used for Netty and Netty Shaded servers. If not specified, the appropriate transport will be picked based on the \u0027domain-socket-path\u0027 or \u0027address/port\u0027.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.grpc.server.observation.enabled",
+        "Description": "Whether to enable Observations on the server.",
+        "Default Value": "true"
+      },
+      {
+        "Name": "spring.grpc.server.port",
+        "Description": "Port on which the gRPC server should listen. Use \u00270\u0027 to bind to a dynamic port.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.grpc.server.reflection.enabled",
+        "Description": "Whether to enable Reflection on the gRPC server.",
+        "Default Value": "true"
+      },
+      {
+        "Name": "spring.grpc.server.security.csrf.enabled",
+        "Description": "Whether to enable CSRF protection.",
+        "Default Value": "false"
+      },
+      {
+        "Name": "spring.grpc.server.servlet.enabled",
+        "Description": "Whether to use a servlet server in a servlet-based web application. When the value is false, a native gRPC server will be created as long as one is available, and it will listen on its own port. Should only be needed if the GrpcServlet is on the classpath.",
+        "Default Value": "false"
+      },
+      {
+        "Name": "spring.grpc.server.servlet.validate-http2",
+        "Description": "Whether to validate that HTTP/2 is enabled. Validation may need to be skipped if your servlet container is not configured using properties.",
+        "Default Value": "true"
+      },
+      {
+        "Name": "spring.grpc.server.shutdown.grace-period",
+        "Description": "Maximum time to wait for the server to gracefully shutdown. When the value is negative, the server waits forever. When the value is 0, the server will force shutdown immediately. If a duration suffix is not specified, seconds will be used.",
+        "Default Value": "30s"
+      },
+      {
+        "Name": "spring.grpc.server.ssl.bundle",
+        "Description": "SSL bundle name.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.grpc.server.ssl.client-auth",
+        "Description": "Client authentication mode.",
+        "Default Value": "none"
+      },
+      {
+        "Name": "spring.grpc.server.ssl.enabled",
+        "Description": "Whether to enable SSL support.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.grpc.server.ssl.secure",
+        "Description": "Whether client authentication is secure (that is certificates are checked). Do not set this to false in production.",
+        "Default Value": "true"
+      }
+    ]
+  },
+  {
     "name": "Integration Properties",
     "list": [
       {
@@ -4920,6 +5180,131 @@
       {
         "Name": "spring.activemq.user",
         "Description": "Login user of the broker.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.amqp.client.completion-timeout",
+        "Description": "Maximum time to wait for request operations to complete.",
+        "Default Value": "60s"
+      },
+      {
+        "Name": "spring.amqp.client.default-to-address",
+        "Description": "Default destination address for send operations when none is specified.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.amqp.host",
+        "Description": "AMQP broker host.",
+        "Default Value": "localhost"
+      },
+      {
+        "Name": "spring.amqp.listener.auto-startup",
+        "Description": "Whether to start the container automatically on startup.",
+        "Default Value": "true"
+      },
+      {
+        "Name": "spring.amqp.listener.concurrency",
+        "Description": "Number of consumers.",
+        "Default Value": "1"
+      },
+      {
+        "Name": "spring.amqp.listener.default-requeue-rejected",
+        "Description": "Whether to requeue messages in case of error.",
+        "Default Value": "true"
+      },
+      {
+        "Name": "spring.amqp.listener.graceful-shutdown-period",
+        "Description": "How long to wait for all consumers to shut down successfully.",
+        "Default Value": "30s"
+      },
+      {
+        "Name": "spring.amqp.listener.initial-credits",
+        "Description": "Initial number of credits to grant to the AMQP receiver.",
+        "Default Value": "100"
+      },
+      {
+        "Name": "spring.amqp.listener.receive-timeout",
+        "Description": "Timeout for receive operations.",
+        "Default Value": "1s"
+      },
+      {
+        "Name": "spring.amqp.password",
+        "Description": "Password used to authenticate to the broker.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.amqp.port",
+        "Description": "AMQP broker port.",
+        "Default Value": "5672"
+      },
+      {
+        "Name": "spring.amqp.rabbitmq.address",
+        "Description": "The address to which the client should connect. When set, the host and port are ignored.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.amqp.rabbitmq.host",
+        "Description": "RabbitMQ host. Ignored if an address is set.",
+        "Default Value": "localhost"
+      },
+      {
+        "Name": "spring.amqp.rabbitmq.listener.batch.receive-timeout",
+        "Description": "Timeout for gathering batch messages.",
+        "Default Value": "30s"
+      },
+      {
+        "Name": "spring.amqp.rabbitmq.listener.batch.size",
+        "Description": "Batch size, expressed as the number of physical messages, to be used by the container.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.amqp.rabbitmq.listener.observation-enabled",
+        "Description": "Whether to enable observation.",
+        "Default Value": "false"
+      },
+      {
+        "Name": "spring.amqp.rabbitmq.password",
+        "Description": "Login to authenticate against the broker.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.amqp.rabbitmq.port",
+        "Description": "RabbitMQ port. Ignored if an address is set. Default to 5672, or 5671 if an SSL bundle is used.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.amqp.rabbitmq.ssl.bundle",
+        "Description": "SSL bundle name.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.amqp.rabbitmq.template.default-receive-queue",
+        "Description": "Name of the default queue to receive messages from when none is specified explicitly.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.amqp.rabbitmq.template.exchange",
+        "Description": "Name of the default exchange to use for send operations.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.amqp.rabbitmq.template.routing-key",
+        "Description": "Value of a default routing key to use for send operations.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.amqp.rabbitmq.username",
+        "Description": "Login user to authenticate to the broker.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.amqp.rabbitmq.virtual-host",
+        "Description": "Virtual host to use when connecting to the broker.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.amqp.username",
+        "Description": "Login user to authenticate to the broker.",
         "Default Value": ""
       },
       {
@@ -5041,6 +5426,11 @@
         "Name": "spring.batch.jdbc.continue-on-error",
         "Description": "Whether initialization should continue when an error occurs when applying a schema script.",
         "Default Value": "true"
+      },
+      {
+        "Name": "spring.batch.jdbc.database-type",
+        "Description": "Database type to use. Detected from the DataSource by default.",
+        "Default Value": ""
       },
       {
         "Name": "spring.batch.jdbc.initialize-schema",
@@ -5618,6 +6008,96 @@
         "Default Value": ""
       },
       {
+        "Name": "spring.kafka.listener.admin.client-id",
+        "Description": "ID to pass to the server when making requests. Used for server-side logging.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.listener.admin.close-timeout",
+        "Description": "Close timeout.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.listener.admin.fail-fast",
+        "Description": "Whether to fail fast if the broker is not available on startup.",
+        "Default Value": "false"
+      },
+      {
+        "Name": "spring.kafka.listener.admin.operation-timeout",
+        "Description": "Operation timeout.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.listener.admin.properties.*",
+        "Description": "Additional admin-specific properties used to configure the client.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.listener.admin.security.protocol",
+        "Description": "Security protocol used to communicate with brokers.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.listener.admin.ssl.bundle",
+        "Description": "Name of the SSL bundle to use.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.listener.admin.ssl.key-password",
+        "Description": "Password of the private key in either key store key or key store file.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.listener.admin.ssl.key-store-certificate-chain",
+        "Description": "Certificate chain in PEM format with a list of X.509 certificates.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.listener.admin.ssl.key-store-key",
+        "Description": "Private key in PEM format with PKCS#8 keys.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.listener.admin.ssl.key-store-location",
+        "Description": "Location of the key store file.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.listener.admin.ssl.key-store-password",
+        "Description": "Store password for the key store file.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.listener.admin.ssl.key-store-type",
+        "Description": "Type of the key store.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.listener.admin.ssl.protocol",
+        "Description": "SSL protocol to use.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.listener.admin.ssl.trust-store-certificates",
+        "Description": "Trusted certificates in PEM format with X.509 certificates.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.listener.admin.ssl.trust-store-location",
+        "Description": "Location of the trust store file.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.listener.admin.ssl.trust-store-password",
+        "Description": "Store password for the trust store file.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.listener.admin.ssl.trust-store-type",
+        "Description": "Type of the trust store.",
+        "Default Value": ""
+      },
+      {
         "Name": "spring.kafka.listener.async-acks",
         "Description": "Support for asynchronous record acknowledgements. Only applies when spring.kafka.listener.ack-mode is manual or manual-immediate.",
         "Default Value": ""
@@ -5631,6 +6111,11 @@
         "Name": "spring.kafka.listener.auto-startup",
         "Description": "Whether to auto start the container.",
         "Default Value": "true"
+      },
+      {
+        "Name": "spring.kafka.listener.await-async-results-on-stop",
+        "Description": "Whether the container waits for in-flight asynchronous listener results to complete, within its shutdown timeout, when it stops.",
+        "Default Value": "false"
       },
       {
         "Name": "spring.kafka.listener.change-consumer-thread-name",
@@ -5953,6 +6438,11 @@
         "Default Value": ""
       },
       {
+        "Name": "spring.kafka.streams.leave-group-on-close",
+        "Description": "Whether the consumer should leave the group when stopping Kafka Streams.",
+        "Default Value": "false"
+      },
+      {
         "Name": "spring.kafka.streams.properties.*",
         "Description": "Additional Kafka properties used to configure the streams.",
         "Default Value": ""
@@ -6038,6 +6528,96 @@
         "Default Value": ""
       },
       {
+        "Name": "spring.kafka.template.admin.client-id",
+        "Description": "ID to pass to the server when making requests. Used for server-side logging.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.template.admin.close-timeout",
+        "Description": "Close timeout.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.template.admin.fail-fast",
+        "Description": "Whether to fail fast if the broker is not available on startup.",
+        "Default Value": "false"
+      },
+      {
+        "Name": "spring.kafka.template.admin.operation-timeout",
+        "Description": "Operation timeout.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.template.admin.properties.*",
+        "Description": "Additional admin-specific properties used to configure the client.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.template.admin.security.protocol",
+        "Description": "Security protocol used to communicate with brokers.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.template.admin.ssl.bundle",
+        "Description": "Name of the SSL bundle to use.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.template.admin.ssl.key-password",
+        "Description": "Password of the private key in either key store key or key store file.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.template.admin.ssl.key-store-certificate-chain",
+        "Description": "Certificate chain in PEM format with a list of X.509 certificates.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.template.admin.ssl.key-store-key",
+        "Description": "Private key in PEM format with PKCS#8 keys.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.template.admin.ssl.key-store-location",
+        "Description": "Location of the key store file.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.template.admin.ssl.key-store-password",
+        "Description": "Store password for the key store file.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.template.admin.ssl.key-store-type",
+        "Description": "Type of the key store.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.template.admin.ssl.protocol",
+        "Description": "SSL protocol to use.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.template.admin.ssl.trust-store-certificates",
+        "Description": "Trusted certificates in PEM format with X.509 certificates.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.template.admin.ssl.trust-store-location",
+        "Description": "Location of the trust store file.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.template.admin.ssl.trust-store-password",
+        "Description": "Store password for the trust store file.",
+        "Default Value": ""
+      },
+      {
+        "Name": "spring.kafka.template.admin.ssl.trust-store-type",
+        "Description": "Type of the trust store.",
+        "Default Value": ""
+      },
+      {
         "Name": "spring.kafka.template.allow-non-transactional",
         "Description": "Whether to allow sending non-transactional messages.",
         "Default Value": "false"
@@ -6063,189 +6643,14 @@
         "Default Value": ""
       },
       {
-        "Name": "spring.pulsar.admin.authentication.param.*",
-        "Description": "Authentication parameter(s) as a map of parameter names to parameter values.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.admin.authentication.plugin-class-name",
-        "Description": "Fully qualified class name of the authentication plugin.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.admin.connection-timeout",
-        "Description": "Duration to wait for a connection to server to be established.",
-        "Default Value": "1m"
-      },
-      {
-        "Name": "spring.pulsar.admin.read-timeout",
-        "Description": "Server response read time out for any request.",
-        "Default Value": "1m"
-      },
-      {
-        "Name": "spring.pulsar.admin.request-timeout",
-        "Description": "Server request time out for any request.",
-        "Default Value": "5m"
-      },
-      {
-        "Name": "spring.pulsar.admin.service-url",
-        "Description": "Pulsar web URL for the admin endpoint in the format \u0027(http|https)://host:port\u0027.",
-        "Default Value": "http://localhost:8080"
-      },
-      {
-        "Name": "spring.pulsar.client.authentication.param.*",
-        "Description": "Authentication parameter(s) as a map of parameter names to parameter values.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.client.authentication.plugin-class-name",
-        "Description": "Fully qualified class name of the authentication plugin.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.client.connection-timeout",
-        "Description": "Duration to wait for a connection to a broker to be established.",
-        "Default Value": "10s"
-      },
-      {
-        "Name": "spring.pulsar.client.failover.backup-clusters",
-        "Description": "List of backup clusters. The backup cluster is chosen in the sequence of the given list. If all backup clusters are available, the Pulsar client chooses the first backup cluster.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.client.failover.check-interval",
-        "Description": "Frequency of performing a probe task.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.client.failover.delay",
-        "Description": "Delay before the Pulsar client switches from the primary cluster to the backup cluster.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.client.failover.policy",
-        "Description": "Cluster failover policy.",
-        "Default Value": "order"
-      },
-      {
-        "Name": "spring.pulsar.client.failover.switch-back-delay",
-        "Description": "Delay before the Pulsar client switches from the backup cluster to the primary cluster.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.client.lookup-timeout",
-        "Description": "Client lookup timeout.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.client.operation-timeout",
-        "Description": "Client operation timeout.",
-        "Default Value": "30s"
-      },
-      {
-        "Name": "spring.pulsar.client.service-url",
-        "Description": "Pulsar service URL in the format \u0027(pulsar|pulsar+ssl)://host:port\u0027.",
-        "Default Value": "pulsar://localhost:6650"
-      },
-      {
-        "Name": "spring.pulsar.client.threads.io",
-        "Description": "Number of threads to be used for handling connections to brokers.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.client.threads.listener",
-        "Description": "Number of threads to be used for message listeners.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.consumer.dead-letter-policy.dead-letter-topic",
-        "Description": "Name of the dead topic where the failing messages will be sent.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.consumer.dead-letter-policy.initial-subscription-name",
-        "Description": "Name of the initial subscription of the dead letter topic. When not set, the initial subscription will not be created. However, when the property is set then the broker\u0027s \u0027allowAutoSubscriptionCreation\u0027 must be enabled or the DLQ producer will fail.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.consumer.dead-letter-policy.max-redeliver-count",
-        "Description": "Maximum number of times that a message will be redelivered before being sent to the dead letter queue.",
-        "Default Value": "0"
-      },
-      {
-        "Name": "spring.pulsar.consumer.dead-letter-policy.retry-letter-topic",
-        "Description": "Name of the retry topic where the failing messages will be sent.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.consumer.name",
-        "Description": "Consumer name to identify a particular consumer from the topic stats.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.consumer.priority-level",
-        "Description": "Priority level for shared subscription consumers.",
-        "Default Value": "0"
-      },
-      {
-        "Name": "spring.pulsar.consumer.read-compacted",
-        "Description": "Whether to read messages from the compacted topic rather than the full message backlog.",
-        "Default Value": "false"
-      },
-      {
-        "Name": "spring.pulsar.consumer.retry-enable",
-        "Description": "Whether to auto retry messages.",
-        "Default Value": "false"
-      },
-      {
-        "Name": "spring.pulsar.consumer.subscription.initial-position",
-        "Description": "Position where to initialize a newly created subscription.",
-        "Default Value": "latest"
-      },
-      {
-        "Name": "spring.pulsar.consumer.subscription.mode",
-        "Description": "Subscription mode to be used when subscribing to the topic.",
-        "Default Value": "durable"
-      },
-      {
         "Name": "spring.pulsar.consumer.subscription.name",
         "Description": "Subscription name for the consumer.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.consumer.subscription.topics-mode",
-        "Description": "Determines which type of topics (persistent, non-persistent, or all) the consumer should be subscribed to when using pattern subscriptions.",
-        "Default Value": "persistentonly"
-      },
-      {
-        "Name": "spring.pulsar.consumer.subscription.type",
-        "Description": "Subscription type to be used when subscribing to a topic.",
-        "Default Value": "exclusive"
-      },
-      {
-        "Name": "spring.pulsar.consumer.topics",
-        "Description": "Topics the consumer subscribes to.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.consumer.topics-pattern",
-        "Description": "Pattern for topics the consumer subscribes to.",
         "Default Value": ""
       },
       {
         "Name": "spring.pulsar.defaults.topic.enabled",
         "Description": "Whether to enable default tenant and namespace support for topics.",
         "Default Value": "true"
-      },
-      {
-        "Name": "spring.pulsar.defaults.topic.namespace",
-        "Description": "Default namespace to use when producing or consuming messages against a non-fully-qualified topic URL.",
-        "Default Value": "default"
-      },
-      {
-        "Name": "spring.pulsar.defaults.topic.tenant",
-        "Description": "Default tenant to use when producing or consuming messages against a non-fully-qualified topic URL.",
-        "Default Value": "public"
       },
       {
         "Name": "spring.pulsar.defaults.type-mappings",
@@ -6258,134 +6663,14 @@
         "Default Value": "true"
       },
       {
-        "Name": "spring.pulsar.function.fail-fast",
-        "Description": "Whether to stop processing further function creates/updates when a failure occurs.",
-        "Default Value": "true"
-      },
-      {
-        "Name": "spring.pulsar.function.propagate-failures",
-        "Description": "Whether to throw an exception if any failure is encountered during server startup while creating/updating functions.",
-        "Default Value": "true"
-      },
-      {
-        "Name": "spring.pulsar.function.propagate-stop-failures",
-        "Description": "Whether to throw an exception if any failure is encountered during server shutdown while enforcing stop policy on functions.",
-        "Default Value": "false"
-      },
-      {
-        "Name": "spring.pulsar.listener.concurrency",
-        "Description": "Number of threads used by listener container.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.listener.observation-enabled",
-        "Description": "Whether to record observations for when the Observations API is available and the client supports it.",
-        "Default Value": "false"
-      },
-      {
         "Name": "spring.pulsar.listener.schema-type",
         "Description": "SchemaType of the consumed messages.",
         "Default Value": ""
       },
       {
-        "Name": "spring.pulsar.producer.access-mode",
-        "Description": "Type of access to the topic the producer requires.",
-        "Default Value": "shared"
-      },
-      {
-        "Name": "spring.pulsar.producer.batching-enabled",
-        "Description": "Whether to automatically batch messages.",
-        "Default Value": "true"
-      },
-      {
         "Name": "spring.pulsar.producer.cache.enabled",
         "Description": "Whether to enable caching in the PulsarProducerFactory.",
         "Default Value": "true"
-      },
-      {
-        "Name": "spring.pulsar.producer.cache.expire-after-access",
-        "Description": "Time period to expire unused entries in the cache.",
-        "Default Value": "1m"
-      },
-      {
-        "Name": "spring.pulsar.producer.cache.initial-capacity",
-        "Description": "Initial size of cache.",
-        "Default Value": "50"
-      },
-      {
-        "Name": "spring.pulsar.producer.cache.maximum-size",
-        "Description": "Maximum size of cache (entries).",
-        "Default Value": "1000"
-      },
-      {
-        "Name": "spring.pulsar.producer.chunking-enabled",
-        "Description": "Whether to split large-size messages into multiple chunks.",
-        "Default Value": "false"
-      },
-      {
-        "Name": "spring.pulsar.producer.compression-type",
-        "Description": "Message compression type.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.producer.hashing-scheme",
-        "Description": "Message hashing scheme to choose the partition to which the message is published.",
-        "Default Value": "javastringhash"
-      },
-      {
-        "Name": "spring.pulsar.producer.message-routing-mode",
-        "Description": "Message routing mode for a partitioned producer.",
-        "Default Value": "roundrobinpartition"
-      },
-      {
-        "Name": "spring.pulsar.producer.name",
-        "Description": "Name for the producer. If not assigned, a unique name is generated.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.producer.send-timeout",
-        "Description": "Time before a message has to be acknowledged by the broker.",
-        "Default Value": "30s"
-      },
-      {
-        "Name": "spring.pulsar.producer.topic-name",
-        "Description": "Topic the producer will publish to.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.reader.name",
-        "Description": "Reader name.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.reader.read-compacted",
-        "Description": "Whether to read messages from a compacted topic rather than a full message backlog of a topic.",
-        "Default Value": "false"
-      },
-      {
-        "Name": "spring.pulsar.reader.subscription-name",
-        "Description": "Subscription name.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.reader.subscription-role-prefix",
-        "Description": "Prefix of subscription role.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.reader.topics",
-        "Description": "Topics the reader subscribes to.",
-        "Default Value": ""
-      },
-      {
-        "Name": "spring.pulsar.template.observations-enabled",
-        "Description": "Whether to record observations for when the Observations API is available.",
-        "Default Value": "false"
-      },
-      {
-        "Name": "spring.pulsar.transaction.enabled",
-        "Description": "Whether transaction support is enabled.",
-        "Default Value": "false"
       },
       {
         "Name": "spring.rabbitmq.address-shuffle-mode",
@@ -6720,11 +7005,6 @@
       {
         "Name": "spring.rabbitmq.ssl.validate-server-certificate",
         "Description": "Whether to enable server side certificate validation.",
-        "Default Value": "true"
-      },
-      {
-        "Name": "spring.rabbitmq.ssl.verify-hostname",
-        "Description": "Whether to enable hostname verification.",
         "Default Value": "true"
       },
       {
@@ -7608,11 +7888,6 @@
         "Default Value": "2KB"
       },
       {
-        "Name": "server.forward-headers-strategy",
-        "Description": "Strategy for handling X-Forwarded-* headers.",
-        "Default Value": ""
-      },
-      {
         "Name": "server.http2.enabled",
         "Description": "Whether to enable HTTP/2 support, if the current environment supports it.",
         "Default Value": "false"
@@ -7806,6 +8081,21 @@
         "Name": "server.reactive.session.timeout",
         "Description": "Session timeout. If a duration suffix is not specified, seconds will be used.",
         "Default Value": "30m"
+      },
+      {
+        "Name": "server.request.header.forwarded.naming",
+        "Description": "Naming of forwarded headers.",
+        "Default Value": ""
+      },
+      {
+        "Name": "server.request.header.forwarded.strategy",
+        "Description": "Strategy to use to process the forwarded headers. If not specified, the strategy will be deduced based on the cloud platform.",
+        "Default Value": ""
+      },
+      {
+        "Name": "server.request.header.forwarded.use-prefix",
+        "Description": "If the \u0027prefix\u0027 forward header should be used.",
+        "Default Value": "false"
       },
       {
         "Name": "server.server-header",
@@ -8113,11 +8403,6 @@
         "Default Value": ".log"
       },
       {
-        "Name": "server.tomcat.additional-tld-skip-patterns",
-        "Description": "List of additional patterns that match jars to ignore for TLD scanning. The special \u0027?\u0027 and \u0027*\u0027 characters can be used in the pattern to match one and only one character and zero or more characters respectively.",
-        "Default Value": ""
-      },
-      {
         "Name": "server.tomcat.background-processor-delay",
         "Description": "Delay between the invocation of backgroundProcess methods. If a duration suffix is not specified, seconds will be used.",
         "Default Value": "10s"
@@ -8158,6 +8443,11 @@
         "Default Value": "100"
       },
       {
+        "Name": "server.tomcat.max-locale-count",
+        "Description": "Maximum number of locales that will be parsed from the Accept-Language header of a request. A value of less than 0 means no limit.",
+        "Default Value": "10"
+      },
+      {
         "Name": "server.tomcat.max-parameter-count",
         "Description": "Maximum number of parameters (GET plus POST) that will be automatically parsed by the container. A value of less than 0 means no limit.",
         "Default Value": "1000"
@@ -8188,11 +8478,6 @@
         "Default Value": "200"
       },
       {
-        "Name": "server.tomcat.redirect-context-root",
-        "Description": "Whether requests to the context root should be redirected by appending a / to the path. When using SSL terminated at a proxy, this property should be set to false.",
-        "Default Value": "true"
-      },
-      {
         "Name": "server.tomcat.relaxed-path-chars",
         "Description": "List of additional unencoded characters that should be allowed in URI paths. Only \"\u003c \u003e [ \\ ] ^ ` { | }\" are allowed.",
         "Default Value": ""
@@ -8210,7 +8495,7 @@
       {
         "Name": "server.tomcat.remoteip.internal-proxies",
         "Description": "Internal proxies that are to be trusted. Can be set as a comma separate list of CIDR or as a regular expression.",
-        "Default Value": "192.168.0.0/16, 172.16.0.0/12, 169.254.0.0/16, fc00::/7, 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, fe80::/10, ::1/128"
+        "Default Value": "10.0.0.0/8, 192.168.0.0/16, 169.254.0.0/16, 100.64.0.0/10, fc00::/7, 172.16.0.0/12, ::1/128, 127.0.0.0/8, fe80::/10"
       },
       {
         "Name": "server.tomcat.remoteip.port-header",
@@ -8253,6 +8538,21 @@
         "Default Value": "5s"
       },
       {
+        "Name": "server.tomcat.servlet.additional-tld-skip-patterns",
+        "Description": "List of additional patterns that match jars to ignore for TLD scanning. The special \u0027?\u0027 and \u0027*\u0027 characters can be used in the pattern to match one and only one character and zero or more characters respectively.",
+        "Default Value": ""
+      },
+      {
+        "Name": "server.tomcat.servlet.redirect-context-root",
+        "Description": "Whether requests to the context root should be redirected by appending a / to the path. When using SSL terminated at a proxy, this property should be set to false.",
+        "Default Value": "true"
+      },
+      {
+        "Name": "server.tomcat.servlet.use-relative-redirects",
+        "Description": "Whether HTTP 1.1 and later location headers generated by a call to sendRedirect will use relative or absolute redirects.",
+        "Default Value": "true"
+      },
+      {
         "Name": "server.tomcat.threads.max",
         "Description": "Maximum amount of worker threads. Doesn\u0027t have an effect if virtual threads are enabled.",
         "Default Value": "200"
@@ -8276,11 +8576,6 @@
         "Name": "server.tomcat.use-apr",
         "Description": "Whether to use APR.",
         "Default Value": "never"
-      },
-      {
-        "Name": "server.tomcat.use-relative-redirects",
-        "Description": "Whether HTTP 1.1 and later location headers generated by a call to sendRedirect will use relative or absolute redirects.",
-        "Default Value": "false"
       }
     ]
   },
@@ -8670,7 +8965,7 @@
       {
         "Name": "spring.test.database.replace",
         "Description": "Type of existing DataSource to replace.",
-        "Default Value": "any"
+        "Default Value": "non-test"
       },
       {
         "Name": "spring.test.jsontesters.enabled",
@@ -8828,6 +9123,11 @@
         "Default Value": "/graphiql"
       },
       {
+        "Name": "spring.graphql.http.methods",
+        "Description": "HTTP methods supported to make GraphQL requests.",
+        "Default Value": "POST"
+      },
+      {
         "Name": "spring.graphql.http.path",
         "Description": "Path at which to expose a GraphQL request HTTP endpoint.",
         "Default Value": "/graphql"
@@ -8836,6 +9136,11 @@
         "Name": "spring.graphql.http.sse.keep-alive",
         "Description": "How frequently keep-alive messages should be sent.",
         "Default Value": ""
+      },
+      {
+        "Name": "spring.graphql.http.sse.methods",
+        "Description": "HTTP methods supported to establish a GraphQL SSE connection.",
+        "Default Value": "POST"
       },
       {
         "Name": "spring.graphql.http.sse.timeout",
@@ -8884,7 +9189,7 @@
       },
       {
         "Name": "spring.graphql.websocket.connection-init-timeout",
-        "Description": "Time within which the initial {@code CONNECTION_INIT} type message must be received.",
+        "Description": "Time within which the initial CONNECTION_INIT type message must be received.",
         "Default Value": "60s"
       },
       {
@@ -9106,11 +9411,6 @@
         "Name": "spring.mvc.message-codes-resolver-format",
         "Description": "Formatting strategy for message codes. For instance, \u0027PREFIX_ERROR_CODE\u0027.",
         "Default Value": ""
-      },
-      {
-        "Name": "spring.mvc.pathmatch.matching-strategy",
-        "Description": "Choice of strategy for matching request paths against registered mappings.",
-        "Default Value": "path-pattern-parser"
       },
       {
         "Name": "spring.mvc.problemdetails.enabled",
@@ -9544,8 +9844,8 @@
       },
       {
         "Name": "spring.webflux.multipart.max-disk-usage-per-part",
-        "Description": "Maximum amount of disk space allowed per part. Default is -1 which enforces no limits.",
-        "Default Value": "-1B"
+        "Description": "Maximum amount of disk space allowed per part. Set to -1 to enforce no limits.",
+        "Default Value": "1MB"
       },
       {
         "Name": "spring.webflux.multipart.max-headers-size",
@@ -9559,8 +9859,8 @@
       },
       {
         "Name": "spring.webflux.multipart.max-parts",
-        "Description": "Maximum number of parts allowed in a given multipart request. Default is -1 which enforces no limits.",
-        "Default Value": "-1"
+        "Description": "Maximum number of parts allowed in a given multipart request. Set to -1 to enforce no limits.",
+        "Default Value": "50"
       },
       {
         "Name": "spring.webflux.problemdetails.enabled",

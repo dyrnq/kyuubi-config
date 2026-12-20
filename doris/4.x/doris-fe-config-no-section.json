@@ -332,10 +332,6 @@
     "Default": "300 (s)"
   },
   {
-    "Key": "enable_concurrent_update",
-    "Default": "false"
-  },
-  {
     "Key": "lower_case_table_names",
     "Default": "0"
   },

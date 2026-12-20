@@ -105,7 +105,7 @@ atomic_write kyuubi/$kv/kyuubi-config-no-section.json   java -jar target/kyuubi-
 atomic_write kyuubi/$kv/kyuubi-config.conf              java -jar target/kyuubi-config.jar kyuubi -ver $kv --format conf $PROXY_ARGS $PROXY_TYPE_ARGS
 
 
-for kv in "v1.10.1" "v1.10.2" "v1.11.0" "v1.11.1" "v1.12.0" "v1.9.1" "v1.9.2" "v1.9.3" "v1.9.4" "v1.8.3" "master"; do
+for kv in "v1.10.1" "v1.10.2" "v1.11.0" "v1.11.1" "v1.12.0" "v1.13.0" "v1.9.1" "v1.9.2" "v1.9.3" "v1.9.4" "v1.8.3" "master"; do
 mkdir -p kyuubi/$kv
 atomic_write kyuubi/$kv/kyuubi-config.json              java -jar target/kyuubi-config.jar kyuubi -ver $kv --format json $PROXY_ARGS $PROXY_TYPE_ARGS
 atomic_write kyuubi/$kv/kyuubi-config-no-section.json   java -jar target/kyuubi-config.jar kyuubi -ver $kv --format json --no-section $PROXY_ARGS $PROXY_TYPE_ARGS
@@ -190,7 +190,7 @@ for kv in "3.4" "3.5" "4.0" "4.1" "4.2" "current"; do
 done
 
 
-for kv in "3.3" "3.7" "stable"; do
+for kv in "3.3" "3.7" "3.8" "stable"; do
   echo "version=$kv";
   mkdir -p debezium/$kv;
   atomic_write debezium/$kv/debezium-mysql-no-section.json          java -jar target/kyuubi-config.jar debezium -ver $kv --format json --no-section $PROXY_ARGS $PROXY_TYPE_ARGS
